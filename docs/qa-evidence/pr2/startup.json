@@ -1,0 +1,18 @@
+[
+  {
+    "command": "npm start",
+    "port": 3000,
+    "exitDuringCheck": null,
+    "http": 200,
+    "assets": 200,
+    "pass": true
+  },
+  {
+    "command": "npm start",
+    "port": 34721,
+    "exitDuringCheck": null,
+    "http": 200,
+    "assets": 200,
+    "pass": true
+  }
+]

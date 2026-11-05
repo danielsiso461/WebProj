@@ -1,0 +1,1123 @@
+{
+  "target": "/workspace/WebProj",
+  "api": [
+    {
+      "name": "GET /",
+      "status": 200,
+      "contentType": "text/html; charset=utf-8",
+      "pass": true
+    },
+    {
+      "name": "GET /index.html",
+      "status": 404,
+      "contentType": null,
+      "pass": false
+    },
+    {
+      "name": "GET /public/index.html",
+      "status": 404,
+      "contentType": null,
+      "pass": false
+    },
+    {
+      "name": "GET /style.css",
+      "status": 200,
+      "contentType": "text/css; charset=utf-8",
+      "pass": true
+    },
+    {
+      "name": "GET /app.js",
+      "status": 200,
+      "contentType": "text/javascript; charset=utf-8",
+      "pass": true
+    },
+    {
+      "name": "GET /core.js",
+      "status": 200,
+      "contentType": "text/javascript; charset=utf-8",
+      "pass": true
+    },
+    {
+      "name": "GET /knowledge.js",
+      "status": 200,
+      "contentType": "text/javascript; charset=utf-8",
+      "pass": true
+    },
+    {
+      "name": "GET /programs.js",
+      "status": 200,
+      "contentType": "text/javascript; charset=utf-8",
+      "pass": true
+    },
+    {
+      "name": "GET /planning.js",
+      "status": 200,
+      "contentType": "text/javascript; charset=utf-8",
+      "pass": true
+    },
+    {
+      "name": "GET /api/academic",
+      "status": 200,
+      "contentType": "application/json; charset=utf-8",
+      "pass": true
+    },
+    {
+      "name": "JSON /api/academic",
+      "actual": "object",
+      "expected": "object",
+      "pass": true
+    },
+    {
+      "name": "GET /api/sources",
+      "status": 200,
+      "contentType": "application/json; charset=utf-8",
+      "pass": true
+    },
+    {
+      "name": "JSON /api/sources",
+      "actual": "object",
+      "expected": "object",
+      "pass": true
+    },
+    {
+      "name": "GET /api/knowledge",
+      "status": 200,
+      "contentType": "application/json; charset=utf-8",
+      "pass": true
+    },
+    {
+      "name": "JSON /api/knowledge",
+      "actual": "object",
+      "expected": "object",
+      "pass": true
+    },
+    {
+      "name": "GET /api/programs",
+      "status": 200,
+      "contentType": "application/json; charset=utf-8",
+      "pass": true
+    },
+    {
+      "name": "JSON /api/programs",
+      "actual": "object",
+      "expected": "object",
+      "pass": true
+    },
+    {
+      "name": "GET /api/planning-windows",
+      "status": 200,
+      "contentType": "application/json; charset=utf-8",
+      "pass": true
+    },
+    {
+      "name": "JSON /api/planning-windows",
+      "actual": "object",
+      "expected": "object",
+      "pass": true
+    },
+    {
+      "name": "GET /api/source-report",
+      "status": 200,
+      "contentType": "application/json; charset=utf-8",
+      "pass": true
+    },
+    {
+      "name": "JSON /api/source-report",
+      "actual": "object",
+      "expected": "object",
+      "pass": true
+    },
+    {
+      "name": "GET /api/observed-timetable",
+      "status": 200,
+      "contentType": "application/json; charset=utf-8",
+      "pass": true
+    },
+    {
+      "name": "JSON /api/observed-timetable",
+      "actual": "object",
+      "expected": "object",
+      "pass": true
+    },
+    {
+      "name": "bundle bsc-civil",
+      "actual": [
+        200,
+        "bsc-civil",
+        "2026-2027"
+      ],
+      "expected": [
+        200,
+        "bsc-civil",
+        "2026-2027"
+      ],
+      "pass": true
+    },
+    {
+      "name": "bundle bsc-bio",
+      "actual": [
+        200,
+        "bsc-bio",
+        "2026-2027"
+      ],
+      "expected": [
+        200,
+        "bsc-bio",
+        "2026-2027"
+      ],
+      "pass": true
+    },
+    {
+      "name": "bundle bsc-elec",
+      "actual": [
+        200,
+        "bsc-elec",
+        "2026-2027"
+      ],
+      "expected": [
+        200,
+        "bsc-elec",
+        "2026-2027"
+      ],
+      "pass": true
+    },
+    {
+      "name": "bundle bsc-mech",
+      "actual": [
+        200,
+        "bsc-mech",
+        "2026-2027"
+      ],
+      "expected": [
+        200,
+        "bsc-mech",
+        "2026-2027"
+      ],
+      "pass": true
+    },
+    {
+      "name": "bundle bsc-software2",
+      "actual": [
+        200,
+        "bsc-software2",
+        "2026-2027"
+      ],
+      "expected": [
+        200,
+        "bsc-software2",
+        "2026-2027"
+      ],
+      "pass": true
+    },
+    {
+      "name": "bundle bsc-software",
+      "actual": [
+        200,
+        "bsc-software",
+        "2026-2027"
+      ],
+      "expected": [
+        200,
+        "bsc-software",
+        "2026-2027"
+      ],
+      "pass": true
+    },
+    {
+      "name": "bundle bsc-ind",
+      "actual": [
+        200,
+        "bsc-ind",
+        "2026-2027"
+      ],
+      "expected": [
+        200,
+        "bsc-ind",
+        "2026-2027"
+      ],
+      "pass": true
+    },
+    {
+      "name": "bundle bsc3-software",
+      "actual": [
+        200,
+        "bsc3-software",
+        "2026-2027"
+      ],
+      "expected": [
+        200,
+        "bsc3-software",
+        "2026-2027"
+      ],
+      "pass": true
+    },
+    {
+      "name": "bundle bsc-math",
+      "actual": [
+        200,
+        "bsc-math",
+        "2026-2027"
+      ],
+      "expected": [
+        200,
+        "bsc-math",
+        "2026-2027"
+      ],
+      "pass": true
+    },
+    {
+      "name": "bundle bsc-elec-mech",
+      "actual": [
+        200,
+        "bsc-elec-mech",
+        "2026-2027"
+      ],
+      "expected": [
+        200,
+        "bsc-elec-mech",
+        "2026-2027"
+      ],
+      "pass": true
+    },
+    {
+      "name": "bundle bsc-elec-math",
+      "actual": [
+        200,
+        "bsc-elec-math",
+        "2026-2027"
+      ],
+      "expected": [
+        200,
+        "bsc-elec-math",
+        "2026-2027"
+      ],
+      "pass": true
+    },
+    {
+      "name": "bundle msc-bio",
+      "actual": [
+        200,
+        "msc-bio",
+        "2026-2027"
+      ],
+      "expected": [
+        200,
+        "msc-bio",
+        "2026-2027"
+      ],
+      "pass": true
+    },
+    {
+      "name": "bundle msc-ind2",
+      "actual": [
+        200,
+        "msc-ind2",
+        "2026-2027"
+      ],
+      "expected": [
+        200,
+        "msc-ind2",
+        "2026-2027"
+      ],
+      "pass": true
+    },
+    {
+      "name": "bundle msc-software",
+      "actual": [
+        200,
+        "msc-software",
+        "2026-2027"
+      ],
+      "expected": [
+        200,
+        "msc-software",
+        "2026-2027"
+      ],
+      "pass": true
+    },
+    {
+      "name": "bundle msc-ind",
+      "actual": [
+        200,
+        "msc-ind",
+        "2026-2027"
+      ],
+      "expected": [
+        200,
+        "msc-ind",
+        "2026-2027"
+      ],
+      "pass": true
+    },
+    {
+      "name": "invalid bundle ",
+      "actual": 404,
+      "expected": 404,
+      "pass": true
+    },
+    {
+      "name": "invalid bundle ?program=unknown&year=2026-2027",
+      "actual": 404,
+      "expected": 404,
+      "pass": true
+    },
+    {
+      "name": "invalid bundle ?program=bsc-software",
+      "actual": 404,
+      "expected": 404,
+      "pass": true
+    },
+    {
+      "name": "invalid bundle ?program=bsc-software&year=1900-1901",
+      "actual": 404,
+      "expected": 404,
+      "pass": true
+    },
+    {
+      "name": "invalid bundle ?program=msc-software&year=2025-2026",
+      "actual": 404,
+      "expected": 404,
+      "pass": true
+    },
+    {
+      "name": "invalid bundle ?program=../../server&year=2026-2027",
+      "actual": 404,
+      "expected": 404,
+      "pass": true
+    },
+    {
+      "name": "invalid bundle ?program[]=bsc-software&year=2026-2027",
+      "actual": 404,
+      "expected": 404,
+      "pass": true
+    },
+    {
+      "name": "unsupported method",
+      "actual": 405,
+      "expected": 405,
+      "pass": true
+    },
+    {
+      "name": "HEAD",
+      "actual": [
+        200,
+        ""
+      ],
+      "expected": [
+        200,
+        ""
+      ],
+      "pass": true
+    },
+    {
+      "name": "search valid",
+      "actual": 200,
+      "expected": 200,
+      "pass": true
+    },
+    {
+      "name": "search missing",
+      "actual": 400,
+      "expected": 400,
+      "pass": true
+    },
+    {
+      "name": "search error missing",
+      "actual": "string",
+      "expected": "string",
+      "pass": true
+    },
+    {
+      "name": "search empty",
+      "actual": 400,
+      "expected": 400,
+      "pass": true
+    },
+    {
+      "name": "search error empty",
+      "actual": "string",
+      "expected": "string",
+      "pass": true
+    },
+    {
+      "name": "search wrong type",
+      "actual": 400,
+      "expected": 400,
+      "pass": true
+    },
+    {
+      "name": "search error wrong type",
+      "actual": "string",
+      "expected": "string",
+      "pass": true
+    },
+    {
+      "name": "search long",
+      "actual": 400,
+      "expected": 400,
+      "pass": true
+    },
+    {
+      "name": "search error long",
+      "actual": "string",
+      "expected": "string",
+      "pass": true
+    },
+    {
+      "name": "search oversize",
+      "actual": 413,
+      "expected": 413,
+      "pass": true
+    },
+    {
+      "name": "search error oversize",
+      "actual": "string",
+      "expected": "string",
+      "pass": true
+    },
+    {
+      "name": "search unknown scope",
+      "actual": 400,
+      "expected": 400,
+      "pass": true
+    },
+    {
+      "name": "search error unknown scope",
+      "actual": "string",
+      "expected": "string",
+      "pass": true
+    },
+    {
+      "name": "search missing year",
+      "actual": 400,
+      "expected": 400,
+      "pass": true
+    },
+    {
+      "name": "search error missing year",
+      "actual": "string",
+      "expected": "string",
+      "pass": true
+    },
+    {
+      "name": "malformed",
+      "actual": 400,
+      "expected": 400,
+      "pass": true
+    },
+    {
+      "name": "wrong MIME",
+      "actual": 415,
+      "expected": 415,
+      "pass": true
+    },
+    {
+      "name": "cross-origin",
+      "actual": 403,
+      "expected": 403,
+      "pass": true
+    }
+  ],
+  "data": [
+    {
+      "program": "bsc-civil",
+      "degree": "bsc",
+      "year": "2026-2027",
+      "status": "verified",
+      "courses": 40,
+      "duplicates": 0,
+      "unknownPrerequisites": [],
+      "missingCredits": 2,
+      "unknownRequirements": 40,
+      "unclassifiedSemesters": 0,
+      "validationError": null
+    },
+    {
+      "program": "bsc-bio",
+      "degree": "bsc",
+      "year": "2026-2027",
+      "status": "verified",
+      "courses": 55,
+      "duplicates": 0,
+      "unknownPrerequisites": [],
+      "missingCredits": 5,
+      "unknownRequirements": 55,
+      "unclassifiedSemesters": 0,
+      "validationError": null
+    },
+    {
+      "program": "bsc-elec",
+      "degree": "bsc",
+      "year": "2026-2027",
+      "status": "unavailable",
+      "courses": 0,
+      "duplicates": 0,
+      "unknownPrerequisites": [],
+      "missingCredits": 0,
+      "unknownRequirements": 0,
+      "unclassifiedSemesters": 0,
+      "validationError": null
+    },
+    {
+      "program": "bsc-mech",
+      "degree": "bsc",
+      "year": "2026-2027",
+      "status": "verified",
+      "courses": 32,
+      "duplicates": 0,
+      "unknownPrerequisites": [],
+      "missingCredits": 5,
+      "unknownRequirements": 32,
+      "unclassifiedSemesters": 0,
+      "validationError": null
+    },
+    {
+      "program": "bsc-software2",
+      "degree": "bsc",
+      "year": "2026-2027",
+      "status": "verified",
+      "courses": 45,
+      "duplicates": 0,
+      "unknownPrerequisites": [],
+      "missingCredits": 3,
+      "unknownRequirements": 45,
+      "unclassifiedSemesters": 0,
+      "validationError": null
+    },
+    {
+      "program": "bsc-software",
+      "degree": "bsc",
+      "year": "2026-2027",
+      "status": "verified",
+      "courses": 44,
+      "duplicates": 0,
+      "unknownPrerequisites": [],
+      "missingCredits": 4,
+      "unknownRequirements": 13,
+      "unclassifiedSemesters": 0,
+      "validationError": null
+    },
+    {
+      "program": "bsc-ind",
+      "degree": "bsc",
+      "year": "2026-2027",
+      "status": "verified",
+      "courses": 44,
+      "duplicates": 0,
+      "unknownPrerequisites": [],
+      "missingCredits": 3,
+      "unknownRequirements": 44,
+      "unclassifiedSemesters": 0,
+      "validationError": null
+    },
+    {
+      "program": "bsc3-software",
+      "degree": "bsc",
+      "year": "2026-2027",
+      "status": "verified",
+      "courses": 26,
+      "duplicates": 0,
+      "unknownPrerequisites": [],
+      "missingCredits": 2,
+      "unknownRequirements": 26,
+      "unclassifiedSemesters": 0,
+      "validationError": null
+    },
+    {
+      "program": "bsc-math",
+      "degree": "bsc",
+      "year": "2026-2027",
+      "status": "verified",
+      "courses": 24,
+      "duplicates": 0,
+      "unknownPrerequisites": [],
+      "missingCredits": 3,
+      "unknownRequirements": 24,
+      "unclassifiedSemesters": 0,
+      "validationError": null
+    },
+    {
+      "program": "bsc-elec-mech",
+      "degree": "bsc",
+      "year": "2026-2027",
+      "status": "unavailable",
+      "courses": 0,
+      "duplicates": 0,
+      "unknownPrerequisites": [],
+      "missingCredits": 0,
+      "unknownRequirements": 0,
+      "unclassifiedSemesters": 0,
+      "validationError": null
+    },
+    {
+      "program": "bsc-elec-math",
+      "degree": "bsc",
+      "year": "2026-2027",
+      "status": "unavailable",
+      "courses": 0,
+      "duplicates": 0,
+      "unknownPrerequisites": [],
+      "missingCredits": 0,
+      "unknownRequirements": 0,
+      "unclassifiedSemesters": 0,
+      "validationError": null
+    },
+    {
+      "program": "msc-bio",
+      "degree": "msc",
+      "year": "2026-2027",
+      "status": "verified",
+      "courses": 41,
+      "duplicates": 0,
+      "unknownPrerequisites": [],
+      "missingCredits": 32,
+      "unknownRequirements": 41,
+      "unclassifiedSemesters": 41,
+      "validationError": null
+    },
+    {
+      "program": "msc-ind2",
+      "degree": "msc",
+      "year": "2026-2027",
+      "status": "verified",
+      "courses": 22,
+      "duplicates": 0,
+      "unknownPrerequisites": [],
+      "missingCredits": 0,
+      "unknownRequirements": 22,
+      "unclassifiedSemesters": 22,
+      "validationError": null
+    },
+    {
+      "program": "msc-software",
+      "degree": "msc",
+      "year": "2026-2027",
+      "status": "verified",
+      "courses": 14,
+      "duplicates": 0,
+      "unknownPrerequisites": [],
+      "missingCredits": 0,
+      "unknownRequirements": 14,
+      "unclassifiedSemesters": 14,
+      "validationError": null
+    },
+    {
+      "program": "msc-ind",
+      "degree": "msc",
+      "year": "2026-2027",
+      "status": "verified",
+      "courses": 36,
+      "duplicates": 0,
+      "unknownPrerequisites": [],
+      "missingCredits": 0,
+      "unknownRequirements": 36,
+      "unclassifiedSemesters": 36,
+      "validationError": null
+    }
+  ],
+  "browser": [
+    {
+      "name": "Hebrew/RTL",
+      "actual": [
+        "he",
+        "rtl"
+      ],
+      "expected": [
+        "he",
+        "rtl"
+      ],
+      "pass": true
+    },
+    {
+      "name": "BSc course 61741 visible",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "real generation safely unavailable",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "explicit unselected course retained after completion",
+      "actual": true,
+      "expected": false,
+      "pass": false
+    },
+    {
+      "name": "completed keyboard focus retained",
+      "actual": false,
+      "expected": true,
+      "pass": false
+    },
+    {
+      "name": "navigation assistant",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "navigation faq",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "navigation planner",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "dependent degree reset",
+      "actual": [
+        4,
+        true,
+        "2026-2027"
+      ],
+      "expected": [
+        4,
+        true,
+        "2026-2027"
+      ],
+      "pass": true
+    },
+    {
+      "name": "MSc does not leak BSc course",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "name": "unsupported curriculum disclosed, no invented courses",
+      "actual": [
+        0,
+        true,
+        true
+      ],
+      "expected": [
+        0,
+        true,
+        true
+      ],
+      "pass": true
+    },
+    {
+      "name": "reduced-motion preference exposed",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "bundle failure leaves selection and enables retry",
+      "actual": [
+        true,
+        true
+      ],
+      "expected": [
+        true,
+        true
+      ],
+      "pass": true
+    },
+    {
+      "name": "optional report failure does not block onboarding",
+      "actual": false,
+      "expected": true,
+      "pass": false
+    },
+    {
+      "name": "registry failure disables continue",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "no uncaught exceptions",
+      "actual": 0,
+      "expected": 0,
+      "pass": true
+    }
+  ],
+  "layouts": [
+    {
+      "phase": "selection",
+      "width": 360,
+      "scrollWidth": 360,
+      "clipped": [],
+      "font": "Arial, \"Noto Sans Hebrew\", sans-serif",
+      "pass": true
+    },
+    {
+      "phase": "planner",
+      "width": 360,
+      "scrollWidth": 360,
+      "clipped": [],
+      "font": "Arial, \"Noto Sans Hebrew\", sans-serif",
+      "pass": true
+    },
+    {
+      "phase": "assistant",
+      "width": 360,
+      "scrollWidth": 360,
+      "clipped": [],
+      "font": "Arial, \"Noto Sans Hebrew\", sans-serif",
+      "pass": true
+    },
+    {
+      "phase": "faq",
+      "width": 360,
+      "scrollWidth": 360,
+      "clipped": [],
+      "font": "Arial, \"Noto Sans Hebrew\", sans-serif",
+      "pass": true
+    },
+    {
+      "phase": "selection",
+      "width": 390,
+      "scrollWidth": 390,
+      "clipped": [],
+      "font": "Arial, \"Noto Sans Hebrew\", sans-serif",
+      "pass": true
+    },
+    {
+      "phase": "planner",
+      "width": 390,
+      "scrollWidth": 390,
+      "clipped": [],
+      "font": "Arial, \"Noto Sans Hebrew\", sans-serif",
+      "pass": true
+    },
+    {
+      "phase": "assistant",
+      "width": 390,
+      "scrollWidth": 390,
+      "clipped": [],
+      "font": "Arial, \"Noto Sans Hebrew\", sans-serif",
+      "pass": true
+    },
+    {
+      "phase": "faq",
+      "width": 390,
+      "scrollWidth": 390,
+      "clipped": [],
+      "font": "Arial, \"Noto Sans Hebrew\", sans-serif",
+      "pass": true
+    },
+    {
+      "phase": "selection",
+      "width": 430,
+      "scrollWidth": 430,
+      "clipped": [],
+      "font": "Arial, \"Noto Sans Hebrew\", sans-serif",
+      "pass": true
+    },
+    {
+      "phase": "planner",
+      "width": 430,
+      "scrollWidth": 430,
+      "clipped": [],
+      "font": "Arial, \"Noto Sans Hebrew\", sans-serif",
+      "pass": true
+    },
+    {
+      "phase": "assistant",
+      "width": 430,
+      "scrollWidth": 430,
+      "clipped": [],
+      "font": "Arial, \"Noto Sans Hebrew\", sans-serif",
+      "pass": true
+    },
+    {
+      "phase": "faq",
+      "width": 430,
+      "scrollWidth": 430,
+      "clipped": [],
+      "font": "Arial, \"Noto Sans Hebrew\", sans-serif",
+      "pass": true
+    },
+    {
+      "phase": "selection",
+      "width": 768,
+      "scrollWidth": 753,
+      "clipped": [],
+      "font": "Arial, \"Noto Sans Hebrew\", sans-serif",
+      "pass": true
+    },
+    {
+      "phase": "planner",
+      "width": 768,
+      "scrollWidth": 753,
+      "clipped": [],
+      "font": "Arial, \"Noto Sans Hebrew\", sans-serif",
+      "pass": true
+    },
+    {
+      "phase": "assistant",
+      "width": 768,
+      "scrollWidth": 753,
+      "clipped": [],
+      "font": "Arial, \"Noto Sans Hebrew\", sans-serif",
+      "pass": true
+    },
+    {
+      "phase": "faq",
+      "width": 768,
+      "scrollWidth": 753,
+      "clipped": [],
+      "font": "Arial, \"Noto Sans Hebrew\", sans-serif",
+      "pass": true
+    },
+    {
+      "phase": "selection",
+      "width": 1024,
+      "scrollWidth": 1009,
+      "clipped": [],
+      "font": "Arial, \"Noto Sans Hebrew\", sans-serif",
+      "pass": true
+    },
+    {
+      "phase": "planner",
+      "width": 1024,
+      "scrollWidth": 1009,
+      "clipped": [],
+      "font": "Arial, \"Noto Sans Hebrew\", sans-serif",
+      "pass": true
+    },
+    {
+      "phase": "assistant",
+      "width": 1024,
+      "scrollWidth": 1009,
+      "clipped": [],
+      "font": "Arial, \"Noto Sans Hebrew\", sans-serif",
+      "pass": true
+    },
+    {
+      "phase": "faq",
+      "width": 1024,
+      "scrollWidth": 1009,
+      "clipped": [],
+      "font": "Arial, \"Noto Sans Hebrew\", sans-serif",
+      "pass": true
+    },
+    {
+      "phase": "selection",
+      "width": 1280,
+      "scrollWidth": 1265,
+      "clipped": [],
+      "font": "Arial, \"Noto Sans Hebrew\", sans-serif",
+      "pass": true
+    },
+    {
+      "phase": "planner",
+      "width": 1280,
+      "scrollWidth": 1265,
+      "clipped": [],
+      "font": "Arial, \"Noto Sans Hebrew\", sans-serif",
+      "pass": true
+    },
+    {
+      "phase": "assistant",
+      "width": 1280,
+      "scrollWidth": 1265,
+      "clipped": [],
+      "font": "Arial, \"Noto Sans Hebrew\", sans-serif",
+      "pass": true
+    },
+    {
+      "phase": "faq",
+      "width": 1280,
+      "scrollWidth": 1265,
+      "clipped": [],
+      "font": "Arial, \"Noto Sans Hebrew\", sans-serif",
+      "pass": true
+    },
+    {
+      "phase": "selection",
+      "width": 1440,
+      "scrollWidth": 1425,
+      "clipped": [],
+      "font": "Arial, \"Noto Sans Hebrew\", sans-serif",
+      "pass": true
+    },
+    {
+      "phase": "planner",
+      "width": 1440,
+      "scrollWidth": 1425,
+      "clipped": [],
+      "font": "Arial, \"Noto Sans Hebrew\", sans-serif",
+      "pass": true
+    },
+    {
+      "phase": "assistant",
+      "width": 1440,
+      "scrollWidth": 1425,
+      "clipped": [],
+      "font": "Arial, \"Noto Sans Hebrew\", sans-serif",
+      "pass": true
+    },
+    {
+      "phase": "faq",
+      "width": 1440,
+      "scrollWidth": 1425,
+      "clipped": [],
+      "font": "Arial, \"Noto Sans Hebrew\", sans-serif",
+      "pass": true
+    }
+  ],
+  "exceptions": [],
+  "consoleErrors": [],
+  "failedRequests": [],
+  "httpErrors": [
+    {
+      "url": "http://127.0.0.1:43703/favicon.ico",
+      "status": 404
+    },
+    {
+      "url": "http://127.0.0.1:43703/favicon.ico",
+      "status": 404
+    },
+    {
+      "url": "http://127.0.0.1:43703/api/program-data?program=bsc-software&year=2026-2027",
+      "status": 503
+    },
+    {
+      "url": "http://127.0.0.1:43703/api/source-report",
+      "status": 503
+    },
+    {
+      "url": "http://127.0.0.1:43703/api/programs",
+      "status": 503
+    }
+  ],
+  "notes": [
+    {
+      "refresh": {
+        "selectionVisible": true,
+        "plannerHidden": true,
+        "localStorageKeys": []
+      }
+    },
+    {
+      "focus": {
+        "id": "choose-degree",
+        "outline": "rgb(192, 147, 67) solid 3px"
+      }
+    },
+    {
+      "comboboxNames": [
+        "סוג תואר",
+        "תכנית לימודים",
+        "שנת כניסה / שנתון"
+      ]
+    },
+    {
+      "registryRetryButton": {
+        "exists": false,
+        "visible": false
+      }
+    }
+  ]
+}
