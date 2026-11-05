@@ -1,0 +1,4 @@
+
+> braude-academic-assistant@0.1.0 check
+> node --check server.js && node --check public/app.js && node --check public/core.js && node --check public/knowledge.js && node --check public/programs.js && node --check public/planning.js && node --check lib/live-search.js && node --check public/api-client.js && node --check public/data-validation.js && node --check public/bootstrap.js
+

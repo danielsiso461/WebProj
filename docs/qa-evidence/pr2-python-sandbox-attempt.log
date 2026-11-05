@@ -1,0 +1,9 @@
+
+> braude-academic-assistant@0.1.0 test:python
+> python3 -m unittest discover -s test -p '*_test.py'
+
+....
+----------------------------------------------------------------------
+Ran 4 tests in 0.025s
+
+OK

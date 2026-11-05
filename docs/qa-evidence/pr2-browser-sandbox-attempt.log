@@ -1,0 +1,10 @@
+
+> braude-academic-assistant@0.1.0 test:browser
+> node scripts/browser-smoke.js
+
+Warning: Detected unsettled top-level await at file:///workspace/work/pr2/scripts/browser-smoke.js:13
+ await new Promise(r=>server.listen(0,'127.0.0.1',r));
+ ^
+
+
+

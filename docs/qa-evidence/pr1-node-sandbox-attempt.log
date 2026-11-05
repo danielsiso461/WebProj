@@ -1,0 +1,6 @@
+
+> braude-academic-assistant@0.1.0 test
+> node --test
+
+✔ test/api-client.test.js (144.335884ms)
+✔ test/core.test.js (107.591669ms)

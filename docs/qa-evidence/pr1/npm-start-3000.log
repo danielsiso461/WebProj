@@ -1,0 +1,5 @@
+
+> braude-academic-assistant@0.1.0 start
+> node server.js
+
+Academic Assistant listening on port 3000
