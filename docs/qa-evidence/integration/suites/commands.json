@@ -1,0 +1,53 @@
+[
+  {
+    "name": "install",
+    "command": [
+      "npm",
+      "install",
+      "--ignore-scripts",
+      "--no-audit",
+      "--no-fund"
+    ],
+    "exit": 0,
+    "seconds": 0.42
+  },
+  {
+    "name": "check",
+    "command": [
+      "npm",
+      "run",
+      "check"
+    ],
+    "exit": 0,
+    "seconds": 0.62
+  },
+  {
+    "name": "node",
+    "command": [
+      "npm",
+      "test"
+    ],
+    "exit": 0,
+    "seconds": 1.37
+  },
+  {
+    "name": "python",
+    "command": [
+      "npm",
+      "run",
+      "test:python"
+    ],
+    "exit": 0,
+    "seconds": 0.47
+  },
+  {
+    "name": "browser",
+    "command": [
+      "npm",
+      "run",
+      "test:browser"
+    ],
+    "exit": 0,
+    "seconds": 5.34
+  }
+]

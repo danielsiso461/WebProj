@@ -1,0 +1,374 @@
+{
+  "mode": "final",
+  "widths": [
+    360,
+    390,
+    430,
+    768,
+    1024,
+    1280,
+    1440
+  ],
+  "checks": [
+    {
+      "accessibleSelectNames": [
+        "סוג תואר",
+        "שנת כניסה / שנתון",
+        "תכנית לימודים"
+      ]
+    },
+    {
+      "panel": "selection-360",
+      "width": 360,
+      "scrollWidth": 360,
+      "clipped": [],
+      "smallTargets": []
+    },
+    {
+      "panel": "selection-390",
+      "width": 390,
+      "scrollWidth": 390,
+      "clipped": [],
+      "smallTargets": []
+    },
+    {
+      "panel": "selection-430",
+      "width": 430,
+      "scrollWidth": 430,
+      "clipped": [],
+      "smallTargets": []
+    },
+    {
+      "panel": "selection-768",
+      "width": 768,
+      "scrollWidth": 753,
+      "clipped": [],
+      "smallTargets": []
+    },
+    {
+      "panel": "selection-1024",
+      "width": 1024,
+      "scrollWidth": 1009,
+      "clipped": [],
+      "smallTargets": []
+    },
+    {
+      "panel": "selection-1280",
+      "width": 1280,
+      "scrollWidth": 1265,
+      "clipped": [],
+      "smallTargets": []
+    },
+    {
+      "panel": "selection-1440",
+      "width": 1440,
+      "scrollWidth": 1425,
+      "clipped": [],
+      "smallTargets": []
+    },
+    {
+      "panel": "planner-360",
+      "width": 360,
+      "scrollWidth": 360,
+      "clipped": [],
+      "smallTargets": []
+    },
+    {
+      "panel": "assistant-360",
+      "width": 360,
+      "scrollWidth": 360,
+      "clipped": [],
+      "smallTargets": []
+    },
+    {
+      "panel": "faq-360",
+      "width": 360,
+      "scrollWidth": 360,
+      "clipped": [],
+      "smallTargets": []
+    },
+    {
+      "panel": "planner-390",
+      "width": 390,
+      "scrollWidth": 390,
+      "clipped": [],
+      "smallTargets": []
+    },
+    {
+      "panel": "assistant-390",
+      "width": 390,
+      "scrollWidth": 390,
+      "clipped": [],
+      "smallTargets": []
+    },
+    {
+      "panel": "faq-390",
+      "width": 390,
+      "scrollWidth": 390,
+      "clipped": [],
+      "smallTargets": []
+    },
+    {
+      "panel": "planner-430",
+      "width": 430,
+      "scrollWidth": 430,
+      "clipped": [],
+      "smallTargets": []
+    },
+    {
+      "panel": "assistant-430",
+      "width": 430,
+      "scrollWidth": 430,
+      "clipped": [],
+      "smallTargets": []
+    },
+    {
+      "panel": "faq-430",
+      "width": 430,
+      "scrollWidth": 430,
+      "clipped": [],
+      "smallTargets": []
+    },
+    {
+      "panel": "planner-768",
+      "width": 768,
+      "scrollWidth": 753,
+      "clipped": [],
+      "smallTargets": []
+    },
+    {
+      "panel": "assistant-768",
+      "width": 768,
+      "scrollWidth": 753,
+      "clipped": [],
+      "smallTargets": []
+    },
+    {
+      "panel": "faq-768",
+      "width": 768,
+      "scrollWidth": 753,
+      "clipped": [],
+      "smallTargets": []
+    },
+    {
+      "panel": "planner-1024",
+      "width": 1024,
+      "scrollWidth": 1009,
+      "clipped": [],
+      "smallTargets": []
+    },
+    {
+      "panel": "assistant-1024",
+      "width": 1024,
+      "scrollWidth": 1009,
+      "clipped": [],
+      "smallTargets": []
+    },
+    {
+      "panel": "faq-1024",
+      "width": 1024,
+      "scrollWidth": 1009,
+      "clipped": [],
+      "smallTargets": []
+    },
+    {
+      "panel": "planner-1280",
+      "width": 1280,
+      "scrollWidth": 1265,
+      "clipped": [],
+      "smallTargets": []
+    },
+    {
+      "panel": "assistant-1280",
+      "width": 1280,
+      "scrollWidth": 1265,
+      "clipped": [],
+      "smallTargets": []
+    },
+    {
+      "panel": "faq-1280",
+      "width": 1280,
+      "scrollWidth": 1265,
+      "clipped": [],
+      "smallTargets": []
+    },
+    {
+      "panel": "planner-1440",
+      "width": 1440,
+      "scrollWidth": 1425,
+      "clipped": [],
+      "smallTargets": []
+    },
+    {
+      "panel": "assistant-1440",
+      "width": 1440,
+      "scrollWidth": 1425,
+      "clipped": [],
+      "smallTargets": []
+    },
+    {
+      "panel": "faq-1440",
+      "width": 1440,
+      "scrollWidth": 1425,
+      "clipped": [],
+      "smallTargets": []
+    },
+    {
+      "completedCheckboxRetainsFocus": true
+    },
+    {
+      "panel": "source-import-open-390",
+      "width": 390,
+      "scrollWidth": 390,
+      "clipped": [],
+      "smallTargets": []
+    },
+    {
+      "panel": "chat-response-390",
+      "width": 390,
+      "scrollWidth": 390,
+      "clipped": [],
+      "smallTargets": []
+    },
+    {
+      "panel": "faq-search-390",
+      "width": 390,
+      "scrollWidth": 390,
+      "clipped": [],
+      "smallTargets": []
+    },
+    {
+      "panel": "long-program-360",
+      "width": 360,
+      "scrollWidth": 360,
+      "clipped": [],
+      "smallTargets": []
+    },
+    {
+      "panel": "long-program-768",
+      "width": 768,
+      "scrollWidth": 753,
+      "clipped": [],
+      "smallTargets": []
+    },
+    {
+      "panel": "long-program-1024",
+      "width": 1024,
+      "scrollWidth": 1009,
+      "clipped": [],
+      "smallTargets": []
+    },
+    {
+      "panel": "unavailable-program-390",
+      "width": 390,
+      "scrollWidth": 390,
+      "clipped": [],
+      "smallTargets": []
+    }
+  ],
+  "contrasts": [
+    {
+      "foreground": "ink",
+      "background": "surface",
+      "minimum": 4.5,
+      "ratio": 13.84
+    },
+    {
+      "foreground": "muted",
+      "background": "surface",
+      "minimum": 4.5,
+      "ratio": 6.29
+    },
+    {
+      "foreground": "muted",
+      "background": "canvas",
+      "minimum": 4.5,
+      "ratio": 5.87
+    },
+    {
+      "foreground": "accent",
+      "background": "surface",
+      "minimum": 4.5,
+      "ratio": 7.6
+    },
+    {
+      "foreground": "accent",
+      "background": "accent-soft",
+      "minimum": 4.5,
+      "ratio": 6.78
+    },
+    {
+      "foreground": "warning-ink",
+      "background": "warning-bg",
+      "minimum": 4.5,
+      "ratio": 6.77
+    },
+    {
+      "foreground": "error",
+      "background": "error-bg",
+      "minimum": 4.5,
+      "ratio": 6.6
+    },
+    {
+      "foreground": "control-border",
+      "background": "surface",
+      "minimum": 3,
+      "ratio": 3.23
+    },
+    {
+      "foreground": "focus",
+      "background": "surface",
+      "minimum": 3,
+      "ratio": 7.96
+    }
+  ],
+  "screenshots": [
+    "/workspace/work/evidence/pr2-ui/native-select-focus.png",
+    "/workspace/work/evidence/pr2-ui/selection-360.png",
+    "/workspace/work/evidence/pr2-ui/selection-390.png",
+    "/workspace/work/evidence/pr2-ui/selection-430.png",
+    "/workspace/work/evidence/pr2-ui/selection-768.png",
+    "/workspace/work/evidence/pr2-ui/selection-1024.png",
+    "/workspace/work/evidence/pr2-ui/selection-1280.png",
+    "/workspace/work/evidence/pr2-ui/selection-1440.png",
+    "/workspace/work/evidence/pr2-ui/planner-360.png",
+    "/workspace/work/evidence/pr2-ui/assistant-360.png",
+    "/workspace/work/evidence/pr2-ui/faq-360.png",
+    "/workspace/work/evidence/pr2-ui/planner-390.png",
+    "/workspace/work/evidence/pr2-ui/assistant-390.png",
+    "/workspace/work/evidence/pr2-ui/faq-390.png",
+    "/workspace/work/evidence/pr2-ui/planner-430.png",
+    "/workspace/work/evidence/pr2-ui/assistant-430.png",
+    "/workspace/work/evidence/pr2-ui/faq-430.png",
+    "/workspace/work/evidence/pr2-ui/planner-768.png",
+    "/workspace/work/evidence/pr2-ui/assistant-768.png",
+    "/workspace/work/evidence/pr2-ui/faq-768.png",
+    "/workspace/work/evidence/pr2-ui/planner-1024.png",
+    "/workspace/work/evidence/pr2-ui/assistant-1024.png",
+    "/workspace/work/evidence/pr2-ui/faq-1024.png",
+    "/workspace/work/evidence/pr2-ui/planner-1280.png",
+    "/workspace/work/evidence/pr2-ui/assistant-1280.png",
+    "/workspace/work/evidence/pr2-ui/faq-1280.png",
+    "/workspace/work/evidence/pr2-ui/planner-1440.png",
+    "/workspace/work/evidence/pr2-ui/assistant-1440.png",
+    "/workspace/work/evidence/pr2-ui/faq-1440.png",
+    "/workspace/work/evidence/pr2-ui/source-import-open-390.png",
+    "/workspace/work/evidence/pr2-ui/chat-response-390.png",
+    "/workspace/work/evidence/pr2-ui/faq-search-390.png",
+    "/workspace/work/evidence/pr2-ui/long-program-360.png",
+    "/workspace/work/evidence/pr2-ui/long-program-768.png",
+    "/workspace/work/evidence/pr2-ui/long-program-1024.png",
+    "/workspace/work/evidence/pr2-ui/selection-loading-390.png",
+    "/workspace/work/evidence/pr2-ui/selection-error-390.png",
+    "/workspace/work/evidence/pr2-ui/unavailable-program-390.png",
+    "/workspace/work/evidence/pr2-ui/registry-loading-390.png",
+    "/workspace/work/evidence/pr2-ui/registry-error-390.png"
+  ],
+  "uncaughtExceptions": [],
+  "consoleErrors": [],
+  "notes": [
+    "Search results and the error/loading captures use explicit test transport fixtures.",
+    "Native dropdown keyboard selection was exercised; headless screenshots do not capture the browser-owned popup menu layer.",
+    "No live college-source requests, full WCAG audit, or non-Chromium browser coverage claimed."
+  ]
+}

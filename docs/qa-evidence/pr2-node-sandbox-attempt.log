@@ -1,0 +1,8 @@
+
+> braude-academic-assistant@0.1.0 test
+> node --test
+
+✔ test/core.test.js (141.807704ms)
+✔ test/knowledge.test.js (124.4723ms)
+✔ test/live-search.test.js (72.927733ms)
+✔ test/planning.test.js (99.262521ms)

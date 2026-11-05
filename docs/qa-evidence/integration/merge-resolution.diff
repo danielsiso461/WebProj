@@ -1,0 +1,215 @@
+diff --cc public/app.js
+index 7209a04,776978e..0000000
+--- a/public/app.js
++++ b/public/app.js
+@@@ -19,14 -12,19 +19,19 @@@ function sourceLink(source)
+   box.append(el('small',scope+' · '+(source.checkedAt||'תאריך לא ידוע')+(source.academicYear?' · שנתון '+source.academicYear:'')));return box;
+  }
+  function options(){return {year:Number($('year').value),semester:Number($('semester').value),completed:[...completed],days:[...document.querySelectorAll('#days input:checked')].map(x=>Number(x.value)),academicYear:$('curriculum-select').value,planningConfig,selected:[...selected]};}
+ -function render(){
+ - const recommendations=recommend(data,options());selected=new Set(recommendations.filter(c=>c.eligible).map(c=>c.id));
+ +function render({resetSelection=false}={}){
+ + const recommendations=recommend(data,options());const eligibleIds=recommendations.filter(c=>c.eligible).map(c=>c.id);selected=new Set(resetSelection?eligibleIds:[...selected].filter(id=>eligibleIds.includes(id)));
+   $('curriculum-year').textContent=data.curriculumYear;
+   $('curriculum-select').replaceChildren(new Option(data.curriculumYear,data.curriculumYear));
+ - $('data-notice').textContent=[data.notice||'',data.status==='verified'?'תכנית שסומנה כמאומתת בקובץ · '+data.verifiedAt:'תכנית הלימודים אינה זמינה לאימות.',data.timetable.status==='demonstration'?'שעות להדגמה בלבד — אין להשתמש לרישום.':data.timetable.status==='verified'?'שעות שסומנו כמאומתות בקובץ; יש לבדוק מול המכללה.':'אין קבוצות או שעות זמינות.',data.timetable.validUntil?'תוקף שעות: '+data.timetable.validFrom+' עד '+data.timetable.validUntil:''].filter(Boolean).join(' ');
+ + $('data-notice').textContent=[data.notice||'',...bundleWarnings,data.status==='verified'?'תכנית שסומנה כמאומתת בקובץ · '+data.verifiedAt:'תכנית הלימודים אינה זמינה לאימות.',data.timetable.status==='demonstration'?'שעות להדגמה בלבד — אין להשתמש לרישום.':data.timetable.status==='verified'?'שעות שסומנו כמאומתות בקובץ; יש לבדוק מול המכללה.':'אין קבוצות או שעות זמינות.',data.timetable.validUntil?'תוקף שעות: '+data.timetable.validFrom+' עד '+data.timetable.validUntil:''].filter(Boolean).join(' ');
+   $('completed').replaceChildren();
+   if(!data.courses.length)$('completed').append(el('p','אין רשימת קורסים זמינה.','muted'));
+-  for(const c of data.courses){const label=el('label',undefined,'check-row');const input=el('input');input.type='checkbox';input.checked=completed.has(c.id);input.addEventListener('change',()=>{input.checked?completed.add(c.id):completed.delete(c.id);render();});label.append(input,el('span',`${c.name} (${c.id})`));$('completed').append(label);}
++  for(const c of data.courses){const label=el('label',undefined,'check-row');const input=el('input');input.type='checkbox';input.dataset.courseId=c.id;input.checked=completed.has(c.id);input.addEventListener('change',()=>{
++   const focused=document.activeElement===input;const scrollTop=$('completed').scrollTop;
++   input.checked?completed.add(c.id):completed.delete(c.id);render();
++   if(focused)[...$('completed').querySelectorAll('input')].find(node=>node.dataset.courseId===c.id)?.focus({preventScroll:true});
++   $('completed').scrollTop=scrollTop;
++  });const name=el('span');name.append(c.name+' (',el('bdi',c.id),')');label.append(input,name);$('completed').append(label);}
+   $('courses').replaceChildren();
+   if(!recommendations.length)$('courses').append(el('p',data.courses.length?(data.courses.every(c=>c.year===null)?'רשומות קורסים זמינות במאגר הידע. טרם חולצה המלצה מאומתת לפי סמסטר לתכנית זו.':'אין רשומות נוספות לשנה ולסמסטר שנבחרו בכיסוי הנוכחי.'):'אין כרגע קורסים שאפשר להמליץ עליהם ללא המצאת נתונים. אפשר לטעון קובץ מאומת לפי התיעוד.','empty'));
+   for(const c of recommendations){const row=el('div',undefined,'course');const label=el('label',undefined,'check-row');const input=el('input');input.type='checkbox';input.disabled=!c.eligible;input.checked=selected.has(c.id);input.addEventListener('change',()=>{input.checked?selected.add(c.id):selected.delete(c.id);invalidate();});label.append(input,el('strong',c.name));row.append(label,el('small',`${c.id} · ${c.eligible?'דרישות הקדם הרשומות הושלמו':'לא זמין: '+c.reason}`));if(c.credits!==undefined)row.append(el('small',c.credits===null?'נ״ז: לא צוין מספר':c.credits+' נ״ז'));if(c.corequisites?.length)row.append(el('small','קורסים צמודים: '+c.corequisites.join(', ')));if(c.requirementsText)row.append(el('p',c.requirementsText,'muted'));const a=el('a','מקור הקורס ↗');a.href=c.sourceUrl;a.target='_blank';a.rel='noopener noreferrer';row.append(a);$('courses').append(row);}
+@@@ -131,87 -116,64 +136,91 @@@ function renderDegreeOptions()
+   renderDegreeYears();
+  }
+  function renderDegreeYears(){
+ - const program=registry.programs.find(p=>p.id===$('degree-program').value);
+ + const program=registry?.programs.find(p=>p.id===$('degree-program').value&&p.degreeLevel===$('degree-level').value);
++  $('degree-program-name').textContent=program?.name.length>30?program.name:'';
++  $('degree-program').title=program?.name||'';
+ - $('degree-entry-year').replaceChildren(...(program?.entryYears||[]).map(y=>new Option(y.year,y.year)));
+ + if(program?.entryYears.length){$('degree-entry-year').replaceChildren(...program.entryYears.map(y=>new Option(y.year,y.year)));$('degree-entry-year').disabled=false;}
+ + else placeholder($('degree-entry-year'),'אין שנות כניסה מאומתות לבחירה הזו');
+   renderCoverage();
+  }
+  function renderCoverage(){
+ - const program=registry.programs.find(p=>p.id===$('degree-program').value);
+ + const program=registry?.programs.find(p=>p.id===$('degree-program').value&&p.degreeLevel===$('degree-level').value);
+   const year=program?.entryYears.find(y=>y.year===$('degree-entry-year').value);
+ - $('degree-coverage').textContent=year?.coverageLabel||'אין כרגע נתוני שנתון לתכנית זו.';
+ - $('choose-degree').disabled=selectionBusy||!year;
+ - for(const id of ['degree-level','degree-program','degree-entry-year'])$(id).disabled=selectionBusy||!$(id).options.length;
+ + $('degree-coverage').textContent=selectionLoading?'טוען את נתוני התכנית שנבחרה…':year?.coverageLabel||'אין כרגע נתוני שנתון לתכנית זו.';
+ + $('choose-degree').disabled=selectionLoading||!year;
+ + $('choose-degree').textContent=selectionLoading?'טעינת התכנית…':'בחירת התכנית והמשך לתכנון ←';
+ + $('degree-form').setAttribute('aria-busy',String(selectionLoading));
+++ $('degree-load-status').textContent=selectionLoading?'טוען את התכנית…':'';
+  }
+ -// Presentation state only: leave registry, import validation and planning rules unchanged.
+ -const chooseDegreeLabel=$('choose-degree').textContent;
+ -function setSelectionBusy(busy,message=''){
+ - selectionBusy=busy;$('degree-form').setAttribute('aria-busy',String(busy));
+ - $('degree-load-status').textContent=message;$('choose-degree').textContent=busy&&registry?'טוען את התכנית…':chooseDegreeLabel;
+ - for(const id of ['degree-level','degree-program','degree-entry-year'])$(id).disabled=busy||!registry||!$(id).options.length;
+ - if(registry)renderCoverage();
+ +function cancelSelection(){
+ + ++selectionVersion;selectionAbort?.abort();selectionLoading=false;$('degree-error').textContent='';
+  }
+ -for(const id of ['degree-level','degree-program','degree-entry-year'])$(id).addEventListener('change',()=>{$('degree-error').textContent='';});
+ -$('degree-level').addEventListener('change',renderDegreeOptions);
+ -$('degree-program').addEventListener('change',renderDegreeYears);
+ -$('degree-entry-year').addEventListener('change',renderCoverage);
+ +$('degree-level').addEventListener('change',()=>{cancelSelection();renderDegreeOptions();});
+ +$('degree-program').addEventListener('change',()=>{cancelSelection();renderDegreeYears();});
+ +$('degree-entry-year').addEventListener('change',()=>{cancelSelection();renderCoverage();});
+  $('degree-form').addEventListener('submit',async e=>{
+ - e.preventDefault();const version=++selectionVersion;const program=registry.programs.find(p=>p.id===$('degree-program').value);const year=$('degree-entry-year').value;
+ - $('degree-error').textContent='';
+ - setSelectionBusy(true,'טוען את התכנית…');
+ + e.preventDefault();if(selectionLoading)return;
+ + const program=registry?.programs.find(p=>p.id===$('degree-program').value&&p.degreeLevel===$('degree-level').value);
+ + const year=$('degree-entry-year').value;
+ + if(!program?.entryYears.some(y=>y.year===year)){$('degree-error').textContent='יש לבחור תואר, תכנית ושנת כניסה תקינים.';return;}
+ + cancelSelection();const version=selectionVersion;selectionAbort=new AbortController();selectionLoading=true;renderCoverage();
+   try{
+ -  const response=await fetch('/api/program-data?'+new URLSearchParams({program:program.id,year}));if(!response.ok)throw Error('טעינת התכנית נכשלה');const bundle=await response.json();
+ +  const raw=await client.bundle(program.id,year,{signal:selectionAbort.signal});
+    if(version!==selectionVersion)return;
+ -  if(bundle.programId!==program.id||bundle.entryYear!==year)throw Error('אי התאמה בזהות התכנית');
+ -  data=checkProgramImport(validateData(bundle.academic),program.id,year);$('knowledge-year').replaceChildren(new Option('כל המידע הזמין','all'),new Option(year+' ומידע כללי',year));knowledge=combineKnowledge(sharedKnowledge,bundle.knowledge,program.id,year);observed=bundle.observed;activeProgram=program;activeYear=year;
+ +  const bundle=validateProgramBundle(raw,program.id,year);
+ +  const scopedKnowledge=combineKnowledge(sharedKnowledge,bundle.knowledge,program.id,year);
+ +  data=bundle.academic;knowledge=scopedKnowledge;activeSpecificKnowledge=bundle.knowledge;observed=bundle.observed;bundleWarnings=bundle.warnings;activeProgram=program;activeYear=year;
+ +  $('knowledge-year').replaceChildren(new Option('כל המידע הזמין','all'),new Option(year+' ומידע כללי',year));
+    completed.clear();selected.clear();$('year').value='1';$('semester').value='1';$('import').value='';$('import-status').textContent='';
+ -  render();renderFAQ();renderObserved();$('observed-conflicts').textContent='';
+ -  $('active-degree-name').replaceChildren((program.degreeLevel==='msc'?'תואר שני · ':'תואר ראשון · ')+program.name+' · ',el('bdi',year));
+ +  render({resetSelection:true});renderFAQ();renderObserved();$('observed-conflicts').textContent='';
+ +  $('active-degree-name').textContent=(program.degreeLevel==='msc'?'תואר שני · ':'תואר ראשון · ')+program.name+' · '+year;
+-   $('degree-selection').hidden=true;$('planner-content').hidden=false;
++   $('degree-selection').hidden=true;$('planner-content').hidden=false;$('planner-heading').focus();
+ -  $('knowledge-scope').textContent='מידע משותף לכל הסטודנטים + מידע ייעודי ל'+program.name+' · '+year;
+ -  $('kb-count').textContent=flattenFAQ(knowledge).length+' תשובות · '+knowledge.categories.length+' נושאים';
+ +  updateKnowledgeScope();
+    $('messages').replaceChildren(el('article','הבחירה עודכנה: '+program.name+' · '+year+'. התשובות יחפשו במידע הכללי ובמאגר התכנית הזו בלבד.','message bot'));
+-  }catch(err){if(version===selectionVersion)$('degree-error').textContent=err.message+' אפשר לנסות שוב או לבחור תכנית אחרת.';}
+ - }catch(err){
+ -  $('degree-error').textContent=err.message;
+ -  $('degree-error').focus();
+ - }finally{setSelectionBusy(false);}
+++ }catch(err){if(version===selectionVersion){$('degree-error').textContent=err.message+' אפשר לנסות שוב או לבחור תכנית אחרת.';$('degree-error').focus();}}
+ + finally{if(version===selectionVersion){selectionLoading=false;renderCoverage();}}
+  });
+ +function updateKnowledgeScope(){
+ + $('knowledge-scope').textContent=activeProgram?'מידע משותף לכל הסטודנטים + מידע ייעודי ל'+activeProgram.name+' · '+activeYear:'מידע כללי לכל הסטודנטים; יש לבחור תואר כדי לראות מידע ייעודי.';
+ + $('kb-count').textContent=flattenFAQ(knowledge).length+(activeProgram?' תשובות · '+knowledge.categories.length+' נושאים':' תשובות כלליות');
+ +}
+  $('change-degree').addEventListener('click',()=>{
+ - ++selectionVersion;$('knowledge-year').replaceChildren(new Option('מידע כללי לכל הסטודנטים','all'));activeProgram=null;activeYear=null;data=null;observed=null;completed.clear();selected.clear();knowledge=sharedKnowledge;$('kb-count').textContent=flattenFAQ(knowledge).length+' תשובות כלליות';renderFAQ();
+ - $('planner-content').hidden=true;$('degree-selection').hidden=false;$('degree-heading').focus();$('knowledge-scope').textContent='מידע כללי לכל הסטודנטים; יש לבחור תואר כדי לראות מידע ייעודי.';
+ + cancelSelection();$('knowledge-year').replaceChildren(new Option('מידע כללי לכל הסטודנטים','all'));activeProgram=null;activeYear=null;activeSpecificKnowledge=null;bundleWarnings=[];data=null;observed=null;completed.clear();selected.clear();knowledge=sharedKnowledge;renderFAQ();updateKnowledgeScope();
+-  $('generate').disabled=true;$('planner-content').hidden=true;$('degree-selection').hidden=false;renderCoverage();
+++ $('generate').disabled=true;$('planner-content').hidden=true;$('degree-selection').hidden=false;renderCoverage();$('degree-heading').focus();
+   $('messages').replaceChildren(el('article','בחירת התואר אופסה. החיפוש כעת במידע הכללי בלבד.','message bot'));
+  });
+ -try{
+ - const responses=await Promise.all(['/api/sources','/api/knowledge','/api/source-report','/api/programs','/api/planning-windows'].map(url=>fetch(url)));
+ - if(responses.some(r=>!r.ok))throw Error('טעינת מקורות נכשלה');
+ - const [list,kb,report,catalog,windows]=await Promise.all(responses.map(r=>r.json()));
+ - planningConfig=windows;sources=list;sharedKnowledge=kb;knowledge=kb;registry=catalog;renderFAQ();renderDegreeOptions();setSelectionBusy(false);
+ - $('kb-count').textContent=flattenFAQ(knowledge).length+' תשובות כלליות';
+ - for(const source of sources)$('source-list').append(sourceLink(source));
+ - $('research-report').append(el('p','נבדקו '+report.counts.attemptedPagesAndDocuments+' עמודים ומסמכים: '+report.counts.accessedPagesAndDocuments+' נפתחו, '+report.counts.failedPagesAndDocuments+' לא נקראו בהצלחה. נתוני הגישה אינם מבטיחים שכל התוכן סוכם.'));
+ - for(const record of report.records){const row=el('p',undefined,'report-row');const a=el('a',record.pageTitle||record.title||record.linkTitle||record.url);a.href=record.url;a.target='_blank';a.rel='noopener noreferrer';row.append(a,el('small',' · HTTP '+(record.httpStatus??'לא התקבלה תגובה')+' · '+record.status+(record.error?' · '+record.error:'')));$('research-report').append(row);}
+ -}catch(err){setSelectionBusy(false);$('global-error').textContent='לא ניתן לטעון את נתוני היישום. '+err.message;$('data-notice').textContent='הנתונים לא נטענו; לא ניתן לתכנן מערכת.';}
+ +async function initialize(){
+ + const version=++initializationVersion;sharedKnowledgeLoading=true;cancelSelection();registry=null;document.documentElement.dataset.dataState='loading';
+++ $('degree-form').setAttribute('aria-busy','true');$('degree-load-status').textContent='טוען את רשימת התכניות…';
+ + $('degree-level').disabled=true;placeholder($('degree-program'),'טוען תכניות…');placeholder($('degree-entry-year'),'טוען שנות כניסה…');$('choose-degree').disabled=true;
+ + $('retry-data').hidden=true;$('degree-error').textContent='';$('global-error').textContent='';$('degree-coverage').textContent='טוען את רשימת התכניות…';
+ + let catalogError;
+ + try{const catalog=validateRegistry(await client.catalog());if(version!==initializationVersion)return;registry=catalog;renderDegreeOptions();}
+ + catch(error){catalogError=error.message;$('degree-error').textContent='לא ניתן לטעון את רשימת התכניות. '+catalogError;placeholder($('degree-program'),'רשימת התכניות לא נטענה');placeholder($('degree-entry-year'),'יש לטעון תכניות תחילה');$('degree-coverage').textContent='אפשר לנסות טעינה מחדש. כלי המידע אינם תלויים בזמינות התכנון.';$('retry-data').hidden=false;}
+ + const results=await Promise.allSettled([
+ +  client.sources().then(validateSources),client.knowledge().then(validateKnowledge),
+ +  client.report().then(validateReport),
+ +  client.planning().then(validatePlanningConfig)
+ + ]);
+ + if(version!==initializationVersion)return;
+ + sharedKnowledgeLoading=false;document.documentElement.dataset.dataState=catalogError||results.some(r=>r.status==='rejected')?'partial':'ready';
+ + const labels=['רשימת המקורות','מאגר הידע הכללי','דוח המקורות','מועדי הרישום'];
+ + const warnings=results.flatMap((r,i)=>r.status==='rejected'?[labels[i]+' לא נטען.']:[]);
+ + sources=results[0].status==='fulfilled'?results[0].value:[];
+ + sharedKnowledge=results[1].status==='fulfilled'?results[1].value:emptyKnowledge();
+ + planningConfig=results[3].status==='fulfilled'?results[3].value:emptyPlanning();
+ + knowledge=activeProgram?combineKnowledge(sharedKnowledge,activeSpecificKnowledge,activeProgram.id,activeYear):sharedKnowledge;
+ + renderFAQ();updateKnowledgeScope();if(data)updatePlanningGate();
+ + $('source-list').replaceChildren(...sources.map(sourceLink));
+ + $('research-report').replaceChildren();
+ + if(results[2].status==='fulfilled'){
+ +  const report=results[2].value;
+ +  $('research-report').append(el('p','נבדקו '+report.counts.attemptedPagesAndDocuments+' עמודים ומסמכים: '+report.counts.accessedPagesAndDocuments+' נפתחו, '+report.counts.failedPagesAndDocuments+' לא נקראו בהצלחה. נתוני הגישה אינם מבטיחים שכל התוכן סוכם.'));
+ +  for(const record of report.records){const row=el('p',undefined,'report-row');const a=el('a',record.pageTitle||record.title||record.linkTitle||record.url);a.href=record.url;a.target='_blank';a.rel='noopener noreferrer';row.append(a,el('small',' · HTTP '+(record.httpStatus??'לא התקבלה תגובה')+' · '+record.status+(record.error?' · '+record.error:'')));$('research-report').append(row);}
+ + }else $('research-report').append(el('p','דוח המקורות אינו זמין כעת. אפשר להמשיך בבחירת תואר ובעיון בנתונים שנטענו.'));
+ + $('global-error').textContent=[...warnings,...(client.mode==='static'?['המידע נטען מקובצי המאגר. חיפוש עדכני במכללה דורש הפעלת שרת היישום.']:[])].join(' ');
+ + $('retry-data').hidden=!catalogError&&!warnings.length;
+ +}
+ +$('retry-data').addEventListener('click',()=>void initialize());
+ +document.dispatchEvent(new Event('academic-assistant:ready'));
+ +void initialize();
+diff --cc public/index.html
+index dc37564,1579e5c..0000000
+--- a/public/index.html
++++ b/public/index.html
+@@@ -1,18 -1,33 +1,35 @@@
+  <!doctype html>
+  <html lang="he" dir="rtl">
+ -<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>צעד ראשון | העוזר האקדמי</title><link rel="stylesheet" href="/style.css"><script type="module" src="/app.js"></script></head>
+ +<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>צעד ראשון | העוזר האקדמי</title><link rel="stylesheet" href="./style.css"><script src="./bootstrap.js" defer></script><script type="module" src="./app.js"></script></head>
+  <body>
+- <header><a class="brand" href="./index.html">◈ צעד ראשון <span>העוזר האקדמי שלכם</span></a><span class="badge">כל התארים · בראודה</span></header>
+- <main>
++ <a class="skip-link" href="#main-content">דילוג לתוכן הראשי</a>
+ -<header><a class="brand" href="/"><span class="brand-mark" aria-hidden="true">◈</span> צעד ראשון <span>העוזר האקדמי שלכם</span></a><span class="badge">כל התארים · בראודה</span></header>
+++<header><a class="brand" href="./index.html"><span class="brand-mark" aria-hidden="true">◈</span> צעד ראשון <span>העוזר האקדמי שלכם</span></a><span class="badge">כל התארים · בראודה</span></header>
++ <main id="main-content" tabindex="-1">
+ +<noscript><p role="alert">נדרשת הפעלת JavaScript כדי לבחור תואר ולהשתמש במתכנן.</p></noscript>
+ +<div id="startup-error" class="notice" role="alert" hidden><p></p><button id="reload-app" type="button">טעינה מחדש</button></div>
+  <section class="hero"><span class="eyebrow">מתחילים ללמוד. עושים סדר.</span><h1>השנה הראשונה,<br><em>עם קצת יותר בהירות.</em></h1><p>מוצאים מידע רשמי כל השנה, ומתכוננים למערכת כשנפתח חלון ההכנה לרישום.</p></section>
+  <div class="notice"><strong>כלי עזר בלתי רשמי.</strong> יש לאמת כל תכנון, דרישת קדם ונוהל מול המכללה. אין צורך בסיסמה או בכניסה לחשבון אישי.</div>
+- <nav aria-label="כלים"><button class="tab active" id="planner-tab" aria-pressed="true" aria-controls="planner">01 <span>תכנון לימודים</span></button><button class="tab" id="assistant-tab" aria-pressed="false" aria-controls="assistant">02 <span>שואלים ומוצאים</span></button><button class="tab" id="faq-tab" aria-pressed="false" aria-controls="faq">03 <span>מאגר ידע ושאלות</span></button></nav>
+- <section id="planner" aria-labelledby="planner-heading">
+- <div id="degree-selection" class="card degree-selection"><span class="eyebrow">קודם בוחרים מסלול</span><h2>איזה תואר אתם לומדים?</h2><p class="muted">התכניות זוהו באתר הרשמי. זמינות תכנית לימודים לכל שנת כניסה מפורטת בנפרד; הופעה ברשימה אינה אישור קבלה או הסמכה.</p><form id="degree-form"><div class="degree-fields"><label>סוג תואר<select id="degree-level" disabled><option value="bsc">תואר ראשון · B.Sc.</option><option value="msc">תואר שני · M.Sc.</option></select></label><label>תכנית לימודים<select id="degree-program" required disabled><option value="">טוען תכניות…</option></select></label><label>שנת כניסה / שנתון<select id="degree-entry-year" required disabled><option value="">טוען שנות כניסה…</option></select></label></div><p id="degree-coverage" role="status">טוען את רשימת התכניות…</p><button id="retry-data" type="button" hidden>ניסיון טעינה נוסף</button><button class="primary" id="choose-degree" disabled>בחירת התכנית והמשך לתכנון ←</button></form><p id="degree-error" role="alert"></p></div>
++ <nav class="tool-nav" aria-label="כלים"><button class="tab active" id="planner-tab" aria-pressed="true" aria-controls="planner"><span class="step-number" aria-hidden="true">01</span><span>תכנון לימודים</span></button><button class="tab" id="assistant-tab" aria-pressed="false" aria-controls="assistant"><span class="step-number" aria-hidden="true">02</span><span>שואלים ומוצאים</span></button><button class="tab" id="faq-tab" aria-pressed="false" aria-controls="faq"><span class="step-number" aria-hidden="true">03</span><span>מאגר ידע ושאלות</span></button></nav>
++ <p id="global-error" role="alert"></p>
++ <section id="planner" aria-label="תכנון לימודים">
++ <div id="degree-selection" class="card degree-selection" aria-labelledby="degree-heading">
++   <span class="eyebrow">קודם בוחרים מסלול</span>
++   <h2 id="degree-heading" tabindex="-1">איזה תואר אתם לומדים?</h2>
++   <p id="degree-help" class="muted">התכניות זוהו באתר הרשמי. זמינות תכנית לימודים לכל שנת כניסה מפורטת בנפרד; הופעה ברשימה אינה אישור קבלה או הסמכה.</p>
++   <p id="degree-load-status" class="loading-status" role="status">טוען תכניות לימודים…</p>
++   <form id="degree-form" aria-labelledby="degree-heading" aria-busy="true" aria-describedby="degree-help degree-error global-error">
++     <div class="degree-fields">
++       <label for="degree-level">סוג תואר<select id="degree-level" disabled><option value="bsc">תואר ראשון · &#x2066;B.Sc.&#x2069;</option><option value="msc">תואר שני · &#x2066;M.Sc.&#x2069;</option></select></label>
++       <div class="degree-field"><label for="degree-program">תכנית לימודים<select id="degree-program" aria-describedby="degree-program-name degree-coverage degree-error" required disabled></select></label><span id="degree-program-name" class="field-help"></span></div>
++       <label for="degree-entry-year">שנת כניסה / שנתון<select id="degree-entry-year" aria-describedby="degree-coverage degree-error" required disabled></select></label>
++     </div>
++     <p id="degree-coverage" role="status"></p>
++     <p id="degree-error" role="alert" tabindex="-1"></p>
+ -    <div class="form-actions"><button class="primary" id="choose-degree" aria-describedby="degree-coverage degree-error" disabled>בחירת התכנית והמשך לתכנון ←</button></div>
+++    <button id="retry-data" type="button" hidden>ניסיון טעינה נוסף</button><div class="form-actions"><button class="primary" id="choose-degree" aria-describedby="degree-coverage degree-error" disabled>בחירת התכנית והמשך לתכנון ←</button></div>
++   </form>
++ </div>
+  <div id="planner-content" hidden><div class="active-degree"><strong id="active-degree-name"></strong><button id="change-degree" type="button">החלפת תואר או שנתון</button></div>
+- <div class="section-title"><div><span class="eyebrow">המסלול שלכם</span><h2 id="planner-heading">בונים את הסמסטר הבא</h2></div><span class="badge">שנתון <span id="curriculum-year">2026–2027</span></span></div>
++ <div class="section-title"><div><span class="eyebrow">המסלול שלכם</span><h2 id="planner-heading" tabindex="-1">בונים את הסמסטר הבא</h2></div><span class="badge">שנתון <bdi id="curriculum-year" dir="ltr">2026–2027</bdi></span></div>
+  <div id="data-notice" class="warning" role="status">טוען נתונים…</div>
+  <div class="planner-grid"><aside class="card"><h3>קצת על הלימודים שלכם</h3><label>שנתון תכנית הלימודים<select id="curriculum-select" aria-describedby="curriculum-help"><option>2026-2027</option></select></label><p id="curriculum-help" class="muted">זמין שנתון 2026–2027. שנתון אחר נטען רק מקובץ מקור נפרד.</p><div class="fields"><label>שנת לימוד<select id="year"><option value="1">שנה א׳</option><option value="2">שנה ב׳</option><option value="3">שנה ג׳</option><option value="4">שנה ד׳</option></select></label><label>סמסטר<select id="semester"><option value="1">סמסטר א׳</option><option value="2">סמסטר ב׳</option></select></label></div>
+  <fieldset><legend>ימים מועדפים ללימודים</legend><div id="days" class="days"></div></fieldset>

@@ -1,0 +1,59 @@
+
+> braude-academic-assistant@0.1.0 test
+> node --test
+
+✔ API paths follow root and mounted entry points (45.139074ms)
+✔ repository preview loads adjacent real JSON after an absent API, without repeated API failures (4.156407ms)
+✔ does not mask backend failures or invalid JSON with stale static data (2.072673ms)
+✔ rejects arbitrary bundle paths and honors cancellation (1.041379ms)
+✔ distributed curriculum contains verified courses but no invented registration bundles (37.737621ms)
+✔ prerequisites and completed courses affect recommendations (1.273548ms)
+✔ unknown prerequisites block selection (3.120267ms)
+✔ overlap detected, adjacent intervals allowed, days separated (0.363246ms)
+✔ search chooses the non-conflicting alternative and labels demo (0.841213ms)
+✔ preferred days can make a complete schedule impossible (0.574094ms)
+✔ outdated and future terms cannot generate schedules (0.683362ms)
+✔ unknown selected course, empty selection and missing groups fail explicitly (1.46339ms)
+✔ invalid source URLs, duplicate courses and invalid times rejected (1.32935ms)
+✔ QA uses supplied links, acknowledges inaccessible sources and handles unknowns (6.9964ms)
+✔ search returns several alternatives when possible (0.919795ms)
+✔ timetable from another semester is rejected (0.430857ms)
+✔ corequisites must be completed or included in schedule selection (1.391779ms)
+✔ rejects duplicate/invalid dependent options and cross-program bundles (13.316452ms)
+✔ optional malformed knowledge/meetings cannot break valid academic navigation (3.224774ms)
+✔ all supported HTML entry points load CSS and the complete JS import graph (105.054837ms)
+✔ invalid registry/bundle yields JSON errors and recovers after data is restored (14.288414ms)
+✔ all 15 officially listed programs have separate scoped datasets (23.221684ms)
+✔ shared FAQ contains no degree/year-specific academic records (0.662682ms)
+✔ merging and imports reject mismatched degrees and entry years (0.505443ms)
+✔ source-based chat returns verified factual answers and official links (19.0526ms)
+✔ every FAQ entry cites known official sources and has provenance (17.58911ms)
+✔ observed sections have valid source times and include actual conflicts (0.882375ms)
+✔ source report preserves exact HTTP failures and coverage limits (1.906797ms)
+✔ routes forms to the official index and retains scoped masters anchors (2.458219ms)
+✔ retrieves once for simultaneous questions, keeps citations/time and does not fabricate passages (2.331756ms)
+✔ network failures preserve local FAQ and explicitly report failed verification (0.365432ms)
+✔ cache expires; newer evidence is fetched rather than relabeling old content (0.614272ms)
+✔ unknown course numbers never produce snippets about another course (0.211471ms)
+✔ actual planning opens only before verified registration and with current complete groups (39.356941ms)
+✔ missing registration, other semesters/years/programs and missing hours keep only planning closed (1.951304ms)
+✔ malformed/unverified dates cannot open a real planning window (0.655063ms)
+✔ explicit demo files remain an exercise without posing as an actual registration window (0.39717ms)
+✔ search uses server-selected knowledge and honors degree/year isolation (91.704896ms)
+✔ rejects arbitrary URLs, malformed scope, large input, and cross-origin requests before lookup (20.856703ms)
+✔ serves RTL page, modules and actual local data (79.685273ms)
+✔ does not expose files or accept writes (10.207822ms)
+✔ serves scoped program datasets and rejects unregistered paths (97.288312ms)
+ℹ tests 42
+ℹ suites 0
+ℹ pass 42
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1645.67649
+npm notice
+npm notice New major version of npm available! 11.9.0 -> 12.2.2
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.2
+npm notice To update run: npm install -g npm@12.2.2
+npm notice
