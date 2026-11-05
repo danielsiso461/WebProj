@@ -4,7 +4,7 @@ import {flattenFAQ,searchKnowledge,answerKnowledge} from './knowledge.js';
 import {DAYS,validateData,recommend,generateSchedules,conflicts} from './core.js';
 const $=id=>document.getElementById(id);
 const el=(tag,text,cls)=>{const node=document.createElement(tag);if(text!==undefined)node.textContent=text;if(cls)node.className=cls;return node;};
-let data,sources=[],knowledge,sharedKnowledge,observed,registry,activeProgram,activeYear,planningConfig;let selectionVersion=0;const completed=new Set();let selected=new Set();
+let data,sources=[],knowledge,sharedKnowledge,observed,registry,activeProgram,activeYear,planningConfig;let selectionVersion=0;let selectionBusy=true;const completed=new Set();let selected=new Set();
 function sourceLink(source){
  const box=el('div',undefined,'source');const a=el('a',source.title||'מקור');a.href=source.url;a.target='_blank';a.rel='noopener noreferrer';box.append(a);
  if(source.description)box.append(el('p',source.description));
@@ -19,7 +19,12 @@ function render(){
  $('data-notice').textContent=[data.notice||'',data.status==='verified'?'תכנית שסומנה כמאומתת בקובץ · '+data.verifiedAt:'תכנית הלימודים אינה זמינה לאימות.',data.timetable.status==='demonstration'?'שעות להדגמה בלבד — אין להשתמש לרישום.':data.timetable.status==='verified'?'שעות שסומנו כמאומתות בקובץ; יש לבדוק מול המכללה.':'אין קבוצות או שעות זמינות.',data.timetable.validUntil?'תוקף שעות: '+data.timetable.validFrom+' עד '+data.timetable.validUntil:''].filter(Boolean).join(' ');
  $('completed').replaceChildren();
  if(!data.courses.length)$('completed').append(el('p','אין רשימת קורסים זמינה.','muted'));
- for(const c of data.courses){const label=el('label',undefined,'check-row');const input=el('input');input.type='checkbox';input.checked=completed.has(c.id);input.addEventListener('change',()=>{input.checked?completed.add(c.id):completed.delete(c.id);render();});label.append(input,el('span',`${c.name} (${c.id})`));$('completed').append(label);}
+ for(const c of data.courses){const label=el('label',undefined,'check-row');const input=el('input');input.type='checkbox';input.dataset.courseId=c.id;input.checked=completed.has(c.id);input.addEventListener('change',()=>{
+  const focused=document.activeElement===input;const scrollTop=$('completed').scrollTop;
+  input.checked?completed.add(c.id):completed.delete(c.id);render();
+  if(focused)[...$('completed').querySelectorAll('input')].find(node=>node.dataset.courseId===c.id)?.focus({preventScroll:true});
+  $('completed').scrollTop=scrollTop;
+ });const name=el('span');name.append(c.name+' (',el('bdi',c.id),')');label.append(input,name);$('completed').append(label);}
  $('courses').replaceChildren();
  if(!recommendations.length)$('courses').append(el('p',data.courses.length?(data.courses.every(c=>c.year===null)?'רשומות קורסים זמינות במאגר הידע. טרם חולצה המלצה מאומתת לפי סמסטר לתכנית זו.':'אין רשומות נוספות לשנה ולסמסטר שנבחרו בכיסוי הנוכחי.'):'אין כרגע קורסים שאפשר להמליץ עליהם ללא המצאת נתונים. אפשר לטעון קובץ מאומת לפי התיעוד.','empty'));
  for(const c of recommendations){const row=el('div',undefined,'course');const label=el('label',undefined,'check-row');const input=el('input');input.type='checkbox';input.disabled=!c.eligible;input.checked=selected.has(c.id);input.addEventListener('change',()=>{input.checked?selected.add(c.id):selected.delete(c.id);invalidate();});label.append(input,el('strong',c.name));row.append(label,el('small',`${c.id} · ${c.eligible?'דרישות הקדם הרשומות הושלמו':'לא זמין: '+c.reason}`));if(c.credits!==undefined)row.append(el('small',c.credits===null?'נ״ז: לא צוין מספר':c.credits+' נ״ז'));if(c.corequisites?.length)row.append(el('small','קורסים צמודים: '+c.corequisites.join(', ')));if(c.requirementsText)row.append(el('p',c.requirementsText,'muted'));const a=el('a','מקור הקורס ↗');a.href=c.sourceUrl;a.target='_blank';a.rel='noopener noreferrer';row.append(a);$('courses').append(row);}
@@ -112,6 +117,8 @@ function renderDegreeOptions(){
 }
 function renderDegreeYears(){
  const program=registry.programs.find(p=>p.id===$('degree-program').value);
+ $('degree-program-name').textContent=program?.name.length>30?program.name:'';
+ $('degree-program').title=program?.name||'';
  $('degree-entry-year').replaceChildren(...(program?.entryYears||[]).map(y=>new Option(y.year,y.year)));
  renderCoverage();
 }
@@ -119,14 +126,25 @@ function renderCoverage(){
  const program=registry.programs.find(p=>p.id===$('degree-program').value);
  const year=program?.entryYears.find(y=>y.year===$('degree-entry-year').value);
  $('degree-coverage').textContent=year?.coverageLabel||'אין כרגע נתוני שנתון לתכנית זו.';
- $('choose-degree').disabled=!year;
+ $('choose-degree').disabled=selectionBusy||!year;
+ for(const id of ['degree-level','degree-program','degree-entry-year'])$(id).disabled=selectionBusy||!$(id).options.length;
 }
+// Presentation state only: leave registry, import validation and planning rules unchanged.
+const chooseDegreeLabel=$('choose-degree').textContent;
+function setSelectionBusy(busy,message=''){
+ selectionBusy=busy;$('degree-form').setAttribute('aria-busy',String(busy));
+ $('degree-load-status').textContent=message;$('choose-degree').textContent=busy&&registry?'טוען את התכנית…':chooseDegreeLabel;
+ for(const id of ['degree-level','degree-program','degree-entry-year'])$(id).disabled=busy||!registry||!$(id).options.length;
+ if(registry)renderCoverage();
+}
+for(const id of ['degree-level','degree-program','degree-entry-year'])$(id).addEventListener('change',()=>{$('degree-error').textContent='';});
 $('degree-level').addEventListener('change',renderDegreeOptions);
 $('degree-program').addEventListener('change',renderDegreeYears);
 $('degree-entry-year').addEventListener('change',renderCoverage);
 $('degree-form').addEventListener('submit',async e=>{
  e.preventDefault();const version=++selectionVersion;const program=registry.programs.find(p=>p.id===$('degree-program').value);const year=$('degree-entry-year').value;
- $('choose-degree').disabled=true;$('degree-error').textContent='';
+ $('degree-error').textContent='';
+ setSelectionBusy(true,'טוען את התכנית…');
  try{
   const response=await fetch('/api/program-data?'+new URLSearchParams({program:program.id,year}));if(!response.ok)throw Error('טעינת התכנית נכשלה');const bundle=await response.json();
   if(version!==selectionVersion)return;
@@ -134,25 +152,28 @@ $('degree-form').addEventListener('submit',async e=>{
   data=checkProgramImport(validateData(bundle.academic),program.id,year);$('knowledge-year').replaceChildren(new Option('כל המידע הזמין','all'),new Option(year+' ומידע כללי',year));knowledge=combineKnowledge(sharedKnowledge,bundle.knowledge,program.id,year);observed=bundle.observed;activeProgram=program;activeYear=year;
   completed.clear();selected.clear();$('year').value='1';$('semester').value='1';$('import').value='';$('import-status').textContent='';
   render();renderFAQ();renderObserved();$('observed-conflicts').textContent='';
-  $('active-degree-name').textContent=(program.degreeLevel==='msc'?'תואר שני · ':'תואר ראשון · ')+program.name+' · '+year;
-  $('degree-selection').hidden=true;$('planner-content').hidden=false;
+  $('active-degree-name').replaceChildren((program.degreeLevel==='msc'?'תואר שני · ':'תואר ראשון · ')+program.name+' · ',el('bdi',year));
+  $('degree-selection').hidden=true;$('planner-content').hidden=false;$('planner-heading').focus();
   $('knowledge-scope').textContent='מידע משותף לכל הסטודנטים + מידע ייעודי ל'+program.name+' · '+year;
   $('kb-count').textContent=flattenFAQ(knowledge).length+' תשובות · '+knowledge.categories.length+' נושאים';
   $('messages').replaceChildren(el('article','הבחירה עודכנה: '+program.name+' · '+year+'. התשובות יחפשו במידע הכללי ובמאגר התכנית הזו בלבד.','message bot'));
- }catch(err){$('degree-error').textContent=err.message;}finally{renderCoverage();}
+ }catch(err){
+  $('degree-error').textContent=err.message;
+  $('degree-error').focus();
+ }finally{setSelectionBusy(false);}
 });
 $('change-degree').addEventListener('click',()=>{
  ++selectionVersion;$('knowledge-year').replaceChildren(new Option('מידע כללי לכל הסטודנטים','all'));activeProgram=null;activeYear=null;data=null;observed=null;completed.clear();selected.clear();knowledge=sharedKnowledge;$('kb-count').textContent=flattenFAQ(knowledge).length+' תשובות כלליות';renderFAQ();
- $('planner-content').hidden=true;$('degree-selection').hidden=false;$('knowledge-scope').textContent='מידע כללי לכל הסטודנטים; יש לבחור תואר כדי לראות מידע ייעודי.';
+ $('planner-content').hidden=true;$('degree-selection').hidden=false;$('degree-heading').focus();$('knowledge-scope').textContent='מידע כללי לכל הסטודנטים; יש לבחור תואר כדי לראות מידע ייעודי.';
  $('messages').replaceChildren(el('article','בחירת התואר אופסה. החיפוש כעת במידע הכללי בלבד.','message bot'));
 });
 try{
  const responses=await Promise.all(['/api/sources','/api/knowledge','/api/source-report','/api/programs','/api/planning-windows'].map(url=>fetch(url)));
  if(responses.some(r=>!r.ok))throw Error('טעינת מקורות נכשלה');
  const [list,kb,report,catalog,windows]=await Promise.all(responses.map(r=>r.json()));
- planningConfig=windows;sources=list;sharedKnowledge=kb;knowledge=kb;registry=catalog;renderFAQ();renderDegreeOptions();
+ planningConfig=windows;sources=list;sharedKnowledge=kb;knowledge=kb;registry=catalog;renderFAQ();renderDegreeOptions();setSelectionBusy(false);
  $('kb-count').textContent=flattenFAQ(knowledge).length+' תשובות כלליות';
  for(const source of sources)$('source-list').append(sourceLink(source));
  $('research-report').append(el('p','נבדקו '+report.counts.attemptedPagesAndDocuments+' עמודים ומסמכים: '+report.counts.accessedPagesAndDocuments+' נפתחו, '+report.counts.failedPagesAndDocuments+' לא נקראו בהצלחה. נתוני הגישה אינם מבטיחים שכל התוכן סוכם.'));
  for(const record of report.records){const row=el('p',undefined,'report-row');const a=el('a',record.pageTitle||record.title||record.linkTitle||record.url);a.href=record.url;a.target='_blank';a.rel='noopener noreferrer';row.append(a,el('small',' · HTTP '+(record.httpStatus??'לא התקבלה תגובה')+' · '+record.status+(record.error?' · '+record.error:'')));$('research-report').append(row);}
-}catch(err){$('global-error').textContent='לא ניתן לטעון את נתוני היישום. '+err.message;$('data-notice').textContent='הנתונים לא נטענו; לא ניתן לתכנן מערכת.';}
+}catch(err){setSelectionBusy(false);$('global-error').textContent='לא ניתן לטעון את נתוני היישום. '+err.message;$('data-notice').textContent='הנתונים לא נטענו; לא ניתן לתכנן מערכת.';}
