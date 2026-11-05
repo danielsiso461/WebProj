@@ -1,0 +1,2569 @@
+{
+  "schemaVersion": 1,
+  "programId": "bsc-software",
+  "entryYear": "2026-2027",
+  "coverage": "partial_courses_verified",
+  "academic": {
+    "schemaVersion": 1,
+    "curriculumYear": "2026-2027",
+    "status": "verified",
+    "sourceUrl": "https://w3.braude.ac.il/shnaton-26-27/bsc/software/",
+    "verifiedAt": "2026-11-05",
+    "timetable": {
+      "status": "unavailable",
+      "sourceUrl": "https://info.braude.ac.il/yedion/fireflyweb.aspx?prgname=Enter_Search",
+      "validFrom": null,
+      "validUntil": null
+    },
+    "courses": [
+      {
+        "id": "11063",
+        "name": "אנגלית בסיסי",
+        "year": 1,
+        "semester": 1,
+        "recommendedSemester": 1,
+        "credits": null,
+        "prerequisites": null,
+        "corequisites": [],
+        "requirementsText": "ציון פסיכומטרי באנגלית 99-90",
+        "requirementsStatus": "complex_unresolved",
+        "sourceUrl": "https://w3.braude.ac.il/shnaton-26-27/bsc/software/",
+        "pageTitle": "הנדסת תוכנה — שנתון תשפ״ז",
+        "academicYear": "2026-2027",
+        "retrievedAt": "2026-11-05",
+        "verificationStatus": "verified",
+        "groups": []
+      },
+      {
+        "id": "11064",
+        "name": "אנגלית מתקדמים א'",
+        "year": 1,
+        "semester": 1,
+        "recommendedSemester": 1,
+        "credits": null,
+        "prerequisites": null,
+        "corequisites": [],
+        "requirementsText": "11063 אנגלית בסיסי או ציון / פסיכומטרי באנגלית 119-100",
+        "requirementsStatus": "complex_unresolved",
+        "sourceUrl": "https://w3.braude.ac.il/shnaton-26-27/bsc/software/",
+        "pageTitle": "הנדסת תוכנה — שנתון תשפ״ז",
+        "academicYear": "2026-2027",
+        "retrievedAt": "2026-11-05",
+        "verificationStatus": "verified",
+        "groups": []
+      },
+      {
+        "id": "11360",
+        "name": "עברית למטרות אקדמיות א' (עלמ\"א)",
+        "year": 1,
+        "semester": 1,
+        "recommendedSemester": 1,
+        "credits": null,
+        "prerequisites": null,
+        "corequisites": [],
+        "requirementsText": "ציון מבחן יע\"ל 119-100",
+        "requirementsStatus": "complex_unresolved",
+        "sourceUrl": "https://w3.braude.ac.il/shnaton-26-27/bsc/software/",
+        "pageTitle": "הנדסת תוכנה — שנתון תשפ״ז",
+        "academicYear": "2026-2027",
+        "retrievedAt": "2026-11-05",
+        "verificationStatus": "verified",
+        "groups": []
+      },
+      {
+        "id": "251961",
+        "name": "מיומנויות יסוד הנדסיות",
+        "year": 1,
+        "semester": 1,
+        "recommendedSemester": 1,
+        "credits": 1.0,
+        "prerequisites": [],
+        "corequisites": [],
+        "requirementsText": "",
+        "requirementsStatus": "verified_simple",
+        "sourceUrl": "https://w3.braude.ac.il/shnaton-26-27/bsc/software/",
+        "pageTitle": "הנדסת תוכנה — שנתון תשפ״ז",
+        "academicYear": "2026-2027",
+        "retrievedAt": "2026-11-05",
+        "verificationStatus": "verified",
+        "groups": []
+      },
+      {
+        "id": "11004",
+        "name": "חדו\"א 1מ",
+        "year": 1,
+        "semester": 1,
+        "recommendedSemester": 1,
+        "credits": 5.0,
+        "prerequisites": [],
+        "corequisites": [],
+        "requirementsText": "",
+        "requirementsStatus": "verified_simple",
+        "sourceUrl": "https://w3.braude.ac.il/shnaton-26-27/bsc/software/",
+        "pageTitle": "הנדסת תוכנה — שנתון תשפ״ז",
+        "academicYear": "2026-2027",
+        "retrievedAt": "2026-11-05",
+        "verificationStatus": "verified",
+        "groups": []
+      },
+      {
+        "id": "11102",
+        "name": "אלגברה 1 מח",
+        "year": 1,
+        "semester": 1,
+        "recommendedSemester": 1,
+        "credits": 4.0,
+        "prerequisites": [],
+        "corequisites": [],
+        "requirementsText": "",
+        "requirementsStatus": "verified_simple",
+        "sourceUrl": "https://w3.braude.ac.il/shnaton-26-27/bsc/software/",
+        "pageTitle": "הנדסת תוכנה — שנתון תשפ״ז",
+        "academicYear": "2026-2027",
+        "retrievedAt": "2026-11-05",
+        "verificationStatus": "verified",
+        "groups": []
+      },
+      {
+        "id": "61740",
+        "name": "מערכות ספרתיות",
+        "year": 1,
+        "semester": 1,
+        "recommendedSemester": 1,
+        "credits": 2.5,
+        "prerequisites": [],
+        "corequisites": [],
+        "requirementsText": "",
+        "requirementsStatus": "verified_simple",
+        "sourceUrl": "https://w3.braude.ac.il/shnaton-26-27/bsc/software/",
+        "pageTitle": "הנדסת תוכנה — שנתון תשפ״ז",
+        "academicYear": "2026-2027",
+        "retrievedAt": "2026-11-05",
+        "verificationStatus": "verified",
+        "groups": []
+      },
+      {
+        "id": "61741",
+        "name": "מבוא למדעי המחשב",
+        "year": 1,
+        "semester": 1,
+        "recommendedSemester": 1,
+        "credits": 4.0,
+        "prerequisites": [],
+        "corequisites": [],
+        "requirementsText": "",
+        "requirementsStatus": "verified_simple",
+        "sourceUrl": "https://w3.braude.ac.il/shnaton-26-27/bsc/software/",
+        "pageTitle": "הנדסת תוכנה — שנתון תשפ״ז",
+        "academicYear": "2026-2027",
+        "retrievedAt": "2026-11-05",
+        "verificationStatus": "verified",
+        "groups": []
+      },
+      {
+        "id": "11006",
+        "name": "חדו\"א 2מ",
+        "year": 1,
+        "semester": 2,
+        "recommendedSemester": 2,
+        "credits": 5.0,
+        "prerequisites": [
+          "11004"
+        ],
+        "corequisites": [
+          "11102"
+        ],
+        "requirementsText": "11004 חדו\"א 1מ / 11102 אלגברה 1 מח",
+        "requirementsStatus": "verified_simple",
+        "sourceUrl": "https://w3.braude.ac.il/shnaton-26-27/bsc/software/",
+        "pageTitle": "הנדסת תוכנה — שנתון תשפ״ז",
+        "academicYear": "2026-2027",
+        "retrievedAt": "2026-11-05",
+        "verificationStatus": "verified",
+        "groups": []
+      },
+      {
+        "id": "11060",
+        "name": "אנגלית מתקדמים ב'",
+        "year": 1,
+        "semester": 2,
+        "recommendedSemester": 2,
+        "credits": 2.0,
+        "prerequisites": null,
+        "corequisites": [],
+        "requirementsText": "11064 אנגלית מתקדמים א' או ציון / פסיכומטרי באנגלית 133-120",
+        "requirementsStatus": "complex_unresolved",
+        "sourceUrl": "https://w3.braude.ac.il/shnaton-26-27/bsc/software/",
+        "pageTitle": "הנדסת תוכנה — שנתון תשפ״ז",
+        "academicYear": "2026-2027",
+        "retrievedAt": "2026-11-05",
+        "verificationStatus": "verified",
+        "groups": []
+      },
+      {
+        "id": "11361",
+        "name": "עברית למטרות אקדמיות ב' (עלמ\"א)",
+        "year": 1,
+        "semester": 2,
+        "recommendedSemester": 2,
+        "credits": null,
+        "prerequisites": null,
+        "corequisites": [],
+        "requirementsText": "11360 עברית למטרות אקדמיות א' או ציון בחינת יע\"ל 133-120",
+        "requirementsStatus": "complex_unresolved",
+        "sourceUrl": "https://w3.braude.ac.il/shnaton-26-27/bsc/software/",
+        "pageTitle": "הנדסת תוכנה — שנתון תשפ״ז",
+        "academicYear": "2026-2027",
+        "retrievedAt": "2026-11-05",
+        "verificationStatus": "verified",
+        "groups": []
+      },
+      {
+        "id": "61738",
+        "name": "מבנים אלגבריים להנדסת תוכנה 1",
+        "year": 1,
+        "semester": 2,
+        "recommendedSemester": 2,
+        "credits": 4.0,
+        "prerequisites": [
+          "11102"
+        ],
+        "corequisites": [],
+        "requirementsText": "11102 אלגברה 1 מח",
+        "requirementsStatus": "verified_simple",
+        "sourceUrl": "https://w3.braude.ac.il/shnaton-26-27/bsc/software/",
+        "pageTitle": "הנדסת תוכנה — שנתון תשפ״ז",
+        "academicYear": "2026-2027",
+        "retrievedAt": "2026-11-05",
+        "verificationStatus": "verified",
+        "groups": []
+      },
+      {
+        "id": "61743",
+        "name": "מתמטיקה דיסקרטית 1",
+        "year": 1,
+        "semester": 2,
+        "recommendedSemester": 2,
+        "credits": 3.0,
+        "prerequisites": [],
+        "corequisites": [],
+        "requirementsText": "",
+        "requirementsStatus": "verified_simple",
+        "sourceUrl": "https://w3.braude.ac.il/shnaton-26-27/bsc/software/",
+        "pageTitle": "הנדסת תוכנה — שנתון תשפ״ז",
+        "academicYear": "2026-2027",
+        "retrievedAt": "2026-11-05",
+        "verificationStatus": "verified",
+        "groups": []
+      },
+      {
+        "id": "61745",
+        "name": "מבוא לתכנות מערכות",
+        "year": 1,
+        "semester": 2,
+        "recommendedSemester": 2,
+        "credits": 3.0,
+        "prerequisites": [
+          "61741"
+        ],
+        "corequisites": [],
+        "requirementsText": "61741 מבוא למדעי המחשב",
+        "requirementsStatus": "verified_simple",
+        "sourceUrl": "https://w3.braude.ac.il/shnaton-26-27/bsc/software/",
+        "pageTitle": "הנדסת תוכנה — שנתון תשפ״ז",
+        "academicYear": "2026-2027",
+        "retrievedAt": "2026-11-05",
+        "verificationStatus": "verified",
+        "groups": []
+      },
+      {
+        "id": "61750",
+        "name": "מבוא להנדסת תוכנה",
+        "year": 1,
+        "semester": 2,
+        "recommendedSemester": 2,
+        "credits": 4.0,
+        "prerequisites": [
+          "61741"
+        ],
+        "corequisites": [],
+        "requirementsText": "61741 מבוא למדעי המחשב",
+        "requirementsStatus": "verified_simple",
+        "sourceUrl": "https://w3.braude.ac.il/shnaton-26-27/bsc/software/",
+        "pageTitle": "הנדסת תוכנה — שנתון תשפ״ז",
+        "academicYear": "2026-2027",
+        "retrievedAt": "2026-11-05",
+        "verificationStatus": "verified",
+        "groups": []
+      },
+      {
+        "id": "11129",
+        "name": "טורים, התמרות ומשוואות דיפרנציאליות",
+        "year": 2,
+        "semester": 1,
+        "recommendedSemester": 3,
+        "credits": 4.0,
+        "prerequisites": [
+          "11006",
+          "61738"
+        ],
+        "corequisites": [],
+        "requirementsText": "11006 חדו\"א 2מ / 61738 מבנים אלגבריים להנדסת תוכנה 1",
+        "requirementsStatus": "verified_simple",
+        "sourceUrl": "https://w3.braude.ac.il/shnaton-26-27/bsc/software/",
+        "pageTitle": "הנדסת תוכנה — שנתון תשפ״ז",
+        "academicYear": "2026-2027",
+        "retrievedAt": "2026-11-05",
+        "verificationStatus": "verified",
+        "groups": []
+      },
+      {
+        "id": "61739",
+        "name": "מבני נתונים ומבוא לאלגוריתמים",
+        "year": 2,
+        "semester": 1,
+        "recommendedSemester": 3,
+        "credits": 4.0,
+        "prerequisites": [
+          "11063",
+          "61743",
+          "61745"
+        ],
+        "corequisites": [],
+        "requirementsText": "11063 אנגלית בסיסי / 61743 מתמטיקה דיסקרטית 1 / 61745 מבוא לתכנות מערכות",
+        "requirementsStatus": "verified_simple",
+        "sourceUrl": "https://w3.braude.ac.il/shnaton-26-27/bsc/software/",
+        "pageTitle": "הנדסת תוכנה — שנתון תשפ״ז",
+        "academicYear": "2026-2027",
+        "retrievedAt": "2026-11-05",
+        "verificationStatus": "verified",
+        "groups": []
+      },
+      {
+        "id": "61774",
+        "name": "יסודות המחשוב",
+        "year": 2,
+        "semester": 1,
+        "recommendedSemester": 3,
+        "credits": 4.0,
+        "prerequisites": [
+          "61740",
+          "61745"
+        ],
+        "corequisites": [],
+        "requirementsText": "61740 מערכות ספרתיות / 61745 מבוא לתכנות מערכות",
+        "requirementsStatus": "verified_simple",
+        "sourceUrl": "https://w3.braude.ac.il/shnaton-26-27/bsc/software/",
+        "pageTitle": "הנדסת תוכנה — שנתון תשפ״ז",
+        "academicYear": "2026-2027",
+        "retrievedAt": "2026-11-05",
+        "verificationStatus": "verified",
+        "groups": []
+      },
+      {
+        "id": "61778",
+        "name": "לוגיקה להנדסת תוכנה",
+        "year": 2,
+        "semester": 1,
+        "recommendedSemester": 3,
+        "credits": 3.0,
+        "prerequisites": [
+          "61743"
+        ],
+        "corequisites": [],
+        "requirementsText": "61743 מתמטיקה דיסקרטית 1",
+        "requirementsStatus": "verified_simple",
+        "sourceUrl": "https://w3.braude.ac.il/shnaton-26-27/bsc/software/",
+        "pageTitle": "הנדסת תוכנה — שנתון תשפ״ז",
+        "academicYear": "2026-2027",
+        "retrievedAt": "2026-11-05",
+        "verificationStatus": "verified",
+        "groups": []
+      },
+      {
+        "id": "61911",
+        "name": "מבנים אלגבריים להנדסת תוכנה 2",
+        "year": 2,
+        "semester": 1,
+        "recommendedSemester": 3,
+        "credits": 3.0,
+        "prerequisites": [
+          "61738",
+          "61743"
+        ],
+        "corequisites": [],
+        "requirementsText": "61738 מבנים אלגבריים להנדסת תוכנה 1 / 61743 מתמטיקה דיסקרטית 1",
+        "requirementsStatus": "verified_simple",
+        "sourceUrl": "https://w3.braude.ac.il/shnaton-26-27/bsc/software/",
+        "pageTitle": "הנדסת תוכנה — שנתון תשפ״ז",
+        "academicYear": "2026-2027",
+        "retrievedAt": "2026-11-05",
+        "verificationStatus": "verified",
+        "groups": []
+      },
+      {
+        "id": "62018",
+        "name": "מבוא לארכיטקטורה ומבנה המחשב",
+        "year": 2,
+        "semester": 1,
+        "recommendedSemester": 3,
+        "credits": 3.0,
+        "prerequisites": [
+          "61740",
+          "61745"
+        ],
+        "corequisites": [],
+        "requirementsText": "61740 מערכות ספרתיות / 61745 מבוא לתכנות מערכות",
+        "requirementsStatus": "verified_simple",
+        "sourceUrl": "https://w3.braude.ac.il/shnaton-26-27/bsc/software/",
+        "pageTitle": "הנדסת תוכנה — שנתון תשפ״ז",
+        "academicYear": "2026-2027",
+        "retrievedAt": "2026-11-05",
+        "verificationStatus": "verified",
+        "groups": []
+      },
+      {
+        "id": "61751",
+        "name": "תכנות מונחה עצמים",
+        "year": 2,
+        "semester": 2,
+        "recommendedSemester": 4,
+        "credits": 3.5,
+        "prerequisites": [
+          "61739",
+          "61750"
+        ],
+        "corequisites": [],
+        "requirementsText": "61739 מבני נתונים ומבוא לאלגוריתמים / 61750 מבוא להנדסת תוכנה",
+        "requirementsStatus": "verified_simple",
+        "sourceUrl": "https://w3.braude.ac.il/shnaton-26-27/bsc/software/",
+        "pageTitle": "הנדסת תוכנה — שנתון תשפ״ז",
+        "academicYear": "2026-2027",
+        "retrievedAt": "2026-11-05",
+        "verificationStatus": "verified",
+        "groups": []
+      },
+      {
+        "id": "61752",
+        "name": "מערכות הפעלה",
+        "year": 2,
+        "semester": 2,
+        "recommendedSemester": 4,
+        "credits": 3.5,
+        "prerequisites": [
+          "61774",
+          "62018"
+        ],
+        "corequisites": [],
+        "requirementsText": "61774 יסודות המחשוב / 62018 מבוא לארכיטקטורה ומבנה המחשב",
+        "requirementsStatus": "verified_simple",
+        "sourceUrl": "https://w3.braude.ac.il/shnaton-26-27/bsc/software/",
+        "pageTitle": "הנדסת תוכנה — שנתון תשפ״ז",
+        "academicYear": "2026-2027",
+        "retrievedAt": "2026-11-05",
+        "verificationStatus": "verified",
+        "groups": []
+      },
+      {
+        "id": "61753",
+        "name": "אלגוריתמים",
+        "year": 2,
+        "semester": 2,
+        "recommendedSemester": 4,
+        "credits": 5.0,
+        "prerequisites": [
+          "11006",
+          "61738",
+          "61739",
+          "61778"
+        ],
+        "corequisites": [],
+        "requirementsText": "11006 חדו\"א 2מ / 61738 מבנים אלגבריים להנדסת תוכנה 1 / 61739 מבני נתונים ומבוא לאלגוריתמים / 61778 לוגיקה להנדסת תוכנה",
+        "requirementsStatus": "verified_simple",
+        "sourceUrl": "https://w3.braude.ac.il/shnaton-26-27/bsc/software/",
+        "pageTitle": "הנדסת תוכנה — שנתון תשפ״ז",
+        "academicYear": "2026-2027",
+        "retrievedAt": "2026-11-05",
+        "verificationStatus": "verified",
+        "groups": []
+      },
+      {
+        "id": "61755",
+        "name": "מערכות מסדי נתונים מ",
+        "year": 2,
+        "semester": 2,
+        "recommendedSemester": 4,
+        "credits": 4.0,
+        "prerequisites": [
+          "61739"
+        ],
+        "corequisites": [],
+        "requirementsText": "61739 מבני נתונים ומבוא לאלגוריתמים",
+        "requirementsStatus": "verified_simple",
+        "sourceUrl": "https://w3.braude.ac.il/shnaton-26-27/bsc/software/",
+        "pageTitle": "הנדסת תוכנה — שנתון תשפ״ז",
+        "academicYear": "2026-2027",
+        "retrievedAt": "2026-11-05",
+        "verificationStatus": "verified",
+        "groups": []
+      },
+      {
+        "id": "61179",
+        "name": "מבוא לפיזיקה להנדסת תוכנה",
+        "year": 2,
+        "semester": 2,
+        "recommendedSemester": 4,
+        "credits": 0.0,
+        "prerequisites": null,
+        "corequisites": [
+          "61180"
+        ],
+        "requirementsText": "11006 חדו\"א 2 מ' / 61180 פיזיקה להנדסת תוכנה ל' / 61738 מבנים אלגבריים להנדסת תוכנה 1 / 61741 מבוא למדעי המחשב",
+        "requirementsStatus": "complex_unresolved",
+        "sourceUrl": "https://w3.braude.ac.il/shnaton-26-27/bsc/software/",
+        "pageTitle": "הנדסת תוכנה — שנתון תשפ״ז",
+        "academicYear": "2026-2027",
+        "retrievedAt": "2026-11-05",
+        "verificationStatus": "verified",
+        "groups": []
+      },
+      {
+        "id": "61180",
+        "name": "פיזיקה להנדסת תוכנה ל'",
+        "year": 2,
+        "semester": 2,
+        "recommendedSemester": 4,
+        "credits": 3.0,
+        "prerequisites": null,
+        "corequisites": [
+          "61179"
+        ],
+        "requirementsText": "11006 חדו\"א 2 מ' / 61179 מבוא לפיזיקה אקדמית להנדסת תוכנה / 61738 מבנים אלגבריים להנדסת תוכנה 1 / 61741 מבוא למדעי המחשב (מל\"מ)",
+        "requirementsStatus": "complex_unresolved",
+        "sourceUrl": "https://w3.braude.ac.il/shnaton-26-27/bsc/software/",
+        "pageTitle": "הנדסת תוכנה — שנתון תשפ״ז",
+        "academicYear": "2026-2027",
+        "retrievedAt": "2026-11-05",
+        "verificationStatus": "verified",
+        "groups": []
+      },
+      {
+        "id": "61181",
+        "name": "פיזיקה להנדסת תוכנה",
+        "year": 2,
+        "semester": 2,
+        "recommendedSemester": 4,
+        "credits": 3.0,
+        "prerequisites": null,
+        "corequisites": [],
+        "requirementsText": "12179 פטור מפיזיקה אקדמית או פטור מקורס 11179/11279 מבוא לפיזיקה אקדמית / 11006 חדו\"א 2 מ' / 61738 מבנים אלגבריים להנדסת תוכנה 1 / 61741 מבוא למדעי המחשב (מל\"מ)",
+        "requirementsStatus": "complex_unresolved",
+        "sourceUrl": "https://w3.braude.ac.il/shnaton-26-27/bsc/software/",
+        "pageTitle": "הנדסת תוכנה — שנתון תשפ״ז",
+        "academicYear": "2026-2027",
+        "retrievedAt": "2026-11-05",
+        "verificationStatus": "verified",
+        "groups": []
+      },
+      {
+        "id": "11069",
+        "name": "אנגלית טכנית יישומית – תוכנה",
+        "year": 3,
+        "semester": 1,
+        "recommendedSemester": 5,
+        "credits": 1.0,
+        "prerequisites": null,
+        "corequisites": [],
+        "requirementsText": "11060 אנגלית מתקדמים ב' או ציון / פסיכומטרי באנגלית 134",
+        "requirementsStatus": "complex_unresolved",
+        "sourceUrl": "https://w3.braude.ac.il/shnaton-26-27/bsc/software/",
+        "pageTitle": "הנדסת תוכנה — שנתון תשפ״ז",
+        "academicYear": "2026-2027",
+        "retrievedAt": "2026-11-05",
+        "verificationStatus": "verified",
+        "groups": []
+      },
+      {
+        "id": "61756",
+        "name": "שיטות הנדסיות לפיתוח מערכות תוכנה",
+        "year": 3,
+        "semester": 1,
+        "recommendedSemester": 5,
+        "credits": 5.0,
+        "prerequisites": null,
+        "corequisites": [
+          "61757",
+          "62027"
+        ],
+        "requirementsText": "11060 אנגלית מתקדמים ב' / 61751 תכנות מונחה עצמים / 61755 מערכות מסדי נתונים מ / 61757 מבוא לבדיקות תוכנה / 62027 אינטראקציית אדם מחשב / (HCI)",
+        "requirementsStatus": "complex_unresolved",
+        "sourceUrl": "https://w3.braude.ac.il/shnaton-26-27/bsc/software/",
+        "pageTitle": "הנדסת תוכנה — שנתון תשפ״ז",
+        "academicYear": "2026-2027",
+        "retrievedAt": "2026-11-05",
+        "verificationStatus": "verified",
+        "groups": []
+      },
+      {
+        "id": "61757",
+        "name": "מבוא לבדיקות תוכנה",
+        "year": 3,
+        "semester": 1,
+        "recommendedSemester": 5,
+        "credits": 2.0,
+        "prerequisites": null,
+        "corequisites": [
+          "61756",
+          "62027"
+        ],
+        "requirementsText": "11060 אנגלית מתקדמים ב' / 61756 שיטות הנדסיות לפיתוח / מערכות תוכנה / 62027 אינטראקציית אדם מחשב (HCI)",
+        "requirementsStatus": "complex_unresolved",
+        "sourceUrl": "https://w3.braude.ac.il/shnaton-26-27/bsc/software/",
+        "pageTitle": "הנדסת תוכנה — שנתון תשפ״ז",
+        "academicYear": "2026-2027",
+        "retrievedAt": "2026-11-05",
+        "verificationStatus": "verified",
+        "groups": []
+      },
+      {
+        "id": "61759",
+        "name": "אוטומטים וחישוביות",
+        "year": 3,
+        "semester": 1,
+        "recommendedSemester": 5,
+        "credits": 5.0,
+        "prerequisites": [
+          "61753"
+        ],
+        "corequisites": [],
+        "requirementsText": "61753 אלגוריתמים",
+        "requirementsStatus": "verified_simple",
+        "sourceUrl": "https://w3.braude.ac.il/shnaton-26-27/bsc/software/",
+        "pageTitle": "הנדסת תוכנה — שנתון תשפ״ז",
+        "academicYear": "2026-2027",
+        "retrievedAt": "2026-11-05",
+        "verificationStatus": "verified",
+        "groups": []
+      },
+      {
+        "id": "61832",
+        "name": "מבוא להסתברות וסטטיסטיקה",
+        "year": 3,
+        "semester": 1,
+        "recommendedSemester": 5,
+        "credits": 4.0,
+        "prerequisites": [
+          "11129",
+          "61911"
+        ],
+        "corequisites": [],
+        "requirementsText": "11129 טורים, התמרות ומשוואות דיפרנציאליות / 61911 מבנים אלגבריים להנדסת תוכנה 2",
+        "requirementsStatus": "verified_simple",
+        "sourceUrl": "https://w3.braude.ac.il/shnaton-26-27/bsc/software/",
+        "pageTitle": "הנדסת תוכנה — שנתון תשפ״ז",
+        "academicYear": "2026-2027",
+        "retrievedAt": "2026-11-05",
+        "verificationStatus": "verified",
+        "groups": []
+      },
+      {
+        "id": "62027",
+        "name": "אינטראקציית אדם מחשב (HCI)",
+        "year": 3,
+        "semester": 1,
+        "recommendedSemester": 5,
+        "credits": 2.0,
+        "prerequisites": null,
+        "corequisites": [
+          "61756",
+          "61757"
+        ],
+        "requirementsText": "11060 אנגלית מתקדמים ב' / 61756 שיטות הנדסיות לפיתוח / מערכות תוכנה / 61757 מבוא לבדיקות תוכנה",
+        "requirementsStatus": "complex_unresolved",
+        "sourceUrl": "https://w3.braude.ac.il/shnaton-26-27/bsc/software/",
+        "pageTitle": "הנדסת תוכנה — שנתון תשפ״ז",
+        "academicYear": "2026-2027",
+        "retrievedAt": "2026-11-05",
+        "verificationStatus": "verified",
+        "groups": []
+      },
+      {
+        "id": "61761",
+        "name": "כריית נתונים ומערכות לומדות",
+        "year": 3,
+        "semester": 2,
+        "recommendedSemester": 6,
+        "credits": 4.0,
+        "prerequisites": [
+          "61753",
+          "61832"
+        ],
+        "corequisites": [],
+        "requirementsText": "61753 אלגוריתמים / 61832 מבוא להסתברות וסטטיסטיקה",
+        "requirementsStatus": "verified_simple",
+        "sourceUrl": "https://w3.braude.ac.il/shnaton-26-27/bsc/software/",
+        "pageTitle": "הנדסת תוכנה — שנתון תשפ״ז",
+        "academicYear": "2026-2027",
+        "retrievedAt": "2026-11-05",
+        "verificationStatus": "verified",
+        "groups": []
+      },
+      {
+        "id": "62028",
+        "name": "ניהול פרויקטים טכנולוגיים בעידן ה – AI",
+        "year": 3,
+        "semester": 2,
+        "recommendedSemester": 6,
+        "credits": 3.0,
+        "prerequisites": [
+          "61756"
+        ],
+        "corequisites": [],
+        "requirementsText": "61756 שיטות הנדסיות לפיתוח מערכות תוכנה",
+        "requirementsStatus": "verified_simple",
+        "sourceUrl": "https://w3.braude.ac.il/shnaton-26-27/bsc/software/",
+        "pageTitle": "הנדסת תוכנה — שנתון תשפ״ז",
+        "academicYear": "2026-2027",
+        "retrievedAt": "2026-11-05",
+        "verificationStatus": "verified",
+        "groups": []
+      },
+      {
+        "id": "61763",
+        "name": "תורת הקומפילציה",
+        "year": 3,
+        "semester": 2,
+        "recommendedSemester": 6,
+        "credits": 2.5,
+        "prerequisites": [
+          "61759"
+        ],
+        "corequisites": [],
+        "requirementsText": "61759 אוטומטים וחישוביות",
+        "requirementsStatus": "verified_simple",
+        "sourceUrl": "https://w3.braude.ac.il/shnaton-26-27/bsc/software/",
+        "pageTitle": "הנדסת תוכנה — שנתון תשפ״ז",
+        "academicYear": "2026-2027",
+        "retrievedAt": "2026-11-05",
+        "verificationStatus": "verified",
+        "groups": []
+      },
+      {
+        "id": "61773",
+        "name": "מבוא למחשוב ענן",
+        "year": 3,
+        "semester": 2,
+        "recommendedSemester": 6,
+        "credits": 3.0,
+        "prerequisites": [
+          "61756"
+        ],
+        "corequisites": [],
+        "requirementsText": "61756 שיטות הנדסיות לפיתוח מערכות תוכנה",
+        "requirementsStatus": "verified_simple",
+        "sourceUrl": "https://w3.braude.ac.il/shnaton-26-27/bsc/software/",
+        "pageTitle": "הנדסת תוכנה — שנתון תשפ״ז",
+        "academicYear": "2026-2027",
+        "retrievedAt": "2026-11-05",
+        "verificationStatus": "verified",
+        "groups": []
+      },
+      {
+        "id": "61775",
+        "name": "מבוא לבינה מלאכותית",
+        "year": 3,
+        "semester": 2,
+        "recommendedSemester": 6,
+        "credits": 2.5,
+        "prerequisites": [
+          "61753",
+          "61832"
+        ],
+        "corequisites": [],
+        "requirementsText": "61753 אלגוריתמים / 61832 מבוא להסתברות וסטטיסטיקה",
+        "requirementsStatus": "verified_simple",
+        "sourceUrl": "https://w3.braude.ac.il/shnaton-26-27/bsc/software/",
+        "pageTitle": "הנדסת תוכנה — שנתון תשפ״ז",
+        "academicYear": "2026-2027",
+        "retrievedAt": "2026-11-05",
+        "verificationStatus": "verified",
+        "groups": []
+      },
+      {
+        "id": "61776",
+        "name": "טכנולוגיות אינטרנט מתקדמות (web)",
+        "year": 3,
+        "semester": 2,
+        "recommendedSemester": 6,
+        "credits": 4.0,
+        "prerequisites": [
+          "61752",
+          "61756"
+        ],
+        "corequisites": [],
+        "requirementsText": "61752 מערכות הפעלה / 61756 שיטות הנדסיות לפיתוח מערכות תוכנה",
+        "requirementsStatus": "verified_simple",
+        "sourceUrl": "https://w3.braude.ac.il/shnaton-26-27/bsc/software/",
+        "pageTitle": "הנדסת תוכנה — שנתון תשפ״ז",
+        "academicYear": "2026-2027",
+        "retrievedAt": "2026-11-05",
+        "verificationStatus": "verified",
+        "groups": []
+      },
+      {
+        "id": "61765",
+        "name": "רשתות מחשבים",
+        "year": 4,
+        "semester": 1,
+        "recommendedSemester": 7,
+        "credits": 3.5,
+        "prerequisites": [
+          "61751",
+          "61753"
+        ],
+        "corequisites": [],
+        "requirementsText": "61751 תכנות מונחה עצמים / 61753 אלגוריתמים",
+        "requirementsStatus": "verified_simple",
+        "sourceUrl": "https://w3.braude.ac.il/shnaton-26-27/bsc/software/",
+        "pageTitle": "הנדסת תוכנה — שנתון תשפ״ז",
+        "academicYear": "2026-2027",
+        "retrievedAt": "2026-11-05",
+        "verificationStatus": "verified",
+        "groups": []
+      },
+      {
+        "id": "61767",
+        "name": "אבטחת מידע וקריפטולוגיה",
+        "year": 4,
+        "semester": 1,
+        "recommendedSemester": 7,
+        "credits": 4.0,
+        "prerequisites": [
+          "61753",
+          "61911"
+        ],
+        "corequisites": [],
+        "requirementsText": "61753 אלגוריתמים / 61911 מבנים אלגבריים להנדסת תוכנה 2",
+        "requirementsStatus": "verified_simple",
+        "sourceUrl": "https://w3.braude.ac.il/shnaton-26-27/bsc/software/",
+        "pageTitle": "הנדסת תוכנה — שנתון תשפ״ז",
+        "academicYear": "2026-2027",
+        "retrievedAt": "2026-11-05",
+        "verificationStatus": "verified",
+        "groups": []
+      },
+      {
+        "id": "61998",
+        "name": "פרויקט מסכם שלב א'",
+        "year": 4,
+        "semester": 1,
+        "recommendedSemester": 7,
+        "credits": 4.0,
+        "prerequisites": null,
+        "corequisites": [],
+        "requirementsText": "11069 אנגלית טכנית יישומית – תוכנה / 61180 פיזיקה להנדסת תוכנה ל' או 61181 פיזיקה להנדסת / תוכנה / 61756 שיטות הנדסיות לפיתוח מערכות תוכנה / 61759 אוטומטים וחישוביות / 61761 כריית נתונים ומערכות לומדות / 62028 ניהול פרויקטים טכנולוגיים בעידן ה – AI / 61775 מבוא לבינה מלאכותית / 61776 טכנולוגיות אינטרנט מתקדמות (WEB)",
+        "requirementsStatus": "complex_unresolved",
+        "sourceUrl": "https://w3.braude.ac.il/shnaton-26-27/bsc/software/",
+        "pageTitle": "הנדסת תוכנה — שנתון תשפ״ז",
+        "academicYear": "2026-2027",
+        "retrievedAt": "2026-11-05",
+        "verificationStatus": "verified",
+        "groups": []
+      },
+      {
+        "id": "61999",
+        "name": "פרויקט מסכם שלב ב'",
+        "year": 4,
+        "semester": 2,
+        "recommendedSemester": 8,
+        "credits": 4.0,
+        "prerequisites": [
+          "61998"
+        ],
+        "corequisites": [],
+        "requirementsText": "61998 פרויקט מסכם שלב א'",
+        "requirementsStatus": "verified_simple",
+        "sourceUrl": "https://w3.braude.ac.il/shnaton-26-27/bsc/software/",
+        "pageTitle": "הנדסת תוכנה — שנתון תשפ״ז",
+        "academicYear": "2026-2027",
+        "retrievedAt": "2026-11-05",
+        "verificationStatus": "verified",
+        "groups": []
+      }
+    ],
+    "excludedRows": [
+      {
+        "recommendedSemester": 1,
+        "description": "קורס כללי 1",
+        "reason": "No course identifier in source row"
+      },
+      {
+        "recommendedSemester": 1,
+        "description": "ספורט",
+        "reason": "No course identifier in source row"
+      },
+      {
+        "recommendedSemester": 4,
+        "description": "קורס כללי 2",
+        "reason": "No course identifier in source row"
+      },
+      {
+        "recommendedSemester": 6,
+        "description": "קורס כללי 3",
+        "reason": "No course identifier in source row"
+      },
+      {
+        "recommendedSemester": 7,
+        "description": "קורסי בחירה",
+        "reason": "No course identifier in source row"
+      },
+      {
+        "recommendedSemester": 8,
+        "description": "קורסי בחירה",
+        "reason": "No course identifier in source row"
+      }
+    ],
+    "notice": "חולצו ונבדקו 44 רשומות מטבלאות סמסטרים 1–8 בשנתון תשפ״ז. הרשימה אינה כוללת את כל קורסי הבחירה או קורסים כלליים ללא מזהה. תנאי שפה, פטורים ודרישות מורכבות דורשים בדיקה ידנית. לא חולצו קבוצות ושעות.",
+    "programId": "bsc-software"
+  },
+  "knowledge": {
+    "schemaVersion": 1,
+    "generatedAt": "2026-11-05",
+    "supportedAcademicYears": [
+      "2026-2027"
+    ],
+    "notice": "תקצירים עובדתיים שנבדקו מול מקורות ציבוריים. מסמכים שקושרו אך לא נקראו מסומנים ברמת אימות הקישור בלבד.",
+    "categories": [
+      {
+        "id": "program-bsc-software",
+        "title": "הנדסת תוכנה · תואר ראשון",
+        "subcategories": [
+          {
+            "id": "overview",
+            "title": "מידע על התכנית וכיסוי הנתונים",
+            "entries": [
+              {
+                "id": "about-bsc-software",
+                "question": "איפה מוצאים מידע רשמי על הנדסת תוכנה (תואר ראשון)?",
+                "answer": "התכנית מופיעה ברשימת התארים באתר המכללה. עמוד התכנית נפתח בבדיקה והקישור מצורף. במאגר שנת הכניסה מופיעות 44 רשומות קורסים מהמקור. רמת האימות של הדרישות והמלצות הסמסטר מפורטת בנפרד.",
+                "keywords": [
+                  "הנדסת תוכנה",
+                  "bsc",
+                  "תואר",
+                  "תכנית"
+                ],
+                "sourceIds": [
+                  "program-bsc-software",
+                  "home"
+                ],
+                "academicYear": "2026-2027",
+                "retrievedAt": "2026-11-05",
+                "verificationStatus": "verified"
+              },
+              {
+                "id": "curriculum-location-bsc-software",
+                "question": "איפה נמצא שנתון הנדסת תוכנה לשנת 2026–2027?",
+                "answer": "עמוד השנתון הרשמי לתכנית נפתח בהצלחה. הקישור מצורף. יש לקרוא את תנאי המסלול וההערות במקור; זמינות עמוד אינה הוכחה שכל נתוניו חולצו למתכנן.",
+                "keywords": [
+                  "הנדסת תוכנה",
+                  "שנתון",
+                  "תכנית",
+                  "2026",
+                  "2027"
+                ],
+                "sourceIds": [
+                  "curriculum-bsc-software"
+                ],
+                "academicYear": "2026-2027",
+                "retrievedAt": "2026-11-05",
+                "verificationStatus": "verified"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "curriculum",
+        "title": "תכנית הלימודים",
+        "subcategories": [
+          {
+            "id": "degree",
+            "title": "מבנה התואר",
+            "entries": [
+              {
+                "id": "degree-credits",
+                "question": "כמה נקודות זכות צריך לתואר בהנדסת תוכנה?",
+                "answer": "לפי שנתון תוכנה תשפ״ז נדרשות לפחות 160 נקודות זכות, ובהן 6 בלימודים כלליים, נקודה אחת במיומנויות יסוד הנדסיות שיש ללמוד בשנה הראשונה, וקורס ספורט בהיקף נקודה אחת במהלך הלימודים. יש לבדוק את מלוא דרישות התואר במקור.",
+                "keywords": [
+                  "נקודות",
+                  "זכות",
+                  "תואר",
+                  "160"
+                ],
+                "sourceIds": [
+                  "curriculum"
+                ],
+                "academicYear": "2026-2027",
+                "retrievedAt": "2026-11-05",
+                "verificationStatus": "verified"
+              },
+              {
+                "id": "where-curriculum",
+                "question": "איפה מוצאים את תכנית הלימודים לשנת 2026–2027?",
+                "answer": "באתר המכללה: שנתון תשפ״ז ← תואר ראשון ← הנדסת תוכנה. בעמוד יש טבלאות לפי סמסטרים, קורסי בחירה ומקרא. הנתונים ביישום מתייחסים לשנתון זה בלבד.",
+                "keywords": [
+                  "שנתון",
+                  "תכנית",
+                  "תוכנית",
+                  "2026",
+                  "2027"
+                ],
+                "sourceIds": [
+                  "curriculum"
+                ],
+                "academicYear": "2026-2027",
+                "retrievedAt": "2026-11-05",
+                "verificationStatus": "verified"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "courses",
+        "title": "קורסים",
+        "subcategories": [
+          {
+            "id": "catalog",
+            "title": "קורסים מטבלאות הסמסטרים",
+            "entries": [
+              {
+                "id": "course-11063",
+                "question": "מה לומדים בקורס 11063 — אנגלית בסיסי ומה הדרישות?",
+                "answer": "אנגלית בסיסי (11063) מופיע בסמסטר 1 המומלץ בשנתון תשפ״ז. נקודות הזכות אינן מצוינות כמספר בטבלה. תנאי הקדם וההערות כפי שמופיעים בטבלה: ציון פסיכומטרי באנגלית 99-90. התנאים מורכבים ודורשים בדיקה ידנית; היישום אינו מאשר זכאות אוטומטית.",
+                "keywords": [
+                  "11063",
+                  "אנגלית בסיסי",
+                  "קורס"
+                ],
+                "sourceIds": [
+                  "curriculum"
+                ],
+                "academicYear": "2026-2027",
+                "retrievedAt": "2026-11-05",
+                "verificationStatus": "verified"
+              },
+              {
+                "id": "course-11064",
+                "question": "מה לומדים בקורס 11064 — אנגלית מתקדמים א' ומה הדרישות?",
+                "answer": "אנגלית מתקדמים א' (11064) מופיע בסמסטר 1 המומלץ בשנתון תשפ״ז. נקודות הזכות אינן מצוינות כמספר בטבלה. תנאי הקדם וההערות כפי שמופיעים בטבלה: 11063 אנגלית בסיסי או ציון / פסיכומטרי באנגלית 119-100. התנאים מורכבים ודורשים בדיקה ידנית; היישום אינו מאשר זכאות אוטומטית.",
+                "keywords": [
+                  "11064",
+                  "אנגלית מתקדמים א'",
+                  "קורס"
+                ],
+                "sourceIds": [
+                  "curriculum"
+                ],
+                "academicYear": "2026-2027",
+                "retrievedAt": "2026-11-05",
+                "verificationStatus": "verified"
+              },
+              {
+                "id": "course-11360",
+                "question": "מה לומדים בקורס 11360 — עברית למטרות אקדמיות א' (עלמ\"א) ומה הדרישות?",
+                "answer": "עברית למטרות אקדמיות א' (עלמ\"א) (11360) מופיע בסמסטר 1 המומלץ בשנתון תשפ״ז. נקודות הזכות אינן מצוינות כמספר בטבלה. תנאי הקדם וההערות כפי שמופיעים בטבלה: ציון מבחן יע\"ל 119-100. התנאים מורכבים ודורשים בדיקה ידנית; היישום אינו מאשר זכאות אוטומטית.",
+                "keywords": [
+                  "11360",
+                  "עברית למטרות אקדמיות א' (עלמ\"א)",
+                  "קורס"
+                ],
+                "sourceIds": [
+                  "curriculum"
+                ],
+                "academicYear": "2026-2027",
+                "retrievedAt": "2026-11-05",
+                "verificationStatus": "verified"
+              },
+              {
+                "id": "course-251961",
+                "question": "מה לומדים בקורס 251961 — מיומנויות יסוד הנדסיות ומה הדרישות?",
+                "answer": "מיומנויות יסוד הנדסיות (251961) מופיע בסמסטר 1 המומלץ בשנתון תשפ״ז. הקורס מקנה 1 נקודות זכות. לא רשומה דרישת קדם בתא הטבלה.",
+                "keywords": [
+                  "251961",
+                  "מיומנויות יסוד הנדסיות",
+                  "קורס"
+                ],
+                "sourceIds": [
+                  "curriculum"
+                ],
+                "academicYear": "2026-2027",
+                "retrievedAt": "2026-11-05",
+                "verificationStatus": "verified"
+              },
+              {
+                "id": "course-11004",
+                "question": "מה לומדים בקורס 11004 — חדו\"א 1מ ומה הדרישות?",
+                "answer": "חדו\"א 1מ (11004) מופיע בסמסטר 1 המומלץ בשנתון תשפ״ז. הקורס מקנה 5 נקודות זכות. לא רשומה דרישת קדם בתא הטבלה.",
+                "keywords": [
+                  "11004",
+                  "חדו\"א 1מ",
+                  "קורס"
+                ],
+                "sourceIds": [
+                  "curriculum"
+                ],
+                "academicYear": "2026-2027",
+                "retrievedAt": "2026-11-05",
+                "verificationStatus": "verified"
+              },
+              {
+                "id": "course-11102",
+                "question": "מה לומדים בקורס 11102 — אלגברה 1 מח ומה הדרישות?",
+                "answer": "אלגברה 1 מח (11102) מופיע בסמסטר 1 המומלץ בשנתון תשפ״ז. הקורס מקנה 4 נקודות זכות. לא רשומה דרישת קדם בתא הטבלה.",
+                "keywords": [
+                  "11102",
+                  "אלגברה 1 מח",
+                  "קורס"
+                ],
+                "sourceIds": [
+                  "curriculum"
+                ],
+                "academicYear": "2026-2027",
+                "retrievedAt": "2026-11-05",
+                "verificationStatus": "verified"
+              },
+              {
+                "id": "course-61740",
+                "question": "מה לומדים בקורס 61740 — מערכות ספרתיות ומה הדרישות?",
+                "answer": "מערכות ספרתיות (61740) מופיע בסמסטר 1 המומלץ בשנתון תשפ״ז. הקורס מקנה 2.5 נקודות זכות. לא רשומה דרישת קדם בתא הטבלה.",
+                "keywords": [
+                  "61740",
+                  "מערכות ספרתיות",
+                  "קורס"
+                ],
+                "sourceIds": [
+                  "curriculum"
+                ],
+                "academicYear": "2026-2027",
+                "retrievedAt": "2026-11-05",
+                "verificationStatus": "verified"
+              },
+              {
+                "id": "course-61741",
+                "question": "מה לומדים בקורס 61741 — מבוא למדעי המחשב ומה הדרישות?",
+                "answer": "מבוא למדעי המחשב (61741) מופיע בסמסטר 1 המומלץ בשנתון תשפ״ז. הקורס מקנה 4 נקודות זכות. לא רשומה דרישת קדם בתא הטבלה.",
+                "keywords": [
+                  "61741",
+                  "מבוא למדעי המחשב",
+                  "קורס"
+                ],
+                "sourceIds": [
+                  "curriculum"
+                ],
+                "academicYear": "2026-2027",
+                "retrievedAt": "2026-11-05",
+                "verificationStatus": "verified"
+              },
+              {
+                "id": "course-11006",
+                "question": "מה לומדים בקורס 11006 — חדו\"א 2מ ומה הדרישות?",
+                "answer": "חדו\"א 2מ (11006) מופיע בסמסטר 2 המומלץ בשנתון תשפ״ז. הקורס מקנה 5 נקודות זכות. תנאי הקדם וההערות כפי שמופיעים בטבלה: 11004 חדו\"א 1מ / 11102 אלגברה 1 מח. קורסים צמודים שזוהו: 11102.",
+                "keywords": [
+                  "11006",
+                  "חדו\"א 2מ",
+                  "קורס"
+                ],
+                "sourceIds": [
+                  "curriculum"
+                ],
+                "academicYear": "2026-2027",
+                "retrievedAt": "2026-11-05",
+                "verificationStatus": "verified"
+              },
+              {
+                "id": "course-11060",
+                "question": "מה לומדים בקורס 11060 — אנגלית מתקדמים ב' ומה הדרישות?",
+                "answer": "אנגלית מתקדמים ב' (11060) מופיע בסמסטר 2 המומלץ בשנתון תשפ״ז. הקורס מקנה 2 נקודות זכות. תנאי הקדם וההערות כפי שמופיעים בטבלה: 11064 אנגלית מתקדמים א' או ציון / פסיכומטרי באנגלית 133-120. התנאים מורכבים ודורשים בדיקה ידנית; היישום אינו מאשר זכאות אוטומטית.",
+                "keywords": [
+                  "11060",
+                  "אנגלית מתקדמים ב'",
+                  "קורס"
+                ],
+                "sourceIds": [
+                  "curriculum"
+                ],
+                "academicYear": "2026-2027",
+                "retrievedAt": "2026-11-05",
+                "verificationStatus": "verified"
+              },
+              {
+                "id": "course-11361",
+                "question": "מה לומדים בקורס 11361 — עברית למטרות אקדמיות ב' (עלמ\"א) ומה הדרישות?",
+                "answer": "עברית למטרות אקדמיות ב' (עלמ\"א) (11361) מופיע בסמסטר 2 המומלץ בשנתון תשפ״ז. נקודות הזכות אינן מצוינות כמספר בטבלה. תנאי הקדם וההערות כפי שמופיעים בטבלה: 11360 עברית למטרות אקדמיות א' או ציון בחינת יע\"ל 133-120. התנאים מורכבים ודורשים בדיקה ידנית; היישום אינו מאשר זכאות אוטומטית.",
+                "keywords": [
+                  "11361",
+                  "עברית למטרות אקדמיות ב' (עלמ\"א)",
+                  "קורס"
+                ],
+                "sourceIds": [
+                  "curriculum"
+                ],
+                "academicYear": "2026-2027",
+                "retrievedAt": "2026-11-05",
+                "verificationStatus": "verified"
+              },
+              {
+                "id": "course-61738",
+                "question": "מה לומדים בקורס 61738 — מבנים אלגבריים להנדסת תוכנה 1 ומה הדרישות?",
+                "answer": "מבנים אלגבריים להנדסת תוכנה 1 (61738) מופיע בסמסטר 2 המומלץ בשנתון תשפ״ז. הקורס מקנה 4 נקודות זכות. תנאי הקדם וההערות כפי שמופיעים בטבלה: 11102 אלגברה 1 מח.",
+                "keywords": [
+                  "61738",
+                  "מבנים אלגבריים להנדסת תוכנה 1",
+                  "קורס"
+                ],
+                "sourceIds": [
+                  "curriculum"
+                ],
+                "academicYear": "2026-2027",
+                "retrievedAt": "2026-11-05",
+                "verificationStatus": "verified"
+              },
+              {
+                "id": "course-61743",
+                "question": "מה לומדים בקורס 61743 — מתמטיקה דיסקרטית 1 ומה הדרישות?",
+                "answer": "מתמטיקה דיסקרטית 1 (61743) מופיע בסמסטר 2 המומלץ בשנתון תשפ״ז. הקורס מקנה 3 נקודות זכות. לא רשומה דרישת קדם בתא הטבלה.",
+                "keywords": [
+                  "61743",
+                  "מתמטיקה דיסקרטית 1",
+                  "קורס"
+                ],
+                "sourceIds": [
+                  "curriculum"
+                ],
+                "academicYear": "2026-2027",
+                "retrievedAt": "2026-11-05",
+                "verificationStatus": "verified"
+              },
+              {
+                "id": "course-61745",
+                "question": "מה לומדים בקורס 61745 — מבוא לתכנות מערכות ומה הדרישות?",
+                "answer": "מבוא לתכנות מערכות (61745) מופיע בסמסטר 2 המומלץ בשנתון תשפ״ז. הקורס מקנה 3 נקודות זכות. תנאי הקדם וההערות כפי שמופיעים בטבלה: 61741 מבוא למדעי המחשב.",
+                "keywords": [
+                  "61745",
+                  "מבוא לתכנות מערכות",
+                  "קורס"
+                ],
+                "sourceIds": [
+                  "curriculum"
+                ],
+                "academicYear": "2026-2027",
+                "retrievedAt": "2026-11-05",
+                "verificationStatus": "verified"
+              },
+              {
+                "id": "course-61750",
+                "question": "מה לומדים בקורס 61750 — מבוא להנדסת תוכנה ומה הדרישות?",
+                "answer": "מבוא להנדסת תוכנה (61750) מופיע בסמסטר 2 המומלץ בשנתון תשפ״ז. הקורס מקנה 4 נקודות זכות. תנאי הקדם וההערות כפי שמופיעים בטבלה: 61741 מבוא למדעי המחשב.",
+                "keywords": [
+                  "61750",
+                  "מבוא להנדסת תוכנה",
+                  "קורס"
+                ],
+                "sourceIds": [
+                  "curriculum"
+                ],
+                "academicYear": "2026-2027",
+                "retrievedAt": "2026-11-05",
+                "verificationStatus": "verified"
+              },
+              {
+                "id": "course-11129",
+                "question": "מה לומדים בקורס 11129 — טורים, התמרות ומשוואות דיפרנציאליות ומה הדרישות?",
+                "answer": "טורים, התמרות ומשוואות דיפרנציאליות (11129) מופיע בסמסטר 3 המומלץ בשנתון תשפ״ז. הקורס מקנה 4 נקודות זכות. תנאי הקדם וההערות כפי שמופיעים בטבלה: 11006 חדו\"א 2מ / 61738 מבנים אלגבריים להנדסת תוכנה 1.",
+                "keywords": [
+                  "11129",
+                  "טורים, התמרות ומשוואות דיפרנציאליות",
+                  "קורס"
+                ],
+                "sourceIds": [
+                  "curriculum"
+                ],
+                "academicYear": "2026-2027",
+                "retrievedAt": "2026-11-05",
+                "verificationStatus": "verified"
+              },
+              {
+                "id": "course-61739",
+                "question": "מה לומדים בקורס 61739 — מבני נתונים ומבוא לאלגוריתמים ומה הדרישות?",
+                "answer": "מבני נתונים ומבוא לאלגוריתמים (61739) מופיע בסמסטר 3 המומלץ בשנתון תשפ״ז. הקורס מקנה 4 נקודות זכות. תנאי הקדם וההערות כפי שמופיעים בטבלה: 11063 אנגלית בסיסי / 61743 מתמטיקה דיסקרטית 1 / 61745 מבוא לתכנות מערכות.",
+                "keywords": [
+                  "61739",
+                  "מבני נתונים ומבוא לאלגוריתמים",
+                  "קורס"
+                ],
+                "sourceIds": [
+                  "curriculum"
+                ],
+                "academicYear": "2026-2027",
+                "retrievedAt": "2026-11-05",
+                "verificationStatus": "verified"
+              },
+              {
+                "id": "course-61774",
+                "question": "מה לומדים בקורס 61774 — יסודות המחשוב ומה הדרישות?",
+                "answer": "יסודות המחשוב (61774) מופיע בסמסטר 3 המומלץ בשנתון תשפ״ז. הקורס מקנה 4 נקודות זכות. תנאי הקדם וההערות כפי שמופיעים בטבלה: 61740 מערכות ספרתיות / 61745 מבוא לתכנות מערכות.",
+                "keywords": [
+                  "61774",
+                  "יסודות המחשוב",
+                  "קורס"
+                ],
+                "sourceIds": [
+                  "curriculum"
+                ],
+                "academicYear": "2026-2027",
+                "retrievedAt": "2026-11-05",
+                "verificationStatus": "verified"
+              },
+              {
+                "id": "course-61778",
+                "question": "מה לומדים בקורס 61778 — לוגיקה להנדסת תוכנה ומה הדרישות?",
+                "answer": "לוגיקה להנדסת תוכנה (61778) מופיע בסמסטר 3 המומלץ בשנתון תשפ״ז. הקורס מקנה 3 נקודות זכות. תנאי הקדם וההערות כפי שמופיעים בטבלה: 61743 מתמטיקה דיסקרטית 1.",
+                "keywords": [
+                  "61778",
+                  "לוגיקה להנדסת תוכנה",
+                  "קורס"
+                ],
+                "sourceIds": [
+                  "curriculum"
+                ],
+                "academicYear": "2026-2027",
+                "retrievedAt": "2026-11-05",
+                "verificationStatus": "verified"
+              },
+              {
+                "id": "course-61911",
+                "question": "מה לומדים בקורס 61911 — מבנים אלגבריים להנדסת תוכנה 2 ומה הדרישות?",
+                "answer": "מבנים אלגבריים להנדסת תוכנה 2 (61911) מופיע בסמסטר 3 המומלץ בשנתון תשפ״ז. הקורס מקנה 3 נקודות זכות. תנאי הקדם וההערות כפי שמופיעים בטבלה: 61738 מבנים אלגבריים להנדסת תוכנה 1 / 61743 מתמטיקה דיסקרטית 1.",
+                "keywords": [
+                  "61911",
+                  "מבנים אלגבריים להנדסת תוכנה 2",
+                  "קורס"
+                ],
+                "sourceIds": [
+                  "curriculum"
+                ],
+                "academicYear": "2026-2027",
+                "retrievedAt": "2026-11-05",
+                "verificationStatus": "verified"
+              },
+              {
+                "id": "course-62018",
+                "question": "מה לומדים בקורס 62018 — מבוא לארכיטקטורה ומבנה המחשב ומה הדרישות?",
+                "answer": "מבוא לארכיטקטורה ומבנה המחשב (62018) מופיע בסמסטר 3 המומלץ בשנתון תשפ״ז. הקורס מקנה 3 נקודות זכות. תנאי הקדם וההערות כפי שמופיעים בטבלה: 61740 מערכות ספרתיות / 61745 מבוא לתכנות מערכות.",
+                "keywords": [
+                  "62018",
+                  "מבוא לארכיטקטורה ומבנה המחשב",
+                  "קורס"
+                ],
+                "sourceIds": [
+                  "curriculum"
+                ],
+                "academicYear": "2026-2027",
+                "retrievedAt": "2026-11-05",
+                "verificationStatus": "verified"
+              },
+              {
+                "id": "course-61751",
+                "question": "מה לומדים בקורס 61751 — תכנות מונחה עצמים ומה הדרישות?",
+                "answer": "תכנות מונחה עצמים (61751) מופיע בסמסטר 4 המומלץ בשנתון תשפ״ז. הקורס מקנה 3.5 נקודות זכות. תנאי הקדם וההערות כפי שמופיעים בטבלה: 61739 מבני נתונים ומבוא לאלגוריתמים / 61750 מבוא להנדסת תוכנה.",
+                "keywords": [
+                  "61751",
+                  "תכנות מונחה עצמים",
+                  "קורס"
+                ],
+                "sourceIds": [
+                  "curriculum"
+                ],
+                "academicYear": "2026-2027",
+                "retrievedAt": "2026-11-05",
+                "verificationStatus": "verified"
+              },
+              {
+                "id": "course-61752",
+                "question": "מה לומדים בקורס 61752 — מערכות הפעלה ומה הדרישות?",
+                "answer": "מערכות הפעלה (61752) מופיע בסמסטר 4 המומלץ בשנתון תשפ״ז. הקורס מקנה 3.5 נקודות זכות. תנאי הקדם וההערות כפי שמופיעים בטבלה: 61774 יסודות המחשוב / 62018 מבוא לארכיטקטורה ומבנה המחשב.",
+                "keywords": [
+                  "61752",
+                  "מערכות הפעלה",
+                  "קורס"
+                ],
+                "sourceIds": [
+                  "curriculum"
+                ],
+                "academicYear": "2026-2027",
+                "retrievedAt": "2026-11-05",
+                "verificationStatus": "verified"
+              },
+              {
+                "id": "course-61753",
+                "question": "מה לומדים בקורס 61753 — אלגוריתמים ומה הדרישות?",
+                "answer": "אלגוריתמים (61753) מופיע בסמסטר 4 המומלץ בשנתון תשפ״ז. הקורס מקנה 5 נקודות זכות. תנאי הקדם וההערות כפי שמופיעים בטבלה: 11006 חדו\"א 2מ / 61738 מבנים אלגבריים להנדסת תוכנה 1 / 61739 מבני נתונים ומבוא לאלגוריתמים / 61778 לוגיקה להנדסת תוכנה.",
+                "keywords": [
+                  "61753",
+                  "אלגוריתמים",
+                  "קורס"
+                ],
+                "sourceIds": [
+                  "curriculum"
+                ],
+                "academicYear": "2026-2027",
+                "retrievedAt": "2026-11-05",
+                "verificationStatus": "verified"
+              },
+              {
+                "id": "course-61755",
+                "question": "מה לומדים בקורס 61755 — מערכות מסדי נתונים מ ומה הדרישות?",
+                "answer": "מערכות מסדי נתונים מ (61755) מופיע בסמסטר 4 המומלץ בשנתון תשפ״ז. הקורס מקנה 4 נקודות זכות. תנאי הקדם וההערות כפי שמופיעים בטבלה: 61739 מבני נתונים ומבוא לאלגוריתמים.",
+                "keywords": [
+                  "61755",
+                  "מערכות מסדי נתונים מ",
+                  "קורס"
+                ],
+                "sourceIds": [
+                  "curriculum"
+                ],
+                "academicYear": "2026-2027",
+                "retrievedAt": "2026-11-05",
+                "verificationStatus": "verified"
+              },
+              {
+                "id": "course-61179",
+                "question": "מה לומדים בקורס 61179 — מבוא לפיזיקה להנדסת תוכנה ומה הדרישות?",
+                "answer": "מבוא לפיזיקה להנדסת תוכנה (61179) מופיע בסמסטר 4 המומלץ בשנתון תשפ״ז. הקורס מקנה 0 נקודות זכות. תנאי הקדם וההערות כפי שמופיעים בטבלה: 11006 חדו\"א 2 מ' / 61180 פיזיקה להנדסת תוכנה ל' / 61738 מבנים אלגבריים להנדסת תוכנה 1 / 61741 מבוא למדעי המחשב. קורסים צמודים שזוהו: 61180. התנאים מורכבים ודורשים בדיקה ידנית; היישום אינו מאשר זכאות אוטומטית.",
+                "keywords": [
+                  "61179",
+                  "מבוא לפיזיקה להנדסת תוכנה",
+                  "קורס"
+                ],
+                "sourceIds": [
+                  "curriculum"
+                ],
+                "academicYear": "2026-2027",
+                "retrievedAt": "2026-11-05",
+                "verificationStatus": "verified"
+              },
+              {
+                "id": "course-61180",
+                "question": "מה לומדים בקורס 61180 — פיזיקה להנדסת תוכנה ל' ומה הדרישות?",
+                "answer": "פיזיקה להנדסת תוכנה ל' (61180) מופיע בסמסטר 4 המומלץ בשנתון תשפ״ז. הקורס מקנה 3 נקודות זכות. תנאי הקדם וההערות כפי שמופיעים בטבלה: 11006 חדו\"א 2 מ' / 61179 מבוא לפיזיקה אקדמית להנדסת תוכנה / 61738 מבנים אלגבריים להנדסת תוכנה 1 / 61741 מבוא למדעי המחשב (מל\"מ). קורסים צמודים שזוהו: 61179. התנאים מורכבים ודורשים בדיקה ידנית; היישום אינו מאשר זכאות אוטומטית.",
+                "keywords": [
+                  "61180",
+                  "פיזיקה להנדסת תוכנה ל'",
+                  "קורס"
+                ],
+                "sourceIds": [
+                  "curriculum"
+                ],
+                "academicYear": "2026-2027",
+                "retrievedAt": "2026-11-05",
+                "verificationStatus": "verified"
+              },
+              {
+                "id": "course-61181",
+                "question": "מה לומדים בקורס 61181 — פיזיקה להנדסת תוכנה ומה הדרישות?",
+                "answer": "פיזיקה להנדסת תוכנה (61181) מופיע בסמסטר 4 המומלץ בשנתון תשפ״ז. הקורס מקנה 3 נקודות זכות. תנאי הקדם וההערות כפי שמופיעים בטבלה: 12179 פטור מפיזיקה אקדמית או פטור מקורס 11179/11279 מבוא לפיזיקה אקדמית / 11006 חדו\"א 2 מ' / 61738 מבנים אלגבריים להנדסת תוכנה 1 / 61741 מבוא למדעי המחשב (מל\"מ). התנאים מורכבים ודורשים בדיקה ידנית; היישום אינו מאשר זכאות אוטומטית.",
+                "keywords": [
+                  "61181",
+                  "פיזיקה להנדסת תוכנה",
+                  "קורס"
+                ],
+                "sourceIds": [
+                  "curriculum"
+                ],
+                "academicYear": "2026-2027",
+                "retrievedAt": "2026-11-05",
+                "verificationStatus": "verified"
+              },
+              {
+                "id": "course-11069",
+                "question": "מה לומדים בקורס 11069 — אנגלית טכנית יישומית – תוכנה ומה הדרישות?",
+                "answer": "אנגלית טכנית יישומית – תוכנה (11069) מופיע בסמסטר 5 המומלץ בשנתון תשפ״ז. הקורס מקנה 1 נקודות זכות. תנאי הקדם וההערות כפי שמופיעים בטבלה: 11060 אנגלית מתקדמים ב' או ציון / פסיכומטרי באנגלית 134. התנאים מורכבים ודורשים בדיקה ידנית; היישום אינו מאשר זכאות אוטומטית.",
+                "keywords": [
+                  "11069",
+                  "אנגלית טכנית יישומית – תוכנה",
+                  "קורס"
+                ],
+                "sourceIds": [
+                  "curriculum"
+                ],
+                "academicYear": "2026-2027",
+                "retrievedAt": "2026-11-05",
+                "verificationStatus": "verified"
+              },
+              {
+                "id": "course-61756",
+                "question": "מה לומדים בקורס 61756 — שיטות הנדסיות לפיתוח מערכות תוכנה ומה הדרישות?",
+                "answer": "שיטות הנדסיות לפיתוח מערכות תוכנה (61756) מופיע בסמסטר 5 המומלץ בשנתון תשפ״ז. הקורס מקנה 5 נקודות זכות. תנאי הקדם וההערות כפי שמופיעים בטבלה: 11060 אנגלית מתקדמים ב' / 61751 תכנות מונחה עצמים / 61755 מערכות מסדי נתונים מ / 61757 מבוא לבדיקות תוכנה / 62027 אינטראקציית אדם מחשב / (HCI). קורסים צמודים שזוהו: 61757, 62027. התנאים מורכבים ודורשים בדיקה ידנית; היישום אינו מאשר זכאות אוטומטית.",
+                "keywords": [
+                  "61756",
+                  "שיטות הנדסיות לפיתוח מערכות תוכנה",
+                  "קורס"
+                ],
+                "sourceIds": [
+                  "curriculum"
+                ],
+                "academicYear": "2026-2027",
+                "retrievedAt": "2026-11-05",
+                "verificationStatus": "verified"
+              },
+              {
+                "id": "course-61757",
+                "question": "מה לומדים בקורס 61757 — מבוא לבדיקות תוכנה ומה הדרישות?",
+                "answer": "מבוא לבדיקות תוכנה (61757) מופיע בסמסטר 5 המומלץ בשנתון תשפ״ז. הקורס מקנה 2 נקודות זכות. תנאי הקדם וההערות כפי שמופיעים בטבלה: 11060 אנגלית מתקדמים ב' / 61756 שיטות הנדסיות לפיתוח / מערכות תוכנה / 62027 אינטראקציית אדם מחשב (HCI). קורסים צמודים שזוהו: 61756, 62027. התנאים מורכבים ודורשים בדיקה ידנית; היישום אינו מאשר זכאות אוטומטית.",
+                "keywords": [
+                  "61757",
+                  "מבוא לבדיקות תוכנה",
+                  "קורס"
+                ],
+                "sourceIds": [
+                  "curriculum"
+                ],
+                "academicYear": "2026-2027",
+                "retrievedAt": "2026-11-05",
+                "verificationStatus": "verified"
+              },
+              {
+                "id": "course-61759",
+                "question": "מה לומדים בקורס 61759 — אוטומטים וחישוביות ומה הדרישות?",
+                "answer": "אוטומטים וחישוביות (61759) מופיע בסמסטר 5 המומלץ בשנתון תשפ״ז. הקורס מקנה 5 נקודות זכות. תנאי הקדם וההערות כפי שמופיעים בטבלה: 61753 אלגוריתמים.",
+                "keywords": [
+                  "61759",
+                  "אוטומטים וחישוביות",
+                  "קורס"
+                ],
+                "sourceIds": [
+                  "curriculum"
+                ],
+                "academicYear": "2026-2027",
+                "retrievedAt": "2026-11-05",
+                "verificationStatus": "verified"
+              },
+              {
+                "id": "course-61832",
+                "question": "מה לומדים בקורס 61832 — מבוא להסתברות וסטטיסטיקה ומה הדרישות?",
+                "answer": "מבוא להסתברות וסטטיסטיקה (61832) מופיע בסמסטר 5 המומלץ בשנתון תשפ״ז. הקורס מקנה 4 נקודות זכות. תנאי הקדם וההערות כפי שמופיעים בטבלה: 11129 טורים, התמרות ומשוואות דיפרנציאליות / 61911 מבנים אלגבריים להנדסת תוכנה 2.",
+                "keywords": [
+                  "61832",
+                  "מבוא להסתברות וסטטיסטיקה",
+                  "קורס"
+                ],
+                "sourceIds": [
+                  "curriculum"
+                ],
+                "academicYear": "2026-2027",
+                "retrievedAt": "2026-11-05",
+                "verificationStatus": "verified"
+              },
+              {
+                "id": "course-62027",
+                "question": "מה לומדים בקורס 62027 — אינטראקציית אדם מחשב (HCI) ומה הדרישות?",
+                "answer": "אינטראקציית אדם מחשב (HCI) (62027) מופיע בסמסטר 5 המומלץ בשנתון תשפ״ז. הקורס מקנה 2 נקודות זכות. תנאי הקדם וההערות כפי שמופיעים בטבלה: 11060 אנגלית מתקדמים ב' / 61756 שיטות הנדסיות לפיתוח / מערכות תוכנה / 61757 מבוא לבדיקות תוכנה. קורסים צמודים שזוהו: 61756, 61757. התנאים מורכבים ודורשים בדיקה ידנית; היישום אינו מאשר זכאות אוטומטית.",
+                "keywords": [
+                  "62027",
+                  "אינטראקציית אדם מחשב (HCI)",
+                  "קורס"
+                ],
+                "sourceIds": [
+                  "curriculum"
+                ],
+                "academicYear": "2026-2027",
+                "retrievedAt": "2026-11-05",
+                "verificationStatus": "verified"
+              },
+              {
+                "id": "course-61761",
+                "question": "מה לומדים בקורס 61761 — כריית נתונים ומערכות לומדות ומה הדרישות?",
+                "answer": "כריית נתונים ומערכות לומדות (61761) מופיע בסמסטר 6 המומלץ בשנתון תשפ״ז. הקורס מקנה 4 נקודות זכות. תנאי הקדם וההערות כפי שמופיעים בטבלה: 61753 אלגוריתמים / 61832 מבוא להסתברות וסטטיסטיקה.",
+                "keywords": [
+                  "61761",
+                  "כריית נתונים ומערכות לומדות",
+                  "קורס"
+                ],
+                "sourceIds": [
+                  "curriculum"
+                ],
+                "academicYear": "2026-2027",
+                "retrievedAt": "2026-11-05",
+                "verificationStatus": "verified"
+              },
+              {
+                "id": "course-62028",
+                "question": "מה לומדים בקורס 62028 — ניהול פרויקטים טכנולוגיים בעידן ה – AI ומה הדרישות?",
+                "answer": "ניהול פרויקטים טכנולוגיים בעידן ה – AI (62028) מופיע בסמסטר 6 המומלץ בשנתון תשפ״ז. הקורס מקנה 3 נקודות זכות. תנאי הקדם וההערות כפי שמופיעים בטבלה: 61756 שיטות הנדסיות לפיתוח מערכות תוכנה.",
+                "keywords": [
+                  "62028",
+                  "ניהול פרויקטים טכנולוגיים בעידן ה – AI",
+                  "קורס"
+                ],
+                "sourceIds": [
+                  "curriculum"
+                ],
+                "academicYear": "2026-2027",
+                "retrievedAt": "2026-11-05",
+                "verificationStatus": "verified"
+              },
+              {
+                "id": "course-61763",
+                "question": "מה לומדים בקורס 61763 — תורת הקומפילציה ומה הדרישות?",
+                "answer": "תורת הקומפילציה (61763) מופיע בסמסטר 6 המומלץ בשנתון תשפ״ז. הקורס מקנה 2.5 נקודות זכות. תנאי הקדם וההערות כפי שמופיעים בטבלה: 61759 אוטומטים וחישוביות.",
+                "keywords": [
+                  "61763",
+                  "תורת הקומפילציה",
+                  "קורס"
+                ],
+                "sourceIds": [
+                  "curriculum"
+                ],
+                "academicYear": "2026-2027",
+                "retrievedAt": "2026-11-05",
+                "verificationStatus": "verified"
+              },
+              {
+                "id": "course-61773",
+                "question": "מה לומדים בקורס 61773 — מבוא למחשוב ענן ומה הדרישות?",
+                "answer": "מבוא למחשוב ענן (61773) מופיע בסמסטר 6 המומלץ בשנתון תשפ״ז. הקורס מקנה 3 נקודות זכות. תנאי הקדם וההערות כפי שמופיעים בטבלה: 61756 שיטות הנדסיות לפיתוח מערכות תוכנה.",
+                "keywords": [
+                  "61773",
+                  "מבוא למחשוב ענן",
+                  "קורס"
+                ],
+                "sourceIds": [
+                  "curriculum"
+                ],
+                "academicYear": "2026-2027",
+                "retrievedAt": "2026-11-05",
+                "verificationStatus": "verified"
+              },
+              {
+                "id": "course-61775",
+                "question": "מה לומדים בקורס 61775 — מבוא לבינה מלאכותית ומה הדרישות?",
+                "answer": "מבוא לבינה מלאכותית (61775) מופיע בסמסטר 6 המומלץ בשנתון תשפ״ז. הקורס מקנה 2.5 נקודות זכות. תנאי הקדם וההערות כפי שמופיעים בטבלה: 61753 אלגוריתמים / 61832 מבוא להסתברות וסטטיסטיקה.",
+                "keywords": [
+                  "61775",
+                  "מבוא לבינה מלאכותית",
+                  "קורס"
+                ],
+                "sourceIds": [
+                  "curriculum"
+                ],
+                "academicYear": "2026-2027",
+                "retrievedAt": "2026-11-05",
+                "verificationStatus": "verified"
+              },
+              {
+                "id": "course-61776",
+                "question": "מה לומדים בקורס 61776 — טכנולוגיות אינטרנט מתקדמות (web) ומה הדרישות?",
+                "answer": "טכנולוגיות אינטרנט מתקדמות (web) (61776) מופיע בסמסטר 6 המומלץ בשנתון תשפ״ז. הקורס מקנה 4 נקודות זכות. תנאי הקדם וההערות כפי שמופיעים בטבלה: 61752 מערכות הפעלה / 61756 שיטות הנדסיות לפיתוח מערכות תוכנה.",
+                "keywords": [
+                  "61776",
+                  "טכנולוגיות אינטרנט מתקדמות (web)",
+                  "קורס"
+                ],
+                "sourceIds": [
+                  "curriculum"
+                ],
+                "academicYear": "2026-2027",
+                "retrievedAt": "2026-11-05",
+                "verificationStatus": "verified"
+              },
+              {
+                "id": "course-61765",
+                "question": "מה לומדים בקורס 61765 — רשתות מחשבים ומה הדרישות?",
+                "answer": "רשתות מחשבים (61765) מופיע בסמסטר 7 המומלץ בשנתון תשפ״ז. הקורס מקנה 3.5 נקודות זכות. תנאי הקדם וההערות כפי שמופיעים בטבלה: 61751 תכנות מונחה עצמים / 61753 אלגוריתמים.",
+                "keywords": [
+                  "61765",
+                  "רשתות מחשבים",
+                  "קורס"
+                ],
+                "sourceIds": [
+                  "curriculum"
+                ],
+                "academicYear": "2026-2027",
+                "retrievedAt": "2026-11-05",
+                "verificationStatus": "verified"
+              },
+              {
+                "id": "course-61767",
+                "question": "מה לומדים בקורס 61767 — אבטחת מידע וקריפטולוגיה ומה הדרישות?",
+                "answer": "אבטחת מידע וקריפטולוגיה (61767) מופיע בסמסטר 7 המומלץ בשנתון תשפ״ז. הקורס מקנה 4 נקודות זכות. תנאי הקדם וההערות כפי שמופיעים בטבלה: 61753 אלגוריתמים / 61911 מבנים אלגבריים להנדסת תוכנה 2.",
+                "keywords": [
+                  "61767",
+                  "אבטחת מידע וקריפטולוגיה",
+                  "קורס"
+                ],
+                "sourceIds": [
+                  "curriculum"
+                ],
+                "academicYear": "2026-2027",
+                "retrievedAt": "2026-11-05",
+                "verificationStatus": "verified"
+              },
+              {
+                "id": "course-61998",
+                "question": "מה לומדים בקורס 61998 — פרויקט מסכם שלב א' ומה הדרישות?",
+                "answer": "פרויקט מסכם שלב א' (61998) מופיע בסמסטר 7 המומלץ בשנתון תשפ״ז. הקורס מקנה 4 נקודות זכות. תנאי הקדם וההערות כפי שמופיעים בטבלה: 11069 אנגלית טכנית יישומית – תוכנה / 61180 פיזיקה להנדסת תוכנה ל' או 61181 פיזיקה להנדסת / תוכנה / 61756 שיטות הנדסיות לפיתוח מערכות תוכנה / 61759 אוטומטים וחישוביות / 61761 כריית נתונים ומערכות לומדות / 62028 ניהול פרויקטים טכנולוגיים בעידן ה – AI / 61775 מבוא לבינה מלאכותית / 61776 טכנולוגיות אינטרנט מתקדמות (WEB). התנאים מורכבים ודורשים בדיקה ידנית; היישום אינו מאשר זכאות אוטומטית.",
+                "keywords": [
+                  "61998",
+                  "פרויקט מסכם שלב א'",
+                  "קורס"
+                ],
+                "sourceIds": [
+                  "curriculum"
+                ],
+                "academicYear": "2026-2027",
+                "retrievedAt": "2026-11-05",
+                "verificationStatus": "verified"
+              },
+              {
+                "id": "course-61999",
+                "question": "מה לומדים בקורס 61999 — פרויקט מסכם שלב ב' ומה הדרישות?",
+                "answer": "פרויקט מסכם שלב ב' (61999) מופיע בסמסטר 8 המומלץ בשנתון תשפ״ז. הקורס מקנה 4 נקודות זכות. תנאי הקדם וההערות כפי שמופיעים בטבלה: 61998 פרויקט מסכם שלב א'.",
+                "keywords": [
+                  "61999",
+                  "פרויקט מסכם שלב ב'",
+                  "קורס"
+                ],
+                "sourceIds": [
+                  "curriculum"
+                ],
+                "academicYear": "2026-2027",
+                "retrievedAt": "2026-11-05",
+                "verificationStatus": "verified"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "prerequisites",
+        "title": "דרישות קדם וקורסים צמודים",
+        "subcategories": [
+          {
+            "id": "planning",
+            "title": "תכנון אחראי",
+            "entries": [
+              {
+                "id": "bold-corequisite",
+                "question": "מה פירוש קורס מודגש בטבלאות השנתון?",
+                "answer": "לפי המקרא בשנתון תוכנה תשפ״ז, קורס מודגש הוא קורס צמוד. אין לפרש אותו אוטומטית כקורס שחייבים לסיים בסמסטר קודם.",
+                "keywords": [
+                  "צמוד",
+                  "מודגש",
+                  "קדם"
+                ],
+                "sourceIds": [
+                  "curriculum"
+                ],
+                "academicYear": "2026-2027",
+                "retrievedAt": "2026-11-05",
+                "verificationStatus": "verified"
+              },
+              {
+                "id": "physics-corequisites",
+                "question": "האם קורסי הפיזיקה 61179 ו־61180 צמודים?",
+                "answer": "הערות שנתון תשפ״ז קובעות שקורס 61179 וקורס 61180 מיועדים לסטודנטים ללא פטור מפיזיקה אקדמית ויש ללמוד אותם בצמוד. יש לבדוק את יתר דרישות הקדם והזכאות לפטור במקור; התכנון האוטומטי אינו מכריע בזכאות זו.",
+                "keywords": [
+                  "פיזיקה",
+                  "61179",
+                  "61180",
+                  "פטור"
+                ],
+                "sourceIds": [
+                  "curriculum"
+                ],
+                "academicYear": "2026-2027",
+                "retrievedAt": "2026-11-05",
+                "verificationStatus": "verified"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "programId": "bsc-software",
+    "entryYear": "2026-2027",
+    "coverage": "partial_courses_verified"
+  },
+  "observed": {
+    "schemaVersion": 1,
+    "programId": "bsc-software",
+    "academicYear": "2026-2027",
+    "retrievedAt": "2026-11-05",
+    "sourceUrl": "https://info.braude.ac.il/yedion/fireflyweb.aspx?prgname=Enter_Search",
+    "notice": "תמונת מצב מ־5.11.2026, שנת תשפ״ז. נבדקו חמישה קורסים בלבד; חלק מהקבוצות עשויות להיות מיועדות למחלקות אחרות. לא אומתו כללי שילוב, התאמה למחלקה או זמינות לרישום. אין להשתמש ברשימה כתחליף למערכת האישית.",
+    "omittedWithoutTimes": 26,
+    "sections": [
+      {
+        "id": "61741-0-א",
+        "courseId": "61741",
+        "courseName": "מבוא למדעי המחשב",
+        "type": "הרצאה",
+        "sectionId": "271060110/1",
+        "semester": 1,
+        "academicYear": "2026-2027",
+        "meetings": [
+          {
+            "day": 0,
+            "start": "09:30",
+            "end": "11:30"
+          }
+        ],
+        "capacityStatus": "לא הוצגה חסימת תפוסה; אין התחייבות למקום",
+        "verificationStatus": "verified_observation",
+        "retrievedAt": "2026-11-05",
+        "sourceUrl": "https://info.braude.ac.il/yedion/fireflyweb.aspx?prgname=Enter_Search",
+        "registrationCompatibility": "unverified"
+      },
+      {
+        "id": "61741-1-א",
+        "courseId": "61741",
+        "courseName": "מבוא למדעי המחשב",
+        "type": "מעבדה",
+        "sectionId": "271060110/1",
+        "semester": 1,
+        "academicYear": "2026-2027",
+        "meetings": [
+          {
+            "day": 2,
+            "start": "08:30",
+            "end": "10:30"
+          }
+        ],
+        "capacityStatus": "רשימת המתנה בעת הבדיקה",
+        "verificationStatus": "verified_observation",
+        "retrievedAt": "2026-11-05",
+        "sourceUrl": "https://info.braude.ac.il/yedion/fireflyweb.aspx?prgname=Enter_Search",
+        "registrationCompatibility": "unverified"
+      },
+      {
+        "id": "61741-2-א",
+        "courseId": "61741",
+        "courseName": "מבוא למדעי המחשב",
+        "type": "מעבדה",
+        "sectionId": "271060110/2",
+        "semester": 1,
+        "academicYear": "2026-2027",
+        "meetings": [
+          {
+            "day": 3,
+            "start": "08:30",
+            "end": "10:30"
+          }
+        ],
+        "capacityStatus": "מלא בעת הבדיקה",
+        "verificationStatus": "verified_observation",
+        "retrievedAt": "2026-11-05",
+        "sourceUrl": "https://info.braude.ac.il/yedion/fireflyweb.aspx?prgname=Enter_Search",
+        "registrationCompatibility": "unverified"
+      },
+      {
+        "id": "61741-3-א",
+        "courseId": "61741",
+        "courseName": "מבוא למדעי המחשב",
+        "type": "מעבדה",
+        "sectionId": "271060110/3",
+        "semester": 1,
+        "academicYear": "2026-2027",
+        "meetings": [
+          {
+            "day": 4,
+            "start": "10:30",
+            "end": "12:20"
+          }
+        ],
+        "capacityStatus": "מלא בעת הבדיקה",
+        "verificationStatus": "verified_observation",
+        "retrievedAt": "2026-11-05",
+        "sourceUrl": "https://info.braude.ac.il/yedion/fireflyweb.aspx?prgname=Enter_Search",
+        "registrationCompatibility": "unverified"
+      },
+      {
+        "id": "61741-4-א",
+        "courseId": "61741",
+        "courseName": "מבוא למדעי המחשב",
+        "type": "מעבדה",
+        "sectionId": "271070110/1",
+        "semester": 1,
+        "academicYear": "2026-2027",
+        "meetings": [
+          {
+            "day": 1,
+            "start": "12:50",
+            "end": "14:50"
+          }
+        ],
+        "capacityStatus": "לא הוצגה חסימת תפוסה; אין התחייבות למקום",
+        "verificationStatus": "verified_observation",
+        "retrievedAt": "2026-11-05",
+        "sourceUrl": "https://info.braude.ac.il/yedion/fireflyweb.aspx?prgname=Enter_Search",
+        "registrationCompatibility": "unverified"
+      },
+      {
+        "id": "61741-5-א",
+        "courseId": "61741",
+        "courseName": "מבוא למדעי המחשב",
+        "type": "תרגיל",
+        "sectionId": "271060110/1",
+        "semester": 1,
+        "academicYear": "2026-2027",
+        "meetings": [
+          {
+            "day": 1,
+            "start": "08:30",
+            "end": "10:30"
+          }
+        ],
+        "capacityStatus": "לא הוצגה חסימת תפוסה; אין התחייבות למקום",
+        "verificationStatus": "verified_observation",
+        "retrievedAt": "2026-11-05",
+        "sourceUrl": "https://info.braude.ac.il/yedion/fireflyweb.aspx?prgname=Enter_Search",
+        "registrationCompatibility": "unverified"
+      },
+      {
+        "id": "61741-6-א",
+        "courseId": "61741",
+        "courseName": "מבוא למדעי המחשב",
+        "type": "תרגיל",
+        "sectionId": "271070110/1",
+        "semester": 1,
+        "academicYear": "2026-2027",
+        "meetings": [
+          {
+            "day": 4,
+            "start": "12:50",
+            "end": "14:50"
+          }
+        ],
+        "capacityStatus": "לא הוצגה חסימת תפוסה; אין התחייבות למקום",
+        "verificationStatus": "verified_observation",
+        "retrievedAt": "2026-11-05",
+        "sourceUrl": "https://info.braude.ac.il/yedion/fireflyweb.aspx?prgname=Enter_Search",
+        "registrationCompatibility": "unverified"
+      },
+      {
+        "id": "251961-0-א",
+        "courseId": "251961",
+        "courseName": "מיומנויות יסוד הנדסיות",
+        "type": "שו\"ת",
+        "sectionId": "271250100",
+        "semester": 1,
+        "academicYear": "2026-2027",
+        "meetings": [
+          {
+            "day": 3,
+            "start": "14:50",
+            "end": "16:50"
+          }
+        ],
+        "capacityStatus": "רשימת המתנה בעת הבדיקה",
+        "verificationStatus": "verified_observation",
+        "retrievedAt": "2026-11-05",
+        "sourceUrl": "https://info.braude.ac.il/yedion/fireflyweb.aspx?prgname=Enter_Search",
+        "registrationCompatibility": "unverified"
+      },
+      {
+        "id": "251961-1-א",
+        "courseId": "251961",
+        "courseName": "מיומנויות יסוד הנדסיות",
+        "type": "שו\"ת",
+        "sectionId": "271250100/3",
+        "semester": 1,
+        "academicYear": "2026-2027",
+        "meetings": [
+          {
+            "day": 3,
+            "start": "14:50",
+            "end": "16:50"
+          }
+        ],
+        "capacityStatus": "מלא בעת הבדיקה",
+        "verificationStatus": "verified_observation",
+        "retrievedAt": "2026-11-05",
+        "sourceUrl": "https://info.braude.ac.il/yedion/fireflyweb.aspx?prgname=Enter_Search",
+        "registrationCompatibility": "unverified"
+      },
+      {
+        "id": "251961-2-א",
+        "courseId": "251961",
+        "courseName": "מיומנויות יסוד הנדסיות",
+        "type": "שו\"ת",
+        "sectionId": "271250100/4",
+        "semester": 1,
+        "academicYear": "2026-2027",
+        "meetings": [
+          {
+            "day": 0,
+            "start": "08:30",
+            "end": "10:30"
+          }
+        ],
+        "capacityStatus": "מלא בעת הבדיקה",
+        "verificationStatus": "verified_observation",
+        "retrievedAt": "2026-11-05",
+        "sourceUrl": "https://info.braude.ac.il/yedion/fireflyweb.aspx?prgname=Enter_Search",
+        "registrationCompatibility": "unverified"
+      },
+      {
+        "id": "251961-3-א",
+        "courseId": "251961",
+        "courseName": "מיומנויות יסוד הנדסיות",
+        "type": "שו\"ת",
+        "sectionId": "271250100/5",
+        "semester": 1,
+        "academicYear": "2026-2027",
+        "meetings": [
+          {
+            "day": 2,
+            "start": "14:50",
+            "end": "16:50"
+          }
+        ],
+        "capacityStatus": "מלא בעת הבדיקה",
+        "verificationStatus": "verified_observation",
+        "retrievedAt": "2026-11-05",
+        "sourceUrl": "https://info.braude.ac.il/yedion/fireflyweb.aspx?prgname=Enter_Search",
+        "registrationCompatibility": "unverified"
+      },
+      {
+        "id": "251961-4-א",
+        "courseId": "251961",
+        "courseName": "מיומנויות יסוד הנדסיות",
+        "type": "שו\"ת",
+        "sectionId": "271250100/6",
+        "semester": 1,
+        "academicYear": "2026-2027",
+        "meetings": [
+          {
+            "day": 3,
+            "start": "15:50",
+            "end": "17:50"
+          }
+        ],
+        "capacityStatus": "מלא בעת הבדיקה",
+        "verificationStatus": "verified_observation",
+        "retrievedAt": "2026-11-05",
+        "sourceUrl": "https://info.braude.ac.il/yedion/fireflyweb.aspx?prgname=Enter_Search",
+        "registrationCompatibility": "unverified"
+      },
+      {
+        "id": "251961-5-א",
+        "courseId": "251961",
+        "courseName": "מיומנויות יסוד הנדסיות",
+        "type": "שו\"ת",
+        "sectionId": "271250100/7",
+        "semester": 1,
+        "academicYear": "2026-2027",
+        "meetings": [
+          {
+            "day": 0,
+            "start": "13:50",
+            "end": "15:50"
+          }
+        ],
+        "capacityStatus": "מלא בעת הבדיקה",
+        "verificationStatus": "verified_observation",
+        "retrievedAt": "2026-11-05",
+        "sourceUrl": "https://info.braude.ac.il/yedion/fireflyweb.aspx?prgname=Enter_Search",
+        "registrationCompatibility": "unverified"
+      },
+      {
+        "id": "251961-6-א",
+        "courseId": "251961",
+        "courseName": "מיומנויות יסוד הנדסיות",
+        "type": "שו\"ת",
+        "sectionId": "271250100/8",
+        "semester": 1,
+        "academicYear": "2026-2027",
+        "meetings": [
+          {
+            "day": 3,
+            "start": "14:50",
+            "end": "16:50"
+          }
+        ],
+        "capacityStatus": "רשימת המתנה בעת הבדיקה",
+        "verificationStatus": "verified_observation",
+        "retrievedAt": "2026-11-05",
+        "sourceUrl": "https://info.braude.ac.il/yedion/fireflyweb.aspx?prgname=Enter_Search",
+        "registrationCompatibility": "unverified"
+      },
+      {
+        "id": "251961-7-א",
+        "courseId": "251961",
+        "courseName": "מיומנויות יסוד הנדסיות",
+        "type": "שו\"ת",
+        "sectionId": "271250100/9",
+        "semester": 1,
+        "academicYear": "2026-2027",
+        "meetings": [
+          {
+            "day": 3,
+            "start": "14:50",
+            "end": "16:50"
+          }
+        ],
+        "capacityStatus": "רשימת המתנה בעת הבדיקה",
+        "verificationStatus": "verified_observation",
+        "retrievedAt": "2026-11-05",
+        "sourceUrl": "https://info.braude.ac.il/yedion/fireflyweb.aspx?prgname=Enter_Search",
+        "registrationCompatibility": "unverified"
+      },
+      {
+        "id": "251961-8-א",
+        "courseId": "251961",
+        "courseName": "מיומנויות יסוד הנדסיות",
+        "type": "שו\"ת",
+        "sectionId": "271250100/10",
+        "semester": 1,
+        "academicYear": "2026-2027",
+        "meetings": [
+          {
+            "day": 1,
+            "start": "14:50",
+            "end": "16:50"
+          }
+        ],
+        "capacityStatus": "מלא בעת הבדיקה",
+        "verificationStatus": "verified_observation",
+        "retrievedAt": "2026-11-05",
+        "sourceUrl": "https://info.braude.ac.il/yedion/fireflyweb.aspx?prgname=Enter_Search",
+        "registrationCompatibility": "unverified"
+      },
+      {
+        "id": "11004-0-א",
+        "courseId": "11004",
+        "courseName": "חדו\"א 1מ",
+        "type": "הרצאה",
+        "sectionId": "271200111",
+        "semester": 1,
+        "academicYear": "2026-2027",
+        "meetings": [
+          {
+            "day": 2,
+            "start": "10:30",
+            "end": "12:20"
+          },
+          {
+            "day": 3,
+            "start": "11:30",
+            "end": "13:50"
+          }
+        ],
+        "capacityStatus": "מלא בעת הבדיקה",
+        "verificationStatus": "verified_observation",
+        "retrievedAt": "2026-11-05",
+        "sourceUrl": "https://info.braude.ac.il/yedion/fireflyweb.aspx?prgname=Enter_Search",
+        "registrationCompatibility": "unverified"
+      },
+      {
+        "id": "11004-1-א",
+        "courseId": "11004",
+        "courseName": "חדו\"א 1מ",
+        "type": "הרצאה",
+        "sectionId": "271200111/1",
+        "semester": 1,
+        "academicYear": "2026-2027",
+        "meetings": [
+          {
+            "day": 2,
+            "start": "08:30",
+            "end": "10:30"
+          },
+          {
+            "day": 3,
+            "start": "08:30",
+            "end": "10:30"
+          }
+        ],
+        "capacityStatus": "מלא בעת הבדיקה",
+        "verificationStatus": "verified_observation",
+        "retrievedAt": "2026-11-05",
+        "sourceUrl": "https://info.braude.ac.il/yedion/fireflyweb.aspx?prgname=Enter_Search",
+        "registrationCompatibility": "unverified"
+      },
+      {
+        "id": "11004-2-א",
+        "courseId": "11004",
+        "courseName": "חדו\"א 1מ",
+        "type": "הרצאה",
+        "sectionId": "271200111/2",
+        "semester": 1,
+        "academicYear": "2026-2027",
+        "meetings": [
+          {
+            "day": 2,
+            "start": "10:30",
+            "end": "12:20"
+          },
+          {
+            "day": 3,
+            "start": "11:30",
+            "end": "13:50"
+          }
+        ],
+        "capacityStatus": "לא הוצגה חסימת תפוסה; אין התחייבות למקום",
+        "verificationStatus": "verified_observation",
+        "retrievedAt": "2026-11-05",
+        "sourceUrl": "https://info.braude.ac.il/yedion/fireflyweb.aspx?prgname=Enter_Search",
+        "registrationCompatibility": "unverified"
+      },
+      {
+        "id": "11004-3-א",
+        "courseId": "11004",
+        "courseName": "חדו\"א 1מ",
+        "type": "הרצאה",
+        "sectionId": "271200111/3",
+        "semester": 1,
+        "academicYear": "2026-2027",
+        "meetings": [
+          {
+            "day": 2,
+            "start": "08:30",
+            "end": "10:30"
+          },
+          {
+            "day": 3,
+            "start": "08:30",
+            "end": "10:30"
+          }
+        ],
+        "capacityStatus": "מלא בעת הבדיקה",
+        "verificationStatus": "verified_observation",
+        "retrievedAt": "2026-11-05",
+        "sourceUrl": "https://info.braude.ac.il/yedion/fireflyweb.aspx?prgname=Enter_Search",
+        "registrationCompatibility": "unverified"
+      },
+      {
+        "id": "11004-4-א",
+        "courseId": "11004",
+        "courseName": "חדו\"א 1מ",
+        "type": "הרצאה",
+        "sectionId": "271200111/4",
+        "semester": 1,
+        "academicYear": "2026-2027",
+        "meetings": [
+          {
+            "day": 2,
+            "start": "10:30",
+            "end": "12:20"
+          },
+          {
+            "day": 3,
+            "start": "11:30",
+            "end": "13:50"
+          }
+        ],
+        "capacityStatus": "לא הוצגה חסימת תפוסה; אין התחייבות למקום",
+        "verificationStatus": "verified_observation",
+        "retrievedAt": "2026-11-05",
+        "sourceUrl": "https://info.braude.ac.il/yedion/fireflyweb.aspx?prgname=Enter_Search",
+        "registrationCompatibility": "unverified"
+      },
+      {
+        "id": "11004-5-א",
+        "courseId": "11004",
+        "courseName": "חדו\"א 1מ",
+        "type": "תרגיל",
+        "sectionId": "271200111/1",
+        "semester": 1,
+        "academicYear": "2026-2027",
+        "meetings": [
+          {
+            "day": 4,
+            "start": "12:50",
+            "end": "14:50"
+          }
+        ],
+        "capacityStatus": "לא הוצגה חסימת תפוסה; אין התחייבות למקום",
+        "verificationStatus": "verified_observation",
+        "retrievedAt": "2026-11-05",
+        "sourceUrl": "https://info.braude.ac.il/yedion/fireflyweb.aspx?prgname=Enter_Search",
+        "registrationCompatibility": "unverified"
+      },
+      {
+        "id": "11004-6-א",
+        "courseId": "11004",
+        "courseName": "חדו\"א 1מ",
+        "type": "תרגיל",
+        "sectionId": "271200111/2",
+        "semester": 1,
+        "academicYear": "2026-2027",
+        "meetings": [
+          {
+            "day": 1,
+            "start": "08:30",
+            "end": "10:30"
+          }
+        ],
+        "capacityStatus": "לא הוצגה חסימת תפוסה; אין התחייבות למקום",
+        "verificationStatus": "verified_observation",
+        "retrievedAt": "2026-11-05",
+        "sourceUrl": "https://info.braude.ac.il/yedion/fireflyweb.aspx?prgname=Enter_Search",
+        "registrationCompatibility": "unverified"
+      },
+      {
+        "id": "11004-7-א",
+        "courseId": "11004",
+        "courseName": "חדו\"א 1מ",
+        "type": "תרגיל",
+        "sectionId": "271200111/3",
+        "semester": 1,
+        "academicYear": "2026-2027",
+        "meetings": [
+          {
+            "day": 2,
+            "start": "14:50",
+            "end": "16:50"
+          }
+        ],
+        "capacityStatus": "מלא בעת הבדיקה",
+        "verificationStatus": "verified_observation",
+        "retrievedAt": "2026-11-05",
+        "sourceUrl": "https://info.braude.ac.il/yedion/fireflyweb.aspx?prgname=Enter_Search",
+        "registrationCompatibility": "unverified"
+      },
+      {
+        "id": "11004-8-א",
+        "courseId": "11004",
+        "courseName": "חדו\"א 1מ",
+        "type": "תרגיל",
+        "sectionId": "271200111/4",
+        "semester": 1,
+        "academicYear": "2026-2027",
+        "meetings": [
+          {
+            "day": 4,
+            "start": "10:30",
+            "end": "12:20"
+          }
+        ],
+        "capacityStatus": "מלא בעת הבדיקה",
+        "verificationStatus": "verified_observation",
+        "retrievedAt": "2026-11-05",
+        "sourceUrl": "https://info.braude.ac.il/yedion/fireflyweb.aspx?prgname=Enter_Search",
+        "registrationCompatibility": "unverified"
+      },
+      {
+        "id": "11004-9-א",
+        "courseId": "11004",
+        "courseName": "חדו\"א 1מ",
+        "type": "תרגיל",
+        "sectionId": "271200111/5",
+        "semester": 1,
+        "academicYear": "2026-2027",
+        "meetings": [
+          {
+            "day": 4,
+            "start": "08:30",
+            "end": "10:30"
+          }
+        ],
+        "capacityStatus": "לא הוצגה חסימת תפוסה; אין התחייבות למקום",
+        "verificationStatus": "verified_observation",
+        "retrievedAt": "2026-11-05",
+        "sourceUrl": "https://info.braude.ac.il/yedion/fireflyweb.aspx?prgname=Enter_Search",
+        "registrationCompatibility": "unverified"
+      },
+      {
+        "id": "11004-10-א",
+        "courseId": "11004",
+        "courseName": "חדו\"א 1מ",
+        "type": "תרגיל",
+        "sectionId": "271200111/6",
+        "semester": 1,
+        "academicYear": "2026-2027",
+        "meetings": [
+          {
+            "day": 1,
+            "start": "12:50",
+            "end": "14:50"
+          }
+        ],
+        "capacityStatus": "מלא בעת הבדיקה",
+        "verificationStatus": "verified_observation",
+        "retrievedAt": "2026-11-05",
+        "sourceUrl": "https://info.braude.ac.il/yedion/fireflyweb.aspx?prgname=Enter_Search",
+        "registrationCompatibility": "unverified"
+      },
+      {
+        "id": "11004-11-א",
+        "courseId": "11004",
+        "courseName": "חדו\"א 1מ",
+        "type": "תרגיל",
+        "sectionId": "271200111/7",
+        "semester": 1,
+        "academicYear": "2026-2027",
+        "meetings": [
+          {
+            "day": 2,
+            "start": "14:50",
+            "end": "16:50"
+          }
+        ],
+        "capacityStatus": "מלא בעת הבדיקה",
+        "verificationStatus": "verified_observation",
+        "retrievedAt": "2026-11-05",
+        "sourceUrl": "https://info.braude.ac.il/yedion/fireflyweb.aspx?prgname=Enter_Search",
+        "registrationCompatibility": "unverified"
+      },
+      {
+        "id": "11004-12-א",
+        "courseId": "11004",
+        "courseName": "חדו\"א 1מ",
+        "type": "תרגיל",
+        "sectionId": "271200111/8",
+        "semester": 1,
+        "academicYear": "2026-2027",
+        "meetings": [
+          {
+            "day": 4,
+            "start": "14:50",
+            "end": "16:50"
+          }
+        ],
+        "capacityStatus": "לא הוצגה חסימת תפוסה; אין התחייבות למקום",
+        "verificationStatus": "verified_observation",
+        "retrievedAt": "2026-11-05",
+        "sourceUrl": "https://info.braude.ac.il/yedion/fireflyweb.aspx?prgname=Enter_Search",
+        "registrationCompatibility": "unverified"
+      },
+      {
+        "id": "11102-0-א",
+        "courseId": "11102",
+        "courseName": "אלגברה 1 מח",
+        "type": "הרצאה",
+        "sectionId": "271200111",
+        "semester": 1,
+        "academicYear": "2026-2027",
+        "meetings": [
+          {
+            "day": 0,
+            "start": "11:30",
+            "end": "14:50"
+          }
+        ],
+        "capacityStatus": "לא הוצגה חסימת תפוסה; אין התחייבות למקום",
+        "verificationStatus": "verified_observation",
+        "retrievedAt": "2026-11-05",
+        "sourceUrl": "https://info.braude.ac.il/yedion/fireflyweb.aspx?prgname=Enter_Search",
+        "registrationCompatibility": "unverified"
+      },
+      {
+        "id": "11102-1-א",
+        "courseId": "11102",
+        "courseName": "אלגברה 1 מח",
+        "type": "תרגיל",
+        "sectionId": "271200111/1",
+        "semester": 1,
+        "academicYear": "2026-2027",
+        "meetings": [
+          {
+            "day": 1,
+            "start": "12:50",
+            "end": "14:50"
+          }
+        ],
+        "capacityStatus": "לא הוצגה חסימת תפוסה; אין התחייבות למקום",
+        "verificationStatus": "verified_observation",
+        "retrievedAt": "2026-11-05",
+        "sourceUrl": "https://info.braude.ac.il/yedion/fireflyweb.aspx?prgname=Enter_Search",
+        "registrationCompatibility": "unverified"
+      },
+      {
+        "id": "11102-2-א",
+        "courseId": "11102",
+        "courseName": "אלגברה 1 מח",
+        "type": "תרגיל",
+        "sectionId": "271200111/2",
+        "semester": 1,
+        "academicYear": "2026-2027",
+        "meetings": [
+          {
+            "day": 3,
+            "start": "13:50",
+            "end": "15:50"
+          }
+        ],
+        "capacityStatus": "מלא בעת הבדיקה",
+        "verificationStatus": "verified_observation",
+        "retrievedAt": "2026-11-05",
+        "sourceUrl": "https://info.braude.ac.il/yedion/fireflyweb.aspx?prgname=Enter_Search",
+        "registrationCompatibility": "unverified"
+      },
+      {
+        "id": "61740-0-א",
+        "courseId": "61740",
+        "courseName": "מערכות ספרתיות",
+        "type": "הרצאה",
+        "sectionId": "271060110/1",
+        "semester": 1,
+        "academicYear": "2026-2027",
+        "meetings": [
+          {
+            "day": 1,
+            "start": "10:30",
+            "end": "12:20"
+          }
+        ],
+        "capacityStatus": "לא הוצגה חסימת תפוסה; אין התחייבות למקום",
+        "verificationStatus": "verified_observation",
+        "retrievedAt": "2026-11-05",
+        "sourceUrl": "https://info.braude.ac.il/yedion/fireflyweb.aspx?prgname=Enter_Search",
+        "registrationCompatibility": "unverified"
+      },
+      {
+        "id": "61740-1-א",
+        "courseId": "61740",
+        "courseName": "מערכות ספרתיות",
+        "type": "תרגיל",
+        "sectionId": "271060110/1",
+        "semester": 1,
+        "academicYear": "2026-2027",
+        "meetings": [
+          {
+            "day": 4,
+            "start": "14:50",
+            "end": "15:50"
+          }
+        ],
+        "capacityStatus": "לא הוצגה חסימת תפוסה; אין התחייבות למקום",
+        "verificationStatus": "verified_observation",
+        "retrievedAt": "2026-11-05",
+        "sourceUrl": "https://info.braude.ac.il/yedion/fireflyweb.aspx?prgname=Enter_Search",
+        "registrationCompatibility": "unverified"
+      },
+      {
+        "id": "61740-2-א",
+        "courseId": "61740",
+        "courseName": "מערכות ספרתיות",
+        "type": "תרגיל",
+        "sectionId": "271070110/1",
+        "semester": 1,
+        "academicYear": "2026-2027",
+        "meetings": [
+          {
+            "day": 3,
+            "start": "10:30",
+            "end": "11:30"
+          }
+        ],
+        "capacityStatus": "מלא בעת הבדיקה",
+        "verificationStatus": "verified_observation",
+        "retrievedAt": "2026-11-05",
+        "sourceUrl": "https://info.braude.ac.il/yedion/fireflyweb.aspx?prgname=Enter_Search",
+        "registrationCompatibility": "unverified"
+      }
+    ]
+  }
+}

@@ -1,0 +1,351 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-11-05",
+  "supportedAcademicYears": [
+    "2026-2027"
+  ],
+  "notice": "תקצירים עובדתיים שנבדקו מול מקורות ציבוריים. מסמכים שקושרו אך לא נקראו מסומנים ברמת אימות הקישור בלבד.",
+  "categories": [
+    {
+      "id": "forms",
+      "title": "טפסים",
+      "subcategories": [
+        {
+          "id": "requests",
+          "title": "בקשות ואישורים",
+          "entries": [
+            {
+              "id": "forms-location",
+              "question": "איפה מוצאים טפסים לסטודנטים?",
+              "answer": "בתפריט האתר: סטודנטים ← קישורים ← טפסים לסטודנט. במאגר מוצעים קובצי PDF ו־DOCX. יש לקרוא את ההנחיות בטופס ואת הנוהל המתאים לפני הגשה.",
+              "keywords": [
+                "טפסים",
+                "מאגר",
+                "טופס"
+              ],
+              "sourceIds": [
+                "forms"
+              ],
+              "academicYear": null,
+              "retrievedAt": "2026-11-05",
+              "verificationStatus": "verified"
+            },
+            {
+              "id": "exemption-form",
+              "question": "איפה נמצא טופס בקשת פטור?",
+              "answer": "במאגר הטפסים מופיע ״15 – טופס בקשת פטור״ בפורמט DOCX. הקישור המצורף מוביל לקובץ הרשמי. אימות הקישור אינו קביעה שאתם זכאים לפטור.",
+              "keywords": [
+                "פטור",
+                "בקשת",
+                "טופס"
+              ],
+              "sourceIds": [
+                "exemption",
+                "forms"
+              ],
+              "academicYear": null,
+              "retrievedAt": "2026-11-05",
+              "verificationStatus": "verified"
+            },
+            {
+              "id": "quota-form",
+              "question": "איך מוצאים בקשה לחריגה ממכסת נקודות זכות?",
+              "answer": "במאגר הטפסים מופיע טופס 11: ״בקשה לחריגה ממכסת נקודות זכות לסמסטר/רישום חריג״. הקובץ הרשמי מצורף; לא נקבעה כאן זכאות לבקשה.",
+              "keywords": [
+                "חריגה",
+                "מכסה",
+                "מכסת",
+                "נקודות",
+                "רישום"
+              ],
+              "sourceIds": [
+                "quota",
+                "forms"
+              ],
+              "academicYear": null,
+              "retrievedAt": "2026-11-05",
+              "verificationStatus": "verified"
+            },
+            {
+              "id": "cancel-form",
+              "question": "איפה טופס ביטול או רישום חריג לקורסים?",
+              "answer": "במאגר הטפסים מופיע קובץ ״ביטול/רישום חריג לקורסים״. יש לבדוק בטופס ובנהלים את דרך הטיפול והמועדים; אין כאן אישור לביטול רישום.",
+              "keywords": [
+                "ביטול",
+                "רישום",
+                "חריג"
+              ],
+              "sourceIds": [
+                "cancellation",
+                "forms"
+              ],
+              "academicYear": null,
+              "retrievedAt": "2026-11-05",
+              "verificationStatus": "verified"
+            },
+            {
+              "id": "appeal-form",
+              "question": "איפה הטופס לערעור על הפסקת לימודים?",
+              "answer": "במאגר מופיע טופס 40, הנלווה לפנייה לוועדת ערעורים על הפסקת לימודים מסיבות אקדמיות. זהו נושא שונה מערעור על ציון בחינה.",
+              "keywords": [
+                "הפסקת",
+                "לימודים",
+                "ערעורים",
+                "40"
+              ],
+              "sourceIds": [
+                "appeal",
+                "forms"
+              ],
+              "academicYear": null,
+              "retrievedAt": "2026-11-05",
+              "verificationStatus": "verified"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "exams",
+      "title": "בחינות",
+      "subcategories": [
+        {
+          "id": "rules",
+          "title": "נהלים ומועדים",
+          "entries": [
+            {
+              "id": "exam-appeal-rule",
+              "question": "איפה נמצא נוהל ערעור על בחינת סוף סמסטר?",
+              "answer": "ברשימת הנהלים האקדמיים מופיע ״אק-009-ע-18 נוהל ערעורים על בחינות סוף סמסטר״. מצורף הקישור שמופיע בעמוד הרשמי. תוכן הנוהל, מועדי הערעור ואופן ההגשה לא חולצו; יש לקרוא את המסמך עצמו.",
+              "keywords": [
+                "ערעור",
+                "בחינה",
+                "ציון",
+                "מבחן",
+                "בחינות"
+              ],
+              "sourceIds": [
+                "exam-appeal",
+                "procedures"
+              ],
+              "academicYear": null,
+              "retrievedAt": "2026-11-05",
+              "verificationStatus": "verified"
+            },
+            {
+              "id": "exam-rules",
+              "question": "איפה נמצא נוהל הבחינות?",
+              "answer": "בעמוד הנהלים מופיע ״נוהל בחינות אב מעודכן 25.05.25״. שם הקישור ותאריכו אומתו ברשימה; יש לבדוק במסמך ובמכללה אם הוא הנוסח החל עליכם.",
+              "keywords": [
+                "בחינות",
+                "נוהל",
+                "בחינה",
+                "מבחנים"
+              ],
+              "sourceIds": [
+                "exams",
+                "procedures"
+              ],
+              "academicYear": null,
+              "retrievedAt": "2026-11-05",
+              "verificationStatus": "verified"
+            },
+            {
+              "id": "exam-dates",
+              "question": "איך מחפשים מועדי בחינות?",
+              "answer": "בעמוד החיפוש הציבורי בידיעון קיים אזור ״חיפוש בחינות במערכת״ ובו בחירת שנת לימודים, מגמה, סמסטר ושנה אקדמית. לא נשמרו כאן מועדי בחינות אישיים או מועדים לקורס מסוים.",
+              "keywords": [
+                "מועדי",
+                "בחינות",
+                "לוח",
+                "מבחן"
+              ],
+              "sourceIds": [
+                "timetable"
+              ],
+              "academicYear": null,
+              "retrievedAt": "2026-11-05",
+              "verificationStatus": "verified"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "procedures",
+      "title": "נהלים אקדמיים",
+      "subcategories": [
+        {
+          "id": "documents",
+          "title": "מסמכים רשמיים",
+          "entries": [
+            {
+              "id": "academic-procedures",
+              "question": "איפה מוצאים נהלים אקדמיים ואת התקנון?",
+              "answer": "בתפריט: סטודנטים ← קישורים ← נהלים אקדמיים. העמוד מפנה לתקנון האקדמי ולנהלים בנושאי מצב אקדמי, משמעת, בחינות וערעורים. אין להסיק מתאריך העלאת קובץ בלבד מהו נוסחו העדכני.",
+              "keywords": [
+                "נהלים",
+                "אקדמיים",
+                "תקנון",
+                "נוהל"
+              ],
+              "sourceIds": [
+                "procedures",
+                "academic-rules"
+              ],
+              "academicYear": null,
+              "retrievedAt": "2026-11-05",
+              "verificationStatus": "verified"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "services",
+      "title": "שירותים לסטודנטים",
+      "subcategories": [
+        {
+          "id": "support",
+          "title": "ייעוץ וסיוע",
+          "entries": [
+            {
+              "id": "learning-support",
+              "question": "איפה מקבלים סיוע לימודי וייעוץ ללקויות למידה או קשב?",
+              "answer": "בעמוד דקנט הסטודנטים ← שירותי ייעוץ וסיוע לימודיים מופיעים מידע על לקויות למידה והפרעות קשב, ייעוץ אישי וסיוע לימודי אקדמי. קביעת פגישת ייעוץ מתוארת דרך תחנת המידע: מרכז חוסן ← דקנט הסטודנטים ← קביעת פגישת ייעוץ. היישום אינו מבצע כניסה או הזמנה.",
+              "keywords": [
+                "סיוע",
+                "לימודי",
+                "קשב",
+                "לקויות",
+                "ייעוץ",
+                "התאמות"
+              ],
+              "sourceIds": [
+                "services",
+                "dean"
+              ],
+              "academicYear": null,
+              "retrievedAt": "2026-11-05",
+              "verificationStatus": "verified"
+            },
+            {
+              "id": "first-learning-contact",
+              "question": "אין לי אבחון קודם — למי פונים לקבלת סיוע?",
+              "answer": "לפי עמוד שירותי הייעוץ, בפנייה ראשונה ללא אבחונים קודמים יש לפנות תחילה ליועץ המחלקה, שיחליט על הפניה ליועצת ללקויות למידה. אין למסור מסמכים רפואיים או אבחונים בצ׳אט הזה.",
+              "keywords": [
+                "אבחון",
+                "קודם",
+                "יועץ",
+                "עזרה"
+              ],
+              "sourceIds": [
+                "services"
+              ],
+              "academicYear": null,
+              "retrievedAt": "2026-11-05",
+              "verificationStatus": "verified"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "scholarships",
+      "title": "מלגות וסיוע כלכלי",
+      "subcategories": [
+        {
+          "id": "financial",
+          "title": "איתור והגשה",
+          "entries": [
+            {
+              "id": "scholarships-where",
+              "question": "איפה מוצאים מלגות וסיוע כלכלי?",
+              "answer": "בתפריט: סטודנטים ← דקנט הסטודנטים ← מלגות וסיוע כלכלי. העמוד מפרט מלגות וסיוע, כולל מלגת מכללה ומלגת אגודה. תנאי הזכאות משתנים לפי המלגה.",
+              "keywords": [
+                "מלגה",
+                "מלגות",
+                "סיוע",
+                "כלכלי",
+                "מעונות"
+              ],
+              "sourceIds": [
+                "scholarships"
+              ],
+              "academicYear": null,
+              "retrievedAt": "2026-11-05",
+              "verificationStatus": "verified"
+            },
+            {
+              "id": "scholarships-how",
+              "question": "איך מגישים בקשה למלגת סיוע כלכלי?",
+              "answer": "לפי עמוד המלגות, בקשת מלגת הסיוע הכלכלי מוגשת בתחנת המידע לסטודנט עם האישורים הנדרשים. לסטודנטים מתחילים הגשת בקשות מתאפשרת לאחר הרשמה לקורסים. מועדי ההרשמה מתפרסמים בתחנת המידע; יש לבדוק את הפרסום העדכני, ואין כאן קביעה לזכאות.",
+              "keywords": [
+                "מלגת",
+                "הגשה",
+                "בקשה",
+                "כלכלי",
+                "מלגות"
+              ],
+              "sourceIds": [
+                "scholarships"
+              ],
+              "academicYear": null,
+              "retrievedAt": "2026-11-05",
+              "verificationStatus": "verified"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "links",
+      "title": "קישורים שימושיים",
+      "subcategories": [
+        {
+          "id": "navigation",
+          "title": "התמצאות במערכות",
+          "entries": [
+            {
+              "id": "useful-links",
+              "question": "איפה מוצאים קישורים לשירותי המכללה?",
+              "answer": "עמוד ״קישורים״ מפנה בין היתר לנהלים אקדמיים, תחנת המידע לסטודנט, טפסים, תוכנות לסטודנטים וספרייה. אפשר להגיע אליו דרך סטודנטים ← קישורים.",
+              "keywords": [
+                "קישורים",
+                "ספרייה",
+                "תוכנות",
+                "מערכות"
+              ],
+              "sourceIds": [
+                "links"
+              ],
+              "academicYear": null,
+              "retrievedAt": "2026-11-05",
+              "verificationStatus": "verified"
+            },
+            {
+              "id": "timetable-search",
+              "question": "איך מחפשים קורס או מערכת שעות כללית?",
+              "answer": "בחיפוש הציבורי בידיעון אפשר לבחור שנת קורסים וסמסטר ולחפש לפי קוד קורס, אות ראשונה בשם, יום ושעה או מגמה. לשעות הנדסת תוכנה בחרו מגמת הנדסת תוכנה לתואר ראשון ובדקו שהשנה והסמסטר מתאימים. נתוני השעות הם תמונת מצב ואינם מבטיחים מקום פנוי.",
+              "keywords": [
+                "מערכת",
+                "שעות",
+                "ידיעון",
+                "חיפוש",
+                "קבוצה"
+              ],
+              "sourceIds": [
+                "timetable"
+              ],
+              "academicYear": null,
+              "retrievedAt": "2026-11-05",
+              "verificationStatus": "verified"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "scope": "college_shared",
+  "programId": null
+}

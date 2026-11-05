@@ -1,0 +1,309 @@
+{
+  "schemaVersion": 1,
+  "retrievedAt": "2026-11-05",
+  "sourceUrl": "https://w3.braude.ac.il/",
+  "httpStatus": 200,
+  "coverage": "All 15 degree-program entries discovered in official homepage degree navigation; admissions/accreditation status not independently assessed.",
+  "programs": [
+    {
+      "id": "bsc-civil",
+      "name": "הנדסה אזרחית",
+      "degreeLevel": "bsc",
+      "sourceUrl": "https://w3.braude.ac.il/department/civil/",
+      "discoveredFrom": "https://w3.braude.ac.il/",
+      "verificationStatus": "listed_on_official_homepage",
+      "entryYears": [
+        {
+          "year": "2026-2027",
+          "coverage": "partial_course_facts_requirements_unresolved",
+          "coverageLabel": "נבדקו 40 רשומות קורסים מהשנתון. דרישות הקדם ושילובי הרישום טרם אומתו; אין אישור אוטומטי לקחת קורס.",
+          "curriculumSourceUrl": "https://w3.braude.ac.il/shnaton-26-27/bsc/civil/",
+          "curriculumHttpStatus": 200
+        }
+      ],
+      "pageTitle": "אודות הנדסה אזרחית < המכללה האקדמית להנדסה בראודה בכרמיאל",
+      "retrievedAt": "2026-11-05T14:19:25.590036+00:00",
+      "httpStatus": 200
+    },
+    {
+      "id": "bsc-bio",
+      "name": "הנדסת ביוטכנולוגיה",
+      "degreeLevel": "bsc",
+      "sourceUrl": "https://w3.braude.ac.il/department/bio/bsc-bio/",
+      "discoveredFrom": "https://w3.braude.ac.il/",
+      "verificationStatus": "listed_on_official_homepage",
+      "entryYears": [
+        {
+          "year": "2026-2027",
+          "coverage": "partial_course_facts_requirements_unresolved",
+          "coverageLabel": "נבדקו 55 רשומות קורסים מהשנתון. דרישות הקדם ושילובי הרישום טרם אומתו; אין אישור אוטומטי לקחת קורס.",
+          "curriculumSourceUrl": "https://w3.braude.ac.il/shnaton-26-27/bsc/bio/",
+          "curriculumHttpStatus": 200
+        }
+      ],
+      "pageTitle": "תואר ראשון .B.Sc בהנדסת ביוטכנולוגיה < המכללה האקדמית להנדסה בראודה בכרמיאל",
+      "retrievedAt": "2026-11-05T14:19:33.424451+00:00",
+      "httpStatus": 200
+    },
+    {
+      "id": "bsc-elec",
+      "name": "הנדסת חשמל ואלקטרוניקה",
+      "degreeLevel": "bsc",
+      "sourceUrl": "https://w3.braude.ac.il/department/elec/bsc-elec/",
+      "discoveredFrom": "https://w3.braude.ac.il/",
+      "verificationStatus": "listed_on_official_homepage",
+      "entryYears": [
+        {
+          "year": "2026-2027",
+          "coverage": "curriculum_not_verified",
+          "coverageLabel": "התכנית זוהתה באתר. עדיין חסרה תכנית לימודים מאומתת לשנת הכניסה הזו.",
+          "curriculumSourceUrl": "https://w3.braude.ac.il/shnaton-26-27/bsc/elec/",
+          "curriculumHttpStatus": 503
+        }
+      ],
+      "pageTitle": "תואר ראשון .B.Sc בהנדסת חשמל ואלקטרוניקה < המכללה האקדמית להנדסה בראודה בכרמיאל",
+      "retrievedAt": "2026-11-05T14:19:36.425356+00:00",
+      "httpStatus": 200
+    },
+    {
+      "id": "bsc-mech",
+      "name": "הנדסת מכונות",
+      "degreeLevel": "bsc",
+      "sourceUrl": "https://w3.braude.ac.il/department/mech/bsc-mech/",
+      "discoveredFrom": "https://w3.braude.ac.il/",
+      "verificationStatus": "listed_on_official_homepage",
+      "entryYears": [
+        {
+          "year": "2026-2027",
+          "coverage": "partial_course_facts_requirements_unresolved",
+          "coverageLabel": "נבדקו 32 רשומות קורסים מהשנתון. דרישות הקדם ושילובי הרישום טרם אומתו; אין אישור אוטומטי לקחת קורס.",
+          "curriculumSourceUrl": "https://w3.braude.ac.il/shnaton-26-27/bsc/mech/",
+          "curriculumHttpStatus": 200
+        }
+      ],
+      "pageTitle": "תואר ראשון .B.Sc בהנדסת מכונות < המכללה האקדמית להנדסה בראודה בכרמיאל",
+      "retrievedAt": "2026-11-05T14:19:38.890177+00:00",
+      "httpStatus": 200
+    },
+    {
+      "id": "bsc-software2",
+      "name": "הנדסת מערכות מידע",
+      "degreeLevel": "bsc",
+      "sourceUrl": "https://w3.braude.ac.il/department/software/bsc-software2/",
+      "discoveredFrom": "https://w3.braude.ac.il/",
+      "verificationStatus": "listed_on_official_homepage",
+      "entryYears": [
+        {
+          "year": "2026-2027",
+          "coverage": "partial_course_facts_requirements_unresolved",
+          "coverageLabel": "נבדקו 45 רשומות קורסים מהשנתון. דרישות הקדם ושילובי הרישום טרם אומתו; אין אישור אוטומטי לקחת קורס.",
+          "curriculumSourceUrl": "https://w3.braude.ac.il/shnaton-26-27/bsc/sys",
+          "curriculumHttpStatus": 200
+        }
+      ],
+      "pageTitle": "תואר ראשון .B.Sc בהנדסת מערכות מידע < המכללה האקדמית להנדסה בראודה בכרמיאל",
+      "retrievedAt": "2026-11-05T14:19:44.212364+00:00",
+      "httpStatus": 200
+    },
+    {
+      "id": "bsc-software",
+      "name": "הנדסת תוכנה",
+      "degreeLevel": "bsc",
+      "sourceUrl": "https://w3.braude.ac.il/department/software/bsc1-software/",
+      "discoveredFrom": "https://w3.braude.ac.il/",
+      "verificationStatus": "listed_on_official_homepage",
+      "entryYears": [
+        {
+          "year": "2026-2027",
+          "coverage": "partial_courses_verified",
+          "coverageLabel": "תכנית תוכנה תשפ״ז: 44 רשומות קורסים מאומתות; לא כל קורסי הבחירה נכללו. מפגשים נצפו בחמישה קורסים; שילובי רישום לא אומתו.",
+          "curriculumSourceUrl": "https://w3.braude.ac.il/shnaton-26-27/bsc/software",
+          "curriculumHttpStatus": 200
+        }
+      ],
+      "pageTitle": "תואר ראשון .B.Sc בהנדסת תוכנה < המכללה האקדמית להנדסה בראודה בכרמיאל",
+      "retrievedAt": "2026-11-05T14:19:46.680070+00:00",
+      "httpStatus": 200
+    },
+    {
+      "id": "bsc-ind",
+      "name": "הנדסת תעשייה וניהול",
+      "degreeLevel": "bsc",
+      "sourceUrl": "https://w3.braude.ac.il/department/ind/bsc-ind/",
+      "discoveredFrom": "https://w3.braude.ac.il/",
+      "verificationStatus": "listed_on_official_homepage",
+      "entryYears": [
+        {
+          "year": "2026-2027",
+          "coverage": "partial_course_facts_requirements_unresolved",
+          "coverageLabel": "נבדקו 44 רשומות קורסים מהשנתון. דרישות הקדם ושילובי הרישום טרם אומתו; אין אישור אוטומטי לקחת קורס.",
+          "curriculumSourceUrl": "https://w3.braude.ac.il/shnaton-26-27/bsc/ind",
+          "curriculumHttpStatus": 200
+        }
+      ],
+      "pageTitle": "תואר ראשון .B.Sc בהנדסת תעשייה וניהול < המכללה האקדמית להנדסה בראודה בכרמיאל",
+      "retrievedAt": "2026-11-05T14:19:50.968101+00:00",
+      "httpStatus": 200
+    },
+    {
+      "id": "bsc3-software",
+      "name": "מדעי המחשב",
+      "degreeLevel": "bsc",
+      "sourceUrl": "https://w3.braude.ac.il/department/software/bsc3-software/",
+      "discoveredFrom": "https://w3.braude.ac.il/",
+      "verificationStatus": "listed_on_official_homepage",
+      "entryYears": [
+        {
+          "year": "2026-2027",
+          "coverage": "partial_course_facts_requirements_unresolved",
+          "coverageLabel": "נבדקו 26 רשומות קורסים מהשנתון. דרישות הקדם ושילובי הרישום טרם אומתו; אין אישור אוטומטי לקחת קורס.",
+          "curriculumSourceUrl": "https://w3.braude.ac.il/shnaton-26-27/bsc/computer-science/",
+          "curriculumHttpStatus": 200
+        }
+      ],
+      "pageTitle": "תואר ראשון .B.Sc במדעי המחשב* < המכללה האקדמית להנדסה בראודה בכרמיאל",
+      "retrievedAt": "2026-11-05T14:19:53.012330+00:00",
+      "httpStatus": 200
+    },
+    {
+      "id": "bsc-math",
+      "name": "מתמטיקה שימושית",
+      "degreeLevel": "bsc",
+      "sourceUrl": "https://w3.braude.ac.il/department/math/bsc-math/",
+      "discoveredFrom": "https://w3.braude.ac.il/",
+      "verificationStatus": "listed_on_official_homepage",
+      "entryYears": [
+        {
+          "year": "2026-2027",
+          "coverage": "partial_course_facts_requirements_unresolved",
+          "coverageLabel": "נבדקו 24 רשומות קורסים מהשנתון. דרישות הקדם ושילובי הרישום טרם אומתו; אין אישור אוטומטי לקחת קורס.",
+          "curriculumSourceUrl": "https://w3.braude.ac.il/shnaton-26-27/bsc/math",
+          "curriculumHttpStatus": 200
+        }
+      ],
+      "pageTitle": "תואר ראשון .B.Sc במתמטיקה שימושית < המכללה האקדמית להנדסה בראודה בכרמיאל",
+      "retrievedAt": "2026-11-05T14:19:56.281419+00:00",
+      "httpStatus": 200
+    },
+    {
+      "id": "bsc-elec-mech",
+      "name": "דו-חוגי בהנדסת חשמל ואלקטרוניקה ובהנדסת מכונות",
+      "degreeLevel": "bsc",
+      "sourceUrl": "https://w3.braude.ac.il/combined-bsc/elec-mech/",
+      "discoveredFrom": "https://w3.braude.ac.il/",
+      "verificationStatus": "listed_on_official_homepage",
+      "entryYears": [
+        {
+          "year": "2026-2027",
+          "coverage": "curriculum_not_verified",
+          "coverageLabel": "התכנית זוהתה באתר. עדיין חסרה תכנית לימודים מאומתת לשנת הכניסה הזו.",
+          "curriculumSourceUrl": null,
+          "curriculumHttpStatus": null
+        }
+      ],
+      "pageTitle": "תואר דו-חוגי בהנדסת חשמל ואלקטרוניקה ובהנדסת מכונות < המכללה האקדמית להנדסה בראודה בכרמיאל",
+      "retrievedAt": "2026-11-05T14:20:01.656009+00:00",
+      "httpStatus": 200
+    },
+    {
+      "id": "bsc-elec-math",
+      "name": "דו-חוגי בהנדסת חשמל ואלקטרוניקה ובמתמטיקה שימושית",
+      "degreeLevel": "bsc",
+      "sourceUrl": "https://w3.braude.ac.il/combined-bsc/elec-math/",
+      "discoveredFrom": "https://w3.braude.ac.il/",
+      "verificationStatus": "listed_on_official_homepage",
+      "entryYears": [
+        {
+          "year": "2026-2027",
+          "coverage": "curriculum_not_verified",
+          "coverageLabel": "התכנית זוהתה באתר. עדיין חסרה תכנית לימודים מאומתת לשנת הכניסה הזו.",
+          "curriculumSourceUrl": null,
+          "curriculumHttpStatus": null
+        }
+      ],
+      "pageTitle": "תואר דו-חוגי בהנדסת חשמל ואלקטרוניקה ובמתמטיקה שימושית < המכללה האקדמית להנדסה בראודה בכרמיאל",
+      "retrievedAt": "2026-11-05T14:20:05.263919+00:00",
+      "httpStatus": 200
+    },
+    {
+      "id": "msc-bio",
+      "name": "ביוטכנולוגיה",
+      "degreeLevel": "msc",
+      "sourceUrl": "https://w3.braude.ac.il/department/bio/Msc-bio/",
+      "discoveredFrom": "https://w3.braude.ac.il/",
+      "verificationStatus": "listed_on_official_homepage",
+      "entryYears": [
+        {
+          "year": "2026-2027",
+          "coverage": "partial_course_facts_requirements_unresolved",
+          "coverageLabel": "נבדקו 41 רשומות קורסים מהשנתון. דרישות הקדם ושילובי הרישום טרם אומתו; אין אישור אוטומטי לקחת קורס.",
+          "curriculumSourceUrl": "https://w3.braude.ac.il/shnaton-26-27/msc/#section-id-2",
+          "curriculumHttpStatus": 200
+        }
+      ],
+      "httpStatus": 503,
+      "accessError": "HTTP Error 503: Service Unavailable",
+      "retrievedAt": "2026-11-05T14:20:07.411416+00:00"
+    },
+    {
+      "id": "msc-ind2",
+      "name": "הנדסת מערכות",
+      "degreeLevel": "msc",
+      "sourceUrl": "https://w3.braude.ac.il/department/ind/Msc-ind2/",
+      "discoveredFrom": "https://w3.braude.ac.il/",
+      "verificationStatus": "listed_on_official_homepage",
+      "entryYears": [
+        {
+          "year": "2026-2027",
+          "coverage": "partial_course_facts_requirements_unresolved",
+          "coverageLabel": "נבדקו 22 רשומות קורסים מהשנתון. דרישות הקדם ושילובי הרישום טרם אומתו; אין אישור אוטומטי לקחת קורס.",
+          "curriculumSourceUrl": "https://w3.braude.ac.il/shnaton-26-27/msc/#section-id-3",
+          "curriculumHttpStatus": 200
+        }
+      ],
+      "pageTitle": "תואר שני בהנדסת מערכות (.M.Sc) | המכללה האקדמית להנדסה בראודה בכרמיאל",
+      "retrievedAt": "2026-11-05T14:20:07.634319+00:00",
+      "httpStatus": 200
+    },
+    {
+      "id": "msc-software",
+      "name": "הנדסת תוכנה",
+      "degreeLevel": "msc",
+      "sourceUrl": "https://w3.braude.ac.il/department/software/Msc-software/",
+      "discoveredFrom": "https://w3.braude.ac.il/",
+      "verificationStatus": "listed_on_official_homepage",
+      "entryYears": [
+        {
+          "year": "2026-2027",
+          "coverage": "partial_course_facts_requirements_unresolved",
+          "coverageLabel": "נבדקו 14 רשומות קורסים מהשנתון. דרישות הקדם ושילובי הרישום טרם אומתו; אין אישור אוטומטי לקחת קורס.",
+          "curriculumSourceUrl": "https://w3.braude.ac.il/shnaton-26-27/msc/#section-id-4",
+          "curriculumHttpStatus": 200
+        }
+      ],
+      "pageTitle": "תואר שני .M.Sc בהנדסת תוכנה < המכללה האקדמית להנדסה בראודה בכרמיאל",
+      "retrievedAt": "2026-11-05T14:20:11.517809+00:00",
+      "httpStatus": 200
+    },
+    {
+      "id": "msc-ind",
+      "name": "הנדסת תעשייה וניהול",
+      "degreeLevel": "msc",
+      "sourceUrl": "https://w3.braude.ac.il/department/ind/Msc-ind/",
+      "discoveredFrom": "https://w3.braude.ac.il/",
+      "verificationStatus": "listed_on_official_homepage",
+      "entryYears": [
+        {
+          "year": "2026-2027",
+          "coverage": "partial_course_facts_requirements_unresolved",
+          "coverageLabel": "נבדקו 36 רשומות קורסים מהשנתון. דרישות הקדם ושילובי הרישום טרם אומתו; אין אישור אוטומטי לקחת קורס.",
+          "curriculumSourceUrl": "https://w3.braude.ac.il/shnaton-26-27/msc/#section-id-5",
+          "curriculumHttpStatus": 200
+        }
+      ],
+      "pageTitle": "תואר שני בהנדסת תעשייה וניהול (.M.Sc) | האקדמית להנדסה בראודה",
+      "retrievedAt": "2026-11-05T14:20:12.260152+00:00",
+      "httpStatus": 200
+    }
+  ]
+}

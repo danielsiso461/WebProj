@@ -1,0 +1,1642 @@
+{
+  "schemaVersion": 1,
+  "programId": "bsc-ind",
+  "entryYear": "2026-2027",
+  "coverage": "partial_course_facts_requirements_unresolved",
+  "academic": {
+    "schemaVersion": 1,
+    "programId": "bsc-ind",
+    "curriculumYear": "2026-2027",
+    "status": "verified",
+    "sourceUrl": "https://w3.braude.ac.il/shnaton-26-27/bsc/ind",
+    "verifiedAt": "2026-11-05",
+    "timetable": {
+      "status": "unavailable",
+      "sourceUrl": "https://info.braude.ac.il/yedion/fireflyweb.aspx?prgname=Enter_Search",
+      "validFrom": null,
+      "validUntil": null
+    },
+    "courses": [
+      {
+        "id": "11001",
+        "name": "אלגברה",
+        "year": 1,
+        "semester": 1,
+        "recommendedSemester": 1,
+        "recommendationStatus": "source_semester_table",
+        "credits": 4.0,
+        "prerequisites": null,
+        "corequisites": [],
+        "requirementsStatus": "unresolved",
+        "requirementsText": "",
+        "sourceTableIndex": 1,
+        "sourceUrl": "https://w3.braude.ac.il/shnaton-26-27/bsc/ind",
+        "academicYear": "2026-2027",
+        "retrievedAt": "2026-11-05",
+        "verificationStatus": "verified_table_fields_only",
+        "groups": [],
+        "pageTitle": "הנדסת תעשייה וניהול — שנתון תשפ״ז"
+      },
+      {
+        "id": "11003",
+        "name": "חדו\"א 1",
+        "year": 1,
+        "semester": 1,
+        "recommendedSemester": 1,
+        "recommendationStatus": "source_semester_table",
+        "credits": 5.0,
+        "prerequisites": null,
+        "corequisites": [],
+        "requirementsStatus": "unresolved",
+        "requirementsText": "",
+        "sourceTableIndex": 1,
+        "sourceUrl": "https://w3.braude.ac.il/shnaton-26-27/bsc/ind",
+        "academicYear": "2026-2027",
+        "retrievedAt": "2026-11-05",
+        "verificationStatus": "verified_table_fields_only",
+        "groups": [],
+        "pageTitle": "הנדסת תעשייה וניהול — שנתון תשפ״ז"
+      },
+      {
+        "id": "11063",
+        "name": "אנגלית בסיסי",
+        "year": 1,
+        "semester": 1,
+        "recommendedSemester": 1,
+        "recommendationStatus": "source_semester_table",
+        "credits": null,
+        "prerequisites": null,
+        "corequisites": [],
+        "requirementsStatus": "unresolved",
+        "requirementsText": "ציון פסיכומטרי באנגלית 99-85",
+        "sourceTableIndex": 1,
+        "sourceUrl": "https://w3.braude.ac.il/shnaton-26-27/bsc/ind",
+        "academicYear": "2026-2027",
+        "retrievedAt": "2026-11-05",
+        "verificationStatus": "verified_table_fields_only",
+        "groups": [],
+        "pageTitle": "הנדסת תעשייה וניהול — שנתון תשפ״ז"
+      },
+      {
+        "id": "11064",
+        "name": "אנגלית מתקדמים א'",
+        "year": 1,
+        "semester": 1,
+        "recommendedSemester": 1,
+        "recommendationStatus": "source_semester_table",
+        "credits": null,
+        "prerequisites": null,
+        "corequisites": [],
+        "requirementsStatus": "unresolved",
+        "requirementsText": "ציון פסיכומטרי באנגלית 119-100 או / 11063אנגלית בסיסי",
+        "sourceTableIndex": 1,
+        "sourceUrl": "https://w3.braude.ac.il/shnaton-26-27/bsc/ind",
+        "academicYear": "2026-2027",
+        "retrievedAt": "2026-11-05",
+        "verificationStatus": "verified_table_fields_only",
+        "groups": [],
+        "pageTitle": "הנדסת תעשייה וניהול — שנתון תשפ״ז"
+      },
+      {
+        "id": "11179",
+        "name": "מבוא לפיזיקה אקדמית",
+        "year": 1,
+        "semester": 1,
+        "recommendedSemester": 1,
+        "recommendationStatus": "source_semester_table",
+        "credits": null,
+        "prerequisites": null,
+        "corequisites": [],
+        "requirementsStatus": "unresolved",
+        "requirementsText": "",
+        "sourceTableIndex": 1,
+        "sourceUrl": "https://w3.braude.ac.il/shnaton-26-27/bsc/ind",
+        "academicYear": "2026-2027",
+        "retrievedAt": "2026-11-05",
+        "verificationStatus": "verified_table_fields_only",
+        "groups": [],
+        "pageTitle": "הנדסת תעשייה וניהול — שנתון תשפ״ז"
+      },
+      {
+        "id": "51104",
+        "name": "מבוא להנדסת תעשייה",
+        "year": 1,
+        "semester": 1,
+        "recommendedSemester": 1,
+        "recommendationStatus": "source_semester_table",
+        "credits": 2.0,
+        "prerequisites": null,
+        "corequisites": [],
+        "requirementsStatus": "unresolved",
+        "requirementsText": "",
+        "sourceTableIndex": 1,
+        "sourceUrl": "https://w3.braude.ac.il/shnaton-26-27/bsc/ind",
+        "academicYear": "2026-2027",
+        "retrievedAt": "2026-11-05",
+        "verificationStatus": "verified_table_fields_only",
+        "groups": [],
+        "pageTitle": "הנדסת תעשייה וניהול — שנתון תשפ״ז"
+      },
+      {
+        "id": "61903",
+        "name": "מבוא למדעי המחשב לתעו\"נ",
+        "year": 1,
+        "semester": 1,
+        "recommendedSemester": 1,
+        "recommendationStatus": "source_semester_table",
+        "credits": 4.0,
+        "prerequisites": null,
+        "corequisites": [],
+        "requirementsStatus": "unresolved",
+        "requirementsText": "",
+        "sourceTableIndex": 1,
+        "sourceUrl": "https://w3.braude.ac.il/shnaton-26-27/bsc/ind",
+        "academicYear": "2026-2027",
+        "retrievedAt": "2026-11-05",
+        "verificationStatus": "verified_table_fields_only",
+        "groups": [],
+        "pageTitle": "הנדסת תעשייה וניהול — שנתון תשפ״ז"
+      },
+      {
+        "id": "251961",
+        "name": "מיומנויות יסוד הנדסיות",
+        "year": 1,
+        "semester": 1,
+        "recommendedSemester": 1,
+        "recommendationStatus": "source_semester_table",
+        "credits": 1.0,
+        "prerequisites": null,
+        "corequisites": [],
+        "requirementsStatus": "unresolved",
+        "requirementsText": "",
+        "sourceTableIndex": 1,
+        "sourceUrl": "https://w3.braude.ac.il/shnaton-26-27/bsc/ind",
+        "academicYear": "2026-2027",
+        "retrievedAt": "2026-11-05",
+        "verificationStatus": "verified_table_fields_only",
+        "groups": [],
+        "pageTitle": "הנדסת תעשייה וניהול — שנתון תשפ״ז"
+      },
+      {
+        "id": "11005",
+        "name": "חדו\"א 2",
+        "year": 1,
+        "semester": 2,
+        "recommendedSemester": 2,
+        "recommendationStatus": "source_semester_table",
+        "credits": 5.0,
+        "prerequisites": null,
+        "corequisites": [],
+        "requirementsStatus": "unresolved",
+        "requirementsText": "11001 אלגברה / 11003 חדו\"א 1",
+        "sourceTableIndex": 3,
+        "sourceUrl": "https://w3.braude.ac.il/shnaton-26-27/bsc/ind",
+        "academicYear": "2026-2027",
+        "retrievedAt": "2026-11-05",
+        "verificationStatus": "verified_table_fields_only",
+        "groups": [],
+        "pageTitle": "הנדסת תעשייה וניהול — שנתון תשפ״ז"
+      },
+      {
+        "id": "11059",
+        "name": "אנגלית מתקדמים ב'",
+        "year": 1,
+        "semester": 2,
+        "recommendedSemester": 2,
+        "recommendationStatus": "source_semester_table",
+        "credits": 2.0,
+        "prerequisites": null,
+        "corequisites": [],
+        "requirementsStatus": "unresolved",
+        "requirementsText": "ציון פסיכומטרי באנגלית 133-120 או / 11064 אנגלית מתקדמים א'",
+        "sourceTableIndex": 3,
+        "sourceUrl": "https://w3.braude.ac.il/shnaton-26-27/bsc/ind",
+        "academicYear": "2026-2027",
+        "retrievedAt": "2026-11-05",
+        "verificationStatus": "verified_table_fields_only",
+        "groups": [],
+        "pageTitle": "הנדסת תעשייה וניהול — שנתון תשפ״ז"
+      },
+      {
+        "id": "11209",
+        "name": "פיזיקה IE1",
+        "year": 1,
+        "semester": 2,
+        "recommendedSemester": 2,
+        "recommendationStatus": "source_semester_table",
+        "credits": 3.5,
+        "prerequisites": null,
+        "corequisites": [],
+        "requirementsStatus": "unresolved",
+        "requirementsText": "11179 מבוא לפיזיקה אקדמית או / 12179 פטור מפיזיקה אקדמית / 11003 חדו\"א 1",
+        "sourceTableIndex": 3,
+        "sourceUrl": "https://w3.braude.ac.il/shnaton-26-27/bsc/ind",
+        "academicYear": "2026-2027",
+        "retrievedAt": "2026-11-05",
+        "verificationStatus": "verified_table_fields_only",
+        "groups": [],
+        "pageTitle": "הנדסת תעשייה וניהול — שנתון תשפ״ז"
+      },
+      {
+        "id": "21127",
+        "name": "גרפיקה הנדסית לתעו\"נ",
+        "year": 1,
+        "semester": 2,
+        "recommendedSemester": 2,
+        "recommendationStatus": "source_semester_table",
+        "credits": 2.0,
+        "prerequisites": null,
+        "corequisites": [],
+        "requirementsStatus": "unresolved",
+        "requirementsText": "",
+        "sourceTableIndex": 3,
+        "sourceUrl": "https://w3.braude.ac.il/shnaton-26-27/bsc/ind",
+        "academicYear": "2026-2027",
+        "retrievedAt": "2026-11-05",
+        "verificationStatus": "verified_table_fields_only",
+        "groups": [],
+        "pageTitle": "הנדסת תעשייה וניהול — שנתון תשפ״ז"
+      },
+      {
+        "id": "51005",
+        "name": "מתמטיקה דיסקרטית",
+        "year": 1,
+        "semester": 2,
+        "recommendedSemester": 2,
+        "recommendationStatus": "source_semester_table",
+        "credits": 2.5,
+        "prerequisites": null,
+        "corequisites": [],
+        "requirementsStatus": "unresolved",
+        "requirementsText": "",
+        "sourceTableIndex": 3,
+        "sourceUrl": "https://w3.braude.ac.il/shnaton-26-27/bsc/ind",
+        "academicYear": "2026-2027",
+        "retrievedAt": "2026-11-05",
+        "verificationStatus": "verified_table_fields_only",
+        "groups": [],
+        "pageTitle": "הנדסת תעשייה וניהול — שנתון תשפ״ז"
+      },
+      {
+        "id": "51021",
+        "name": "מבוא למדעי הנתונים",
+        "year": 1,
+        "semester": 2,
+        "recommendedSemester": 2,
+        "recommendationStatus": "source_semester_table",
+        "credits": 2.5,
+        "prerequisites": null,
+        "corequisites": [],
+        "requirementsStatus": "unresolved",
+        "requirementsText": "61903 מבוא למדעי מחשב לתעשייה וניהול",
+        "sourceTableIndex": 3,
+        "sourceUrl": "https://w3.braude.ac.il/shnaton-26-27/bsc/ind",
+        "academicYear": "2026-2027",
+        "retrievedAt": "2026-11-05",
+        "verificationStatus": "verified_table_fields_only",
+        "groups": [],
+        "pageTitle": "הנדסת תעשייה וניהול — שנתון תשפ״ז"
+      },
+      {
+        "id": "51600",
+        "name": "מבוא לכלכלה",
+        "year": 1,
+        "semester": 2,
+        "recommendedSemester": 2,
+        "recommendationStatus": "source_semester_table",
+        "credits": 4.0,
+        "prerequisites": null,
+        "corequisites": [],
+        "requirementsStatus": "unresolved",
+        "requirementsText": "11003 חדו\"א 1",
+        "sourceTableIndex": 3,
+        "sourceUrl": "https://w3.braude.ac.il/shnaton-26-27/bsc/ind",
+        "academicYear": "2026-2027",
+        "retrievedAt": "2026-11-05",
+        "verificationStatus": "verified_table_fields_only",
+        "groups": [],
+        "pageTitle": "הנדסת תעשייה וניהול — שנתון תשפ״ז"
+      },
+      {
+        "id": "11068",
+        "name": "אנגלית טכנית יישומית",
+        "year": 2,
+        "semester": 1,
+        "recommendedSemester": 3,
+        "recommendationStatus": "source_semester_table",
+        "credits": 1.0,
+        "prerequisites": null,
+        "corequisites": [],
+        "requirementsStatus": "unresolved",
+        "requirementsText": "11059 אנגלית מתקדמים ב' / או ציון פסיכומטרי 134 ומעלה",
+        "sourceTableIndex": 5,
+        "sourceUrl": "https://w3.braude.ac.il/shnaton-26-27/bsc/ind",
+        "academicYear": "2026-2027",
+        "retrievedAt": "2026-11-05",
+        "verificationStatus": "verified_table_fields_only",
+        "groups": [],
+        "pageTitle": "הנדסת תעשייה וניהול — שנתון תשפ״ז"
+      },
+      {
+        "id": "11210",
+        "name": "פיזיקה 2IE",
+        "year": 2,
+        "semester": 1,
+        "recommendedSemester": 3,
+        "recommendationStatus": "source_semester_table",
+        "credits": 4.0,
+        "prerequisites": null,
+        "corequisites": [],
+        "requirementsStatus": "unresolved",
+        "requirementsText": "11209 פיזיקה IE1 / 11005 חדו\"א 2",
+        "sourceTableIndex": 5,
+        "sourceUrl": "https://w3.braude.ac.il/shnaton-26-27/bsc/ind",
+        "academicYear": "2026-2027",
+        "retrievedAt": "2026-11-05",
+        "verificationStatus": "verified_table_fields_only",
+        "groups": [],
+        "pageTitle": "הנדסת תעשייה וניהול — שנתון תשפ״ז"
+      },
+      {
+        "id": "51031",
+        "name": "תכנות מערכות מתקדם בפייתון",
+        "year": 2,
+        "semester": 1,
+        "recommendedSemester": 3,
+        "recommendationStatus": "source_semester_table",
+        "credits": 3.0,
+        "prerequisites": null,
+        "corequisites": [],
+        "requirementsStatus": "unresolved",
+        "requirementsText": "51021 מבוא למדעי הנתונים",
+        "sourceTableIndex": 5,
+        "sourceUrl": "https://w3.braude.ac.il/shnaton-26-27/bsc/ind",
+        "academicYear": "2026-2027",
+        "retrievedAt": "2026-11-05",
+        "verificationStatus": "verified_table_fields_only",
+        "groups": [],
+        "pageTitle": "הנדסת תעשייה וניהול — שנתון תשפ״ז"
+      },
+      {
+        "id": "51431",
+        "name": "מבוא למערכות ארגוניות",
+        "year": 2,
+        "semester": 1,
+        "recommendedSemester": 3,
+        "recommendationStatus": "source_semester_table",
+        "credits": 2.5,
+        "prerequisites": null,
+        "corequisites": [],
+        "requirementsStatus": "unresolved",
+        "requirementsText": "11064 אנגלית מתקדמים א'",
+        "sourceTableIndex": 5,
+        "sourceUrl": "https://w3.braude.ac.il/shnaton-26-27/bsc/ind",
+        "academicYear": "2026-2027",
+        "retrievedAt": "2026-11-05",
+        "verificationStatus": "verified_table_fields_only",
+        "groups": [],
+        "pageTitle": "הנדסת תעשייה וניהול — שנתון תשפ״ז"
+      },
+      {
+        "id": "51617",
+        "name": "חשבונאות פיננסית",
+        "year": 2,
+        "semester": 1,
+        "recommendedSemester": 3,
+        "recommendationStatus": "source_semester_table",
+        "credits": 2.5,
+        "prerequisites": null,
+        "corequisites": [],
+        "requirementsStatus": "unresolved",
+        "requirementsText": "",
+        "sourceTableIndex": 5,
+        "sourceUrl": "https://w3.braude.ac.il/shnaton-26-27/bsc/ind",
+        "academicYear": "2026-2027",
+        "retrievedAt": "2026-11-05",
+        "verificationStatus": "verified_table_fields_only",
+        "groups": [],
+        "pageTitle": "הנדסת תעשייה וניהול — שנתון תשפ״ז"
+      },
+      {
+        "id": "51702",
+        "name": "מודלים דטרמיניסטיים בחקב\"צ",
+        "year": 2,
+        "semester": 1,
+        "recommendedSemester": 3,
+        "recommendationStatus": "source_semester_table",
+        "credits": 3.5,
+        "prerequisites": null,
+        "corequisites": [],
+        "requirementsStatus": "unresolved",
+        "requirementsText": "11001 אלגברה",
+        "sourceTableIndex": 5,
+        "sourceUrl": "https://w3.braude.ac.il/shnaton-26-27/bsc/ind",
+        "academicYear": "2026-2027",
+        "retrievedAt": "2026-11-05",
+        "verificationStatus": "verified_table_fields_only",
+        "groups": [],
+        "pageTitle": "הנדסת תעשייה וניהול — שנתון תשפ״ז"
+      },
+      {
+        "id": "51709",
+        "name": "הסתברות",
+        "year": 2,
+        "semester": 1,
+        "recommendedSemester": 3,
+        "recommendationStatus": "source_semester_table",
+        "credits": 4.0,
+        "prerequisites": null,
+        "corequisites": [],
+        "requirementsStatus": "unresolved",
+        "requirementsText": "51005 מתמטיקה דיסקרטית / 11003 חדו\"א 1",
+        "sourceTableIndex": 5,
+        "sourceUrl": "https://w3.braude.ac.il/shnaton-26-27/bsc/ind",
+        "academicYear": "2026-2027",
+        "retrievedAt": "2026-11-05",
+        "verificationStatus": "verified_table_fields_only",
+        "groups": [],
+        "pageTitle": "הנדסת תעשייה וניהול — שנתון תשפ״ז"
+      },
+      {
+        "id": "51913",
+        "name": "מבני נתונים ואלגוריתמים",
+        "year": 2,
+        "semester": 2,
+        "recommendedSemester": 4,
+        "recommendationStatus": "source_semester_table",
+        "credits": 3.0,
+        "prerequisites": null,
+        "corequisites": [],
+        "requirementsStatus": "unresolved",
+        "requirementsText": "51031 תכנות מערכות מתקדם בפייתון",
+        "sourceTableIndex": 7,
+        "sourceUrl": "https://w3.braude.ac.il/shnaton-26-27/bsc/ind",
+        "academicYear": "2026-2027",
+        "retrievedAt": "2026-11-05",
+        "verificationStatus": "verified_table_fields_only",
+        "groups": [],
+        "pageTitle": "הנדסת תעשייה וניהול — שנתון תשפ״ז"
+      },
+      {
+        "id": "51141",
+        "name": "מערכות ייצור משולבות מחשב (מיב\"מ)",
+        "year": 2,
+        "semester": 2,
+        "recommendedSemester": 4,
+        "recommendationStatus": "source_semester_table",
+        "credits": 2.5,
+        "prerequisites": null,
+        "corequisites": [],
+        "requirementsStatus": "unresolved",
+        "requirementsText": "11001 אלגברה / 21127 גרפיקה הנדסית / 61903 מבוא למדעי המחשב לתעו\"נ",
+        "sourceTableIndex": 7,
+        "sourceUrl": "https://w3.braude.ac.il/shnaton-26-27/bsc/ind",
+        "academicYear": "2026-2027",
+        "retrievedAt": "2026-11-05",
+        "verificationStatus": "verified_table_fields_only",
+        "groups": [],
+        "pageTitle": "הנדסת תעשייה וניהול — שנתון תשפ״ז"
+      },
+      {
+        "id": "51215",
+        "name": "תכן שיטות העבודה (חקר עבודה)",
+        "year": 2,
+        "semester": 2,
+        "recommendedSemester": 4,
+        "recommendationStatus": "source_semester_table",
+        "credits": 4.0,
+        "prerequisites": null,
+        "corequisites": [],
+        "requirementsStatus": "unresolved",
+        "requirementsText": "51104 מבוא להנדסת תעשייה / 51723 סטטיסטיקה",
+        "sourceTableIndex": 7,
+        "sourceUrl": "https://w3.braude.ac.il/shnaton-26-27/bsc/ind",
+        "academicYear": "2026-2027",
+        "retrievedAt": "2026-11-05",
+        "verificationStatus": "verified_table_fields_only",
+        "groups": [],
+        "pageTitle": "הנדסת תעשייה וניהול — שנתון תשפ״ז"
+      },
+      {
+        "id": "51302",
+        "name": "מבוא לשיווק",
+        "year": 2,
+        "semester": 2,
+        "recommendedSemester": 4,
+        "recommendationStatus": "source_semester_table",
+        "credits": 2.5,
+        "prerequisites": null,
+        "corequisites": [],
+        "requirementsStatus": "unresolved",
+        "requirementsText": "11059 אנגלית מתקדמים ב' / 51600 מבוא לכלכלה",
+        "sourceTableIndex": 7,
+        "sourceUrl": "https://w3.braude.ac.il/shnaton-26-27/bsc/ind",
+        "academicYear": "2026-2027",
+        "retrievedAt": "2026-11-05",
+        "verificationStatus": "verified_table_fields_only",
+        "groups": [],
+        "pageTitle": "הנדסת תעשייה וניהול — שנתון תשפ״ז"
+      },
+      {
+        "id": "51703",
+        "name": "מודלים סטוכסטיים בחקב\"צ",
+        "year": 2,
+        "semester": 2,
+        "recommendedSemester": 4,
+        "recommendationStatus": "source_semester_table",
+        "credits": 4.0,
+        "prerequisites": null,
+        "corequisites": [],
+        "requirementsStatus": "unresolved",
+        "requirementsText": "11005 חדו\"א 2 / 51709 הסתברות",
+        "sourceTableIndex": 7,
+        "sourceUrl": "https://w3.braude.ac.il/shnaton-26-27/bsc/ind",
+        "academicYear": "2026-2027",
+        "retrievedAt": "2026-11-05",
+        "verificationStatus": "verified_table_fields_only",
+        "groups": [],
+        "pageTitle": "הנדסת תעשייה וניהול — שנתון תשפ״ז"
+      },
+      {
+        "id": "51723",
+        "name": "סטטיסטיקה",
+        "year": 2,
+        "semester": 2,
+        "recommendedSemester": 4,
+        "recommendationStatus": "source_semester_table",
+        "credits": 4.5,
+        "prerequisites": null,
+        "corequisites": [],
+        "requirementsStatus": "unresolved",
+        "requirementsText": "51709 הסתברות",
+        "sourceTableIndex": 7,
+        "sourceUrl": "https://w3.braude.ac.il/shnaton-26-27/bsc/ind",
+        "academicYear": "2026-2027",
+        "retrievedAt": "2026-11-05",
+        "verificationStatus": "verified_table_fields_only",
+        "groups": [],
+        "pageTitle": "הנדסת תעשייה וניהול — שנתון תשפ״ז"
+      },
+      {
+        "id": "51027",
+        "name": "ויזואליזציה של המידע",
+        "year": 3,
+        "semester": 1,
+        "recommendedSemester": 5,
+        "recommendationStatus": "source_semester_table",
+        "credits": 2.5,
+        "prerequisites": null,
+        "corequisites": [],
+        "requirementsStatus": "unresolved",
+        "requirementsText": "51021 מבוא למדעי הנתונים / 51723 סטטיסטיקה",
+        "sourceTableIndex": 9,
+        "sourceUrl": "https://w3.braude.ac.il/shnaton-26-27/bsc/ind",
+        "academicYear": "2026-2027",
+        "retrievedAt": "2026-11-05",
+        "verificationStatus": "verified_table_fields_only",
+        "groups": [],
+        "pageTitle": "הנדסת תעשייה וניהול — שנתון תשפ״ז"
+      },
+      {
+        "id": "51132",
+        "name": "תכנון ותפעול תהליך האספקה בארגון",
+        "year": 3,
+        "semester": 1,
+        "recommendedSemester": 5,
+        "recommendationStatus": "source_semester_table",
+        "credits": 4.0,
+        "prerequisites": null,
+        "corequisites": [],
+        "requirementsStatus": "unresolved",
+        "requirementsText": "11005 חדו\"א 2 / 51215 תכן שיטות העבודה (חקר עבודה) / 51702 מודלים דטרמיניסטיים בחקב\"צ / 51723 סטטיסטיקה",
+        "sourceTableIndex": 9,
+        "sourceUrl": "https://w3.braude.ac.il/shnaton-26-27/bsc/ind",
+        "academicYear": "2026-2027",
+        "retrievedAt": "2026-11-05",
+        "verificationStatus": "verified_table_fields_only",
+        "groups": [],
+        "pageTitle": "הנדסת תעשייה וניהול — שנתון תשפ״ז"
+      },
+      {
+        "id": "51159",
+        "name": "מעבדה במיב\"מ (CIM)",
+        "year": 3,
+        "semester": 1,
+        "recommendedSemester": 5,
+        "recommendationStatus": "source_semester_table",
+        "credits": 1.5,
+        "prerequisites": null,
+        "corequisites": [],
+        "requirementsStatus": "unresolved",
+        "requirementsText": "51141 מערכות ייצור משולבות מחשב (מיב\"מ)",
+        "sourceTableIndex": 9,
+        "sourceUrl": "https://w3.braude.ac.il/shnaton-26-27/bsc/ind",
+        "academicYear": "2026-2027",
+        "retrievedAt": "2026-11-05",
+        "verificationStatus": "verified_table_fields_only",
+        "groups": [],
+        "pageTitle": "הנדסת תעשייה וניהול — שנתון תשפ״ז"
+      },
+      {
+        "id": "51213",
+        "name": "ניהול איכות סטטיסטי",
+        "year": 3,
+        "semester": 1,
+        "recommendedSemester": 5,
+        "recommendationStatus": "source_semester_table",
+        "credits": 4.0,
+        "prerequisites": null,
+        "corequisites": [],
+        "requirementsStatus": "unresolved",
+        "requirementsText": "51723 סטטיסטיקה",
+        "sourceTableIndex": 9,
+        "sourceUrl": "https://w3.braude.ac.il/shnaton-26-27/bsc/ind",
+        "academicYear": "2026-2027",
+        "retrievedAt": "2026-11-05",
+        "verificationStatus": "verified_table_fields_only",
+        "groups": [],
+        "pageTitle": "הנדסת תעשייה וניהול — שנתון תשפ״ז"
+      },
+      {
+        "id": "51429",
+        "name": "אפיון וניתוח מערכות מידע",
+        "year": 3,
+        "semester": 1,
+        "recommendedSemester": 5,
+        "recommendationStatus": "source_semester_table",
+        "credits": 4.0,
+        "prerequisites": null,
+        "corequisites": [],
+        "requirementsStatus": "unresolved",
+        "requirementsText": "51431 מבוא למערכות ארגוניות",
+        "sourceTableIndex": 9,
+        "sourceUrl": "https://w3.braude.ac.il/shnaton-26-27/bsc/ind",
+        "academicYear": "2026-2027",
+        "retrievedAt": "2026-11-05",
+        "verificationStatus": "verified_table_fields_only",
+        "groups": [],
+        "pageTitle": "הנדסת תעשייה וניהול — שנתון תשפ״ז"
+      },
+      {
+        "id": "51525",
+        "name": "כריית נתונים",
+        "year": 3,
+        "semester": 1,
+        "recommendedSemester": 5,
+        "recommendationStatus": "source_semester_table",
+        "credits": 2.5,
+        "prerequisites": null,
+        "corequisites": [],
+        "requirementsStatus": "unresolved",
+        "requirementsText": "51723 סטטיסטיקה / 61903 מבוא למדעי המחשב לתעו\"נ",
+        "sourceTableIndex": 9,
+        "sourceUrl": "https://w3.braude.ac.il/shnaton-26-27/bsc/ind",
+        "academicYear": "2026-2027",
+        "retrievedAt": "2026-11-05",
+        "verificationStatus": "verified_table_fields_only",
+        "groups": [],
+        "pageTitle": "הנדסת תעשייה וניהול — שנתון תשפ״ז"
+      },
+      {
+        "id": "51724",
+        "name": "סימולציה ספרתית",
+        "year": 3,
+        "semester": 1,
+        "recommendedSemester": 5,
+        "recommendationStatus": "source_semester_table",
+        "credits": 3.0,
+        "prerequisites": null,
+        "corequisites": [],
+        "requirementsStatus": "unresolved",
+        "requirementsText": "51703 מודלים סטוכסטיים בחקב\"צ / 61903 מבוא למדעי המחשב לתעו\"נ",
+        "sourceTableIndex": 9,
+        "sourceUrl": "https://w3.braude.ac.il/shnaton-26-27/bsc/ind",
+        "academicYear": "2026-2027",
+        "retrievedAt": "2026-11-05",
+        "verificationStatus": "verified_table_fields_only",
+        "groups": [],
+        "pageTitle": "הנדסת תעשייה וניהול — שנתון תשפ״ז"
+      },
+      {
+        "id": "51030",
+        "name": "ניתוח ותפעול של מערכות שירות",
+        "year": 3,
+        "semester": 2,
+        "recommendedSemester": 6,
+        "recommendationStatus": "source_semester_table",
+        "credits": 2.5,
+        "prerequisites": null,
+        "corequisites": [],
+        "requirementsStatus": "unresolved",
+        "requirementsText": "51021 מבוא למדעי הנתונים / 51703 מודלים סטוכסטיים בחקב\"צ / 51724 סימולציה סיפרתית",
+        "sourceTableIndex": 11,
+        "sourceUrl": "https://w3.braude.ac.il/shnaton-26-27/bsc/ind",
+        "academicYear": "2026-2027",
+        "retrievedAt": "2026-11-05",
+        "verificationStatus": "verified_table_fields_only",
+        "groups": [],
+        "pageTitle": "הנדסת תעשייה וניהול — שנתון תשפ״ז"
+      },
+      {
+        "id": "51131",
+        "name": "ניהול מערכות ייצור",
+        "year": 3,
+        "semester": 2,
+        "recommendedSemester": 6,
+        "recommendationStatus": "source_semester_table",
+        "credits": 4.0,
+        "prerequisites": null,
+        "corequisites": [],
+        "requirementsStatus": "unresolved",
+        "requirementsText": "11005 חדו\"א 2 / 51215 תכן שיטות העבודה (חקר עבודה) / 51702 מודלים דטרמיניסטיים בחקב\"צ / 51723 סטטיסטיקה",
+        "sourceTableIndex": 11,
+        "sourceUrl": "https://w3.braude.ac.il/shnaton-26-27/bsc/ind",
+        "academicYear": "2026-2027",
+        "retrievedAt": "2026-11-05",
+        "verificationStatus": "verified_table_fields_only",
+        "groups": [],
+        "pageTitle": "הנדסת תעשייה וניהול — שנתון תשפ״ז"
+      },
+      {
+        "id": "51430",
+        "name": "תכנון פרויקטים וניהולם",
+        "year": 3,
+        "semester": 2,
+        "recommendedSemester": 6,
+        "recommendationStatus": "source_semester_table",
+        "credits": 3.0,
+        "prerequisites": null,
+        "corequisites": [],
+        "requirementsStatus": "unresolved",
+        "requirementsText": "51955 חשבונאות ניהולית ומימון או 51608 ניהול פיננסי / 51702 מודלים דטרמיניסטיים בחקב\"צ / 51709 הסתברות",
+        "sourceTableIndex": 11,
+        "sourceUrl": "https://w3.braude.ac.il/shnaton-26-27/bsc/ind",
+        "academicYear": "2026-2027",
+        "retrievedAt": "2026-11-05",
+        "verificationStatus": "verified_table_fields_only",
+        "groups": [],
+        "pageTitle": "הנדסת תעשייה וניהול — שנתון תשפ״ז"
+      },
+      {
+        "id": "51519",
+        "name": "מסדי נתונים",
+        "year": 3,
+        "semester": 2,
+        "recommendedSemester": 6,
+        "recommendationStatus": "source_semester_table",
+        "credits": 3.0,
+        "prerequisites": null,
+        "corequisites": [],
+        "requirementsStatus": "unresolved",
+        "requirementsText": "51429 אפיון וניתוח מערכות מידע",
+        "sourceTableIndex": 11,
+        "sourceUrl": "https://w3.braude.ac.il/shnaton-26-27/bsc/ind",
+        "academicYear": "2026-2027",
+        "retrievedAt": "2026-11-05",
+        "verificationStatus": "verified_table_fields_only",
+        "groups": [],
+        "pageTitle": "הנדסת תעשייה וניהול — שנתון תשפ״ז"
+      },
+      {
+        "id": "51535",
+        "name": "למידה עמוקה",
+        "year": 3,
+        "semester": 2,
+        "recommendedSemester": 6,
+        "recommendationStatus": "source_semester_table",
+        "credits": 2.5,
+        "prerequisites": null,
+        "corequisites": [],
+        "requirementsStatus": "unresolved",
+        "requirementsText": "51525 כריית נתונים",
+        "sourceTableIndex": 11,
+        "sourceUrl": "https://w3.braude.ac.il/shnaton-26-27/bsc/ind",
+        "academicYear": "2026-2027",
+        "retrievedAt": "2026-11-05",
+        "verificationStatus": "verified_table_fields_only",
+        "groups": [],
+        "pageTitle": "הנדסת תעשייה וניהול — שנתון תשפ״ז"
+      },
+      {
+        "id": "51955",
+        "name": "חשבונאות ניהולית ומימון",
+        "year": 3,
+        "semester": 2,
+        "recommendedSemester": 6,
+        "recommendationStatus": "source_semester_table",
+        "credits": 2.5,
+        "prerequisites": null,
+        "corequisites": [],
+        "requirementsStatus": "unresolved",
+        "requirementsText": "51617 חשבונאות פיננסית",
+        "sourceTableIndex": 11,
+        "sourceUrl": "https://w3.braude.ac.il/shnaton-26-27/bsc/ind",
+        "academicYear": "2026-2027",
+        "retrievedAt": "2026-11-05",
+        "verificationStatus": "verified_table_fields_only",
+        "groups": [],
+        "pageTitle": "הנדסת תעשייה וניהול — שנתון תשפ״ז"
+      },
+      {
+        "id": "51023",
+        "name": "פרוייקט גמר בהתמחות מדעי הנתונים שלב א'",
+        "year": 4,
+        "semester": 1,
+        "recommendedSemester": 7,
+        "recommendationStatus": "source_semester_table",
+        "credits": 4.0,
+        "prerequisites": null,
+        "corequisites": [],
+        "requirementsStatus": "unresolved",
+        "requirementsText": "כל קורסי החובה עד סוף סמסטר 5 / 51131 ניהול מערכות ייצור",
+        "sourceTableIndex": 13,
+        "sourceUrl": "https://w3.braude.ac.il/shnaton-26-27/bsc/ind",
+        "academicYear": "2026-2027",
+        "retrievedAt": "2026-11-05",
+        "verificationStatus": "verified_table_fields_only",
+        "groups": [],
+        "pageTitle": "הנדסת תעשייה וניהול — שנתון תשפ״ז"
+      },
+      {
+        "id": "51136",
+        "name": "תכן מערך העבודה",
+        "year": 4,
+        "semester": 1,
+        "recommendedSemester": 7,
+        "recommendationStatus": "source_semester_table",
+        "credits": 3.0,
+        "prerequisites": null,
+        "corequisites": [],
+        "requirementsStatus": "unresolved",
+        "requirementsText": "51215 תכן שיטות העבודה (חקר עבודה) / 51702 מודלים דטרמיניסטיים בחקב\"צ / 51724 סימולציה ספרתית",
+        "sourceTableIndex": 13,
+        "sourceUrl": "https://w3.braude.ac.il/shnaton-26-27/bsc/ind",
+        "academicYear": "2026-2027",
+        "retrievedAt": "2026-11-05",
+        "verificationStatus": "verified_table_fields_only",
+        "groups": [],
+        "pageTitle": "הנדסת תעשייה וניהול — שנתון תשפ״ז"
+      },
+      {
+        "id": "51024",
+        "name": "פרויקט גמר בהתמחות מדעי הנתונים שלב ב'",
+        "year": 4,
+        "semester": 2,
+        "recommendedSemester": 8,
+        "recommendationStatus": "source_semester_table",
+        "credits": 4.0,
+        "prerequisites": null,
+        "corequisites": [],
+        "requirementsStatus": "unresolved",
+        "requirementsText": "51023 פרוייקט גמר בהתמחות מדעי הנתונים שלב א'",
+        "sourceTableIndex": 15,
+        "sourceUrl": "https://w3.braude.ac.il/shnaton-26-27/bsc/ind",
+        "academicYear": "2026-2027",
+        "retrievedAt": "2026-11-05",
+        "verificationStatus": "verified_table_fields_only",
+        "groups": [],
+        "pageTitle": "הנדסת תעשייה וניהול — שנתון תשפ״ז"
+      }
+    ],
+    "notice": "נבדקו 44 רשומות מהטבלאות במקור. אומתו מזהים, שמות ונ״ז כשהם מצוינים. דרישות קדם וקורסים צמודים דורשים בדיקה ידנית. הרשימה חלקית: טבלאות הסמסטרים הראשיות בלבד, ללא כל מסלולי ההתמחות וקורסי הבחירה."
+  },
+  "knowledge": {
+    "schemaVersion": 1,
+    "categories": [
+      {
+        "id": "program-bsc-ind",
+        "title": "הנדסת תעשייה וניהול · תואר ראשון",
+        "subcategories": [
+          {
+            "id": "overview",
+            "title": "מידע על התכנית וכיסוי הנתונים",
+            "entries": [
+              {
+                "id": "about-bsc-ind",
+                "question": "איפה מוצאים מידע רשמי על הנדסת תעשייה וניהול (תואר ראשון)?",
+                "answer": "התכנית מופיעה ברשימת התארים באתר המכללה. עמוד התכנית נפתח בבדיקה והקישור מצורף. במאגר שנת הכניסה מופיעות 44 רשומות קורסים מהמקור. רמת האימות של הדרישות והמלצות הסמסטר מפורטת בנפרד.",
+                "keywords": [
+                  "הנדסת תעשייה וניהול",
+                  "bsc",
+                  "תואר",
+                  "תכנית"
+                ],
+                "sourceIds": [
+                  "program-bsc-ind",
+                  "home"
+                ],
+                "academicYear": "2026-2027",
+                "retrievedAt": "2026-11-05",
+                "verificationStatus": "verified"
+              },
+              {
+                "id": "curriculum-location-bsc-ind",
+                "question": "איפה נמצא שנתון הנדסת תעשייה וניהול לשנת 2026–2027?",
+                "answer": "עמוד השנתון הרשמי לתכנית נפתח בהצלחה. הקישור מצורף. יש לקרוא את תנאי המסלול וההערות במקור; זמינות עמוד אינה הוכחה שכל נתוניו חולצו למתכנן.",
+                "keywords": [
+                  "הנדסת תעשייה וניהול",
+                  "שנתון",
+                  "תכנית",
+                  "2026",
+                  "2027"
+                ],
+                "sourceIds": [
+                  "curriculum-bsc-ind"
+                ],
+                "academicYear": "2026-2027",
+                "retrievedAt": "2026-11-05",
+                "verificationStatus": "verified"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "bsc-ind-courses",
+        "title": "הנדסת תעשייה וניהול — רשומות קורסים",
+        "subcategories": [
+          {
+            "id": "table-facts",
+            "title": "פרטי טבלאות מקור; לא אישור רישום",
+            "entries": [
+              {
+                "id": "bsc-ind-course-11001",
+                "question": "מה ידוע על אלגברה (11001)?",
+                "answer": "הרשומה 11001 — אלגברה מופיעה בטבלאות המקור של שנתון תשפ״ז. נקודות זכות: 4. מופיעה בטבלת סמסטר 1. לא הושלם אימות תנאי הקדם והקורסים הצמודים, ולכן אין כאן אישור לקחת את הקורס. ",
+                "keywords": [
+                  "11001",
+                  "אלגברה"
+                ],
+                "sourceIds": [
+                  "curriculum-bsc-ind"
+                ],
+                "academicYear": "2026-2027",
+                "retrievedAt": "2026-11-05",
+                "verificationStatus": "verified"
+              },
+              {
+                "id": "bsc-ind-course-11003",
+                "question": "מה ידוע על חדו\"א 1 (11003)?",
+                "answer": "הרשומה 11003 — חדו\"א 1 מופיעה בטבלאות המקור של שנתון תשפ״ז. נקודות זכות: 5. מופיעה בטבלת סמסטר 1. לא הושלם אימות תנאי הקדם והקורסים הצמודים, ולכן אין כאן אישור לקחת את הקורס. ",
+                "keywords": [
+                  "11003",
+                  "חדו\"א 1"
+                ],
+                "sourceIds": [
+                  "curriculum-bsc-ind"
+                ],
+                "academicYear": "2026-2027",
+                "retrievedAt": "2026-11-05",
+                "verificationStatus": "verified"
+              },
+              {
+                "id": "bsc-ind-course-11063",
+                "question": "מה ידוע על אנגלית בסיסי (11063)?",
+                "answer": "הרשומה 11063 — אנגלית בסיסי מופיעה בטבלאות המקור של שנתון תשפ״ז. לא נקבע ערך נ״ז מספרי חד־משמעי. מופיעה בטבלת סמסטר 1. לא הושלם אימות תנאי הקדם והקורסים הצמודים, ולכן אין כאן אישור לקחת את הקורס. ",
+                "keywords": [
+                  "11063",
+                  "אנגלית בסיסי"
+                ],
+                "sourceIds": [
+                  "curriculum-bsc-ind"
+                ],
+                "academicYear": "2026-2027",
+                "retrievedAt": "2026-11-05",
+                "verificationStatus": "verified"
+              },
+              {
+                "id": "bsc-ind-course-11064",
+                "question": "מה ידוע על אנגלית מתקדמים א' (11064)?",
+                "answer": "הרשומה 11064 — אנגלית מתקדמים א' מופיעה בטבלאות המקור של שנתון תשפ״ז. לא נקבע ערך נ״ז מספרי חד־משמעי. מופיעה בטבלת סמסטר 1. לא הושלם אימות תנאי הקדם והקורסים הצמודים, ולכן אין כאן אישור לקחת את הקורס. ",
+                "keywords": [
+                  "11064",
+                  "אנגלית מתקדמים א'"
+                ],
+                "sourceIds": [
+                  "curriculum-bsc-ind"
+                ],
+                "academicYear": "2026-2027",
+                "retrievedAt": "2026-11-05",
+                "verificationStatus": "verified"
+              },
+              {
+                "id": "bsc-ind-course-11179",
+                "question": "מה ידוע על מבוא לפיזיקה אקדמית (11179)?",
+                "answer": "הרשומה 11179 — מבוא לפיזיקה אקדמית מופיעה בטבלאות המקור של שנתון תשפ״ז. לא נקבע ערך נ״ז מספרי חד־משמעי. מופיעה בטבלת סמסטר 1. לא הושלם אימות תנאי הקדם והקורסים הצמודים, ולכן אין כאן אישור לקחת את הקורס. ",
+                "keywords": [
+                  "11179",
+                  "מבוא לפיזיקה אקדמית"
+                ],
+                "sourceIds": [
+                  "curriculum-bsc-ind"
+                ],
+                "academicYear": "2026-2027",
+                "retrievedAt": "2026-11-05",
+                "verificationStatus": "verified"
+              },
+              {
+                "id": "bsc-ind-course-51104",
+                "question": "מה ידוע על מבוא להנדסת תעשייה (51104)?",
+                "answer": "הרשומה 51104 — מבוא להנדסת תעשייה מופיעה בטבלאות המקור של שנתון תשפ״ז. נקודות זכות: 2. מופיעה בטבלת סמסטר 1. לא הושלם אימות תנאי הקדם והקורסים הצמודים, ולכן אין כאן אישור לקחת את הקורס. ",
+                "keywords": [
+                  "51104",
+                  "מבוא להנדסת תעשייה"
+                ],
+                "sourceIds": [
+                  "curriculum-bsc-ind"
+                ],
+                "academicYear": "2026-2027",
+                "retrievedAt": "2026-11-05",
+                "verificationStatus": "verified"
+              },
+              {
+                "id": "bsc-ind-course-61903",
+                "question": "מה ידוע על מבוא למדעי המחשב לתעו\"נ (61903)?",
+                "answer": "הרשומה 61903 — מבוא למדעי המחשב לתעו\"נ מופיעה בטבלאות המקור של שנתון תשפ״ז. נקודות זכות: 4. מופיעה בטבלת סמסטר 1. לא הושלם אימות תנאי הקדם והקורסים הצמודים, ולכן אין כאן אישור לקחת את הקורס. ",
+                "keywords": [
+                  "61903",
+                  "מבוא למדעי המחשב לתעו\"נ"
+                ],
+                "sourceIds": [
+                  "curriculum-bsc-ind"
+                ],
+                "academicYear": "2026-2027",
+                "retrievedAt": "2026-11-05",
+                "verificationStatus": "verified"
+              },
+              {
+                "id": "bsc-ind-course-251961",
+                "question": "מה ידוע על מיומנויות יסוד הנדסיות (251961)?",
+                "answer": "הרשומה 251961 — מיומנויות יסוד הנדסיות מופיעה בטבלאות המקור של שנתון תשפ״ז. נקודות זכות: 1. מופיעה בטבלת סמסטר 1. לא הושלם אימות תנאי הקדם והקורסים הצמודים, ולכן אין כאן אישור לקחת את הקורס. ",
+                "keywords": [
+                  "251961",
+                  "מיומנויות יסוד הנדסיות"
+                ],
+                "sourceIds": [
+                  "curriculum-bsc-ind"
+                ],
+                "academicYear": "2026-2027",
+                "retrievedAt": "2026-11-05",
+                "verificationStatus": "verified"
+              },
+              {
+                "id": "bsc-ind-course-11005",
+                "question": "מה ידוע על חדו\"א 2 (11005)?",
+                "answer": "הרשומה 11005 — חדו\"א 2 מופיעה בטבלאות המקור של שנתון תשפ״ז. נקודות זכות: 5. מופיעה בטבלת סמסטר 2. לא הושלם אימות תנאי הקדם והקורסים הצמודים, ולכן אין כאן אישור לקחת את הקורס. ",
+                "keywords": [
+                  "11005",
+                  "חדו\"א 2"
+                ],
+                "sourceIds": [
+                  "curriculum-bsc-ind"
+                ],
+                "academicYear": "2026-2027",
+                "retrievedAt": "2026-11-05",
+                "verificationStatus": "verified"
+              },
+              {
+                "id": "bsc-ind-course-11059",
+                "question": "מה ידוע על אנגלית מתקדמים ב' (11059)?",
+                "answer": "הרשומה 11059 — אנגלית מתקדמים ב' מופיעה בטבלאות המקור של שנתון תשפ״ז. נקודות זכות: 2. מופיעה בטבלת סמסטר 2. לא הושלם אימות תנאי הקדם והקורסים הצמודים, ולכן אין כאן אישור לקחת את הקורס. ",
+                "keywords": [
+                  "11059",
+                  "אנגלית מתקדמים ב'"
+                ],
+                "sourceIds": [
+                  "curriculum-bsc-ind"
+                ],
+                "academicYear": "2026-2027",
+                "retrievedAt": "2026-11-05",
+                "verificationStatus": "verified"
+              },
+              {
+                "id": "bsc-ind-course-11209",
+                "question": "מה ידוע על פיזיקה IE1 (11209)?",
+                "answer": "הרשומה 11209 — פיזיקה IE1 מופיעה בטבלאות המקור של שנתון תשפ״ז. נקודות זכות: 3.5. מופיעה בטבלת סמסטר 2. לא הושלם אימות תנאי הקדם והקורסים הצמודים, ולכן אין כאן אישור לקחת את הקורס. ",
+                "keywords": [
+                  "11209",
+                  "פיזיקה IE1"
+                ],
+                "sourceIds": [
+                  "curriculum-bsc-ind"
+                ],
+                "academicYear": "2026-2027",
+                "retrievedAt": "2026-11-05",
+                "verificationStatus": "verified"
+              },
+              {
+                "id": "bsc-ind-course-21127",
+                "question": "מה ידוע על גרפיקה הנדסית לתעו\"נ (21127)?",
+                "answer": "הרשומה 21127 — גרפיקה הנדסית לתעו\"נ מופיעה בטבלאות המקור של שנתון תשפ״ז. נקודות זכות: 2. מופיעה בטבלת סמסטר 2. לא הושלם אימות תנאי הקדם והקורסים הצמודים, ולכן אין כאן אישור לקחת את הקורס. ",
+                "keywords": [
+                  "21127",
+                  "גרפיקה הנדסית לתעו\"נ"
+                ],
+                "sourceIds": [
+                  "curriculum-bsc-ind"
+                ],
+                "academicYear": "2026-2027",
+                "retrievedAt": "2026-11-05",
+                "verificationStatus": "verified"
+              },
+              {
+                "id": "bsc-ind-course-51005",
+                "question": "מה ידוע על מתמטיקה דיסקרטית (51005)?",
+                "answer": "הרשומה 51005 — מתמטיקה דיסקרטית מופיעה בטבלאות המקור של שנתון תשפ״ז. נקודות זכות: 2.5. מופיעה בטבלת סמסטר 2. לא הושלם אימות תנאי הקדם והקורסים הצמודים, ולכן אין כאן אישור לקחת את הקורס. ",
+                "keywords": [
+                  "51005",
+                  "מתמטיקה דיסקרטית"
+                ],
+                "sourceIds": [
+                  "curriculum-bsc-ind"
+                ],
+                "academicYear": "2026-2027",
+                "retrievedAt": "2026-11-05",
+                "verificationStatus": "verified"
+              },
+              {
+                "id": "bsc-ind-course-51021",
+                "question": "מה ידוע על מבוא למדעי הנתונים (51021)?",
+                "answer": "הרשומה 51021 — מבוא למדעי הנתונים מופיעה בטבלאות המקור של שנתון תשפ״ז. נקודות זכות: 2.5. מופיעה בטבלת סמסטר 2. לא הושלם אימות תנאי הקדם והקורסים הצמודים, ולכן אין כאן אישור לקחת את הקורס. ",
+                "keywords": [
+                  "51021",
+                  "מבוא למדעי הנתונים"
+                ],
+                "sourceIds": [
+                  "curriculum-bsc-ind"
+                ],
+                "academicYear": "2026-2027",
+                "retrievedAt": "2026-11-05",
+                "verificationStatus": "verified"
+              },
+              {
+                "id": "bsc-ind-course-51600",
+                "question": "מה ידוע על מבוא לכלכלה (51600)?",
+                "answer": "הרשומה 51600 — מבוא לכלכלה מופיעה בטבלאות המקור של שנתון תשפ״ז. נקודות זכות: 4. מופיעה בטבלת סמסטר 2. לא הושלם אימות תנאי הקדם והקורסים הצמודים, ולכן אין כאן אישור לקחת את הקורס. ",
+                "keywords": [
+                  "51600",
+                  "מבוא לכלכלה"
+                ],
+                "sourceIds": [
+                  "curriculum-bsc-ind"
+                ],
+                "academicYear": "2026-2027",
+                "retrievedAt": "2026-11-05",
+                "verificationStatus": "verified"
+              },
+              {
+                "id": "bsc-ind-course-11068",
+                "question": "מה ידוע על אנגלית טכנית יישומית (11068)?",
+                "answer": "הרשומה 11068 — אנגלית טכנית יישומית מופיעה בטבלאות המקור של שנתון תשפ״ז. נקודות זכות: 1. מופיעה בטבלת סמסטר 3. לא הושלם אימות תנאי הקדם והקורסים הצמודים, ולכן אין כאן אישור לקחת את הקורס. ",
+                "keywords": [
+                  "11068",
+                  "אנגלית טכנית יישומית"
+                ],
+                "sourceIds": [
+                  "curriculum-bsc-ind"
+                ],
+                "academicYear": "2026-2027",
+                "retrievedAt": "2026-11-05",
+                "verificationStatus": "verified"
+              },
+              {
+                "id": "bsc-ind-course-11210",
+                "question": "מה ידוע על פיזיקה 2IE (11210)?",
+                "answer": "הרשומה 11210 — פיזיקה 2IE מופיעה בטבלאות המקור של שנתון תשפ״ז. נקודות זכות: 4. מופיעה בטבלת סמסטר 3. לא הושלם אימות תנאי הקדם והקורסים הצמודים, ולכן אין כאן אישור לקחת את הקורס. ",
+                "keywords": [
+                  "11210",
+                  "פיזיקה 2IE"
+                ],
+                "sourceIds": [
+                  "curriculum-bsc-ind"
+                ],
+                "academicYear": "2026-2027",
+                "retrievedAt": "2026-11-05",
+                "verificationStatus": "verified"
+              },
+              {
+                "id": "bsc-ind-course-51031",
+                "question": "מה ידוע על תכנות מערכות מתקדם בפייתון (51031)?",
+                "answer": "הרשומה 51031 — תכנות מערכות מתקדם בפייתון מופיעה בטבלאות המקור של שנתון תשפ״ז. נקודות זכות: 3. מופיעה בטבלת סמסטר 3. לא הושלם אימות תנאי הקדם והקורסים הצמודים, ולכן אין כאן אישור לקחת את הקורס. ",
+                "keywords": [
+                  "51031",
+                  "תכנות מערכות מתקדם בפייתון"
+                ],
+                "sourceIds": [
+                  "curriculum-bsc-ind"
+                ],
+                "academicYear": "2026-2027",
+                "retrievedAt": "2026-11-05",
+                "verificationStatus": "verified"
+              },
+              {
+                "id": "bsc-ind-course-51431",
+                "question": "מה ידוע על מבוא למערכות ארגוניות (51431)?",
+                "answer": "הרשומה 51431 — מבוא למערכות ארגוניות מופיעה בטבלאות המקור של שנתון תשפ״ז. נקודות זכות: 2.5. מופיעה בטבלת סמסטר 3. לא הושלם אימות תנאי הקדם והקורסים הצמודים, ולכן אין כאן אישור לקחת את הקורס. ",
+                "keywords": [
+                  "51431",
+                  "מבוא למערכות ארגוניות"
+                ],
+                "sourceIds": [
+                  "curriculum-bsc-ind"
+                ],
+                "academicYear": "2026-2027",
+                "retrievedAt": "2026-11-05",
+                "verificationStatus": "verified"
+              },
+              {
+                "id": "bsc-ind-course-51617",
+                "question": "מה ידוע על חשבונאות פיננסית (51617)?",
+                "answer": "הרשומה 51617 — חשבונאות פיננסית מופיעה בטבלאות המקור של שנתון תשפ״ז. נקודות זכות: 2.5. מופיעה בטבלת סמסטר 3. לא הושלם אימות תנאי הקדם והקורסים הצמודים, ולכן אין כאן אישור לקחת את הקורס. ",
+                "keywords": [
+                  "51617",
+                  "חשבונאות פיננסית"
+                ],
+                "sourceIds": [
+                  "curriculum-bsc-ind"
+                ],
+                "academicYear": "2026-2027",
+                "retrievedAt": "2026-11-05",
+                "verificationStatus": "verified"
+              },
+              {
+                "id": "bsc-ind-course-51702",
+                "question": "מה ידוע על מודלים דטרמיניסטיים בחקב\"צ (51702)?",
+                "answer": "הרשומה 51702 — מודלים דטרמיניסטיים בחקב\"צ מופיעה בטבלאות המקור של שנתון תשפ״ז. נקודות זכות: 3.5. מופיעה בטבלת סמסטר 3. לא הושלם אימות תנאי הקדם והקורסים הצמודים, ולכן אין כאן אישור לקחת את הקורס. ",
+                "keywords": [
+                  "51702",
+                  "מודלים דטרמיניסטיים בחקב\"צ"
+                ],
+                "sourceIds": [
+                  "curriculum-bsc-ind"
+                ],
+                "academicYear": "2026-2027",
+                "retrievedAt": "2026-11-05",
+                "verificationStatus": "verified"
+              },
+              {
+                "id": "bsc-ind-course-51709",
+                "question": "מה ידוע על הסתברות (51709)?",
+                "answer": "הרשומה 51709 — הסתברות מופיעה בטבלאות המקור של שנתון תשפ״ז. נקודות זכות: 4. מופיעה בטבלת סמסטר 3. לא הושלם אימות תנאי הקדם והקורסים הצמודים, ולכן אין כאן אישור לקחת את הקורס. ",
+                "keywords": [
+                  "51709",
+                  "הסתברות"
+                ],
+                "sourceIds": [
+                  "curriculum-bsc-ind"
+                ],
+                "academicYear": "2026-2027",
+                "retrievedAt": "2026-11-05",
+                "verificationStatus": "verified"
+              },
+              {
+                "id": "bsc-ind-course-51913",
+                "question": "מה ידוע על מבני נתונים ואלגוריתמים (51913)?",
+                "answer": "הרשומה 51913 — מבני נתונים ואלגוריתמים מופיעה בטבלאות המקור של שנתון תשפ״ז. נקודות זכות: 3. מופיעה בטבלת סמסטר 4. לא הושלם אימות תנאי הקדם והקורסים הצמודים, ולכן אין כאן אישור לקחת את הקורס. ",
+                "keywords": [
+                  "51913",
+                  "מבני נתונים ואלגוריתמים"
+                ],
+                "sourceIds": [
+                  "curriculum-bsc-ind"
+                ],
+                "academicYear": "2026-2027",
+                "retrievedAt": "2026-11-05",
+                "verificationStatus": "verified"
+              },
+              {
+                "id": "bsc-ind-course-51141",
+                "question": "מה ידוע על מערכות ייצור משולבות מחשב (מיב\"מ) (51141)?",
+                "answer": "הרשומה 51141 — מערכות ייצור משולבות מחשב (מיב\"מ) מופיעה בטבלאות המקור של שנתון תשפ״ז. נקודות זכות: 2.5. מופיעה בטבלת סמסטר 4. לא הושלם אימות תנאי הקדם והקורסים הצמודים, ולכן אין כאן אישור לקחת את הקורס. ",
+                "keywords": [
+                  "51141",
+                  "מערכות ייצור משולבות מחשב (מיב\"מ)"
+                ],
+                "sourceIds": [
+                  "curriculum-bsc-ind"
+                ],
+                "academicYear": "2026-2027",
+                "retrievedAt": "2026-11-05",
+                "verificationStatus": "verified"
+              },
+              {
+                "id": "bsc-ind-course-51215",
+                "question": "מה ידוע על תכן שיטות העבודה (חקר עבודה) (51215)?",
+                "answer": "הרשומה 51215 — תכן שיטות העבודה (חקר עבודה) מופיעה בטבלאות המקור של שנתון תשפ״ז. נקודות זכות: 4. מופיעה בטבלת סמסטר 4. לא הושלם אימות תנאי הקדם והקורסים הצמודים, ולכן אין כאן אישור לקחת את הקורס. ",
+                "keywords": [
+                  "51215",
+                  "תכן שיטות העבודה (חקר עבודה)"
+                ],
+                "sourceIds": [
+                  "curriculum-bsc-ind"
+                ],
+                "academicYear": "2026-2027",
+                "retrievedAt": "2026-11-05",
+                "verificationStatus": "verified"
+              },
+              {
+                "id": "bsc-ind-course-51302",
+                "question": "מה ידוע על מבוא לשיווק (51302)?",
+                "answer": "הרשומה 51302 — מבוא לשיווק מופיעה בטבלאות המקור של שנתון תשפ״ז. נקודות זכות: 2.5. מופיעה בטבלת סמסטר 4. לא הושלם אימות תנאי הקדם והקורסים הצמודים, ולכן אין כאן אישור לקחת את הקורס. ",
+                "keywords": [
+                  "51302",
+                  "מבוא לשיווק"
+                ],
+                "sourceIds": [
+                  "curriculum-bsc-ind"
+                ],
+                "academicYear": "2026-2027",
+                "retrievedAt": "2026-11-05",
+                "verificationStatus": "verified"
+              },
+              {
+                "id": "bsc-ind-course-51703",
+                "question": "מה ידוע על מודלים סטוכסטיים בחקב\"צ (51703)?",
+                "answer": "הרשומה 51703 — מודלים סטוכסטיים בחקב\"צ מופיעה בטבלאות המקור של שנתון תשפ״ז. נקודות זכות: 4. מופיעה בטבלת סמסטר 4. לא הושלם אימות תנאי הקדם והקורסים הצמודים, ולכן אין כאן אישור לקחת את הקורס. ",
+                "keywords": [
+                  "51703",
+                  "מודלים סטוכסטיים בחקב\"צ"
+                ],
+                "sourceIds": [
+                  "curriculum-bsc-ind"
+                ],
+                "academicYear": "2026-2027",
+                "retrievedAt": "2026-11-05",
+                "verificationStatus": "verified"
+              },
+              {
+                "id": "bsc-ind-course-51723",
+                "question": "מה ידוע על סטטיסטיקה (51723)?",
+                "answer": "הרשומה 51723 — סטטיסטיקה מופיעה בטבלאות המקור של שנתון תשפ״ז. נקודות זכות: 4.5. מופיעה בטבלת סמסטר 4. לא הושלם אימות תנאי הקדם והקורסים הצמודים, ולכן אין כאן אישור לקחת את הקורס. ",
+                "keywords": [
+                  "51723",
+                  "סטטיסטיקה"
+                ],
+                "sourceIds": [
+                  "curriculum-bsc-ind"
+                ],
+                "academicYear": "2026-2027",
+                "retrievedAt": "2026-11-05",
+                "verificationStatus": "verified"
+              },
+              {
+                "id": "bsc-ind-course-51027",
+                "question": "מה ידוע על ויזואליזציה של המידע (51027)?",
+                "answer": "הרשומה 51027 — ויזואליזציה של המידע מופיעה בטבלאות המקור של שנתון תשפ״ז. נקודות זכות: 2.5. מופיעה בטבלת סמסטר 5. לא הושלם אימות תנאי הקדם והקורסים הצמודים, ולכן אין כאן אישור לקחת את הקורס. ",
+                "keywords": [
+                  "51027",
+                  "ויזואליזציה של המידע"
+                ],
+                "sourceIds": [
+                  "curriculum-bsc-ind"
+                ],
+                "academicYear": "2026-2027",
+                "retrievedAt": "2026-11-05",
+                "verificationStatus": "verified"
+              },
+              {
+                "id": "bsc-ind-course-51132",
+                "question": "מה ידוע על תכנון ותפעול תהליך האספקה בארגון (51132)?",
+                "answer": "הרשומה 51132 — תכנון ותפעול תהליך האספקה בארגון מופיעה בטבלאות המקור של שנתון תשפ״ז. נקודות זכות: 4. מופיעה בטבלת סמסטר 5. לא הושלם אימות תנאי הקדם והקורסים הצמודים, ולכן אין כאן אישור לקחת את הקורס. ",
+                "keywords": [
+                  "51132",
+                  "תכנון ותפעול תהליך האספקה בארגון"
+                ],
+                "sourceIds": [
+                  "curriculum-bsc-ind"
+                ],
+                "academicYear": "2026-2027",
+                "retrievedAt": "2026-11-05",
+                "verificationStatus": "verified"
+              },
+              {
+                "id": "bsc-ind-course-51159",
+                "question": "מה ידוע על מעבדה במיב\"מ (CIM) (51159)?",
+                "answer": "הרשומה 51159 — מעבדה במיב\"מ (CIM) מופיעה בטבלאות המקור של שנתון תשפ״ז. נקודות זכות: 1.5. מופיעה בטבלת סמסטר 5. לא הושלם אימות תנאי הקדם והקורסים הצמודים, ולכן אין כאן אישור לקחת את הקורס. ",
+                "keywords": [
+                  "51159",
+                  "מעבדה במיב\"מ (CIM)"
+                ],
+                "sourceIds": [
+                  "curriculum-bsc-ind"
+                ],
+                "academicYear": "2026-2027",
+                "retrievedAt": "2026-11-05",
+                "verificationStatus": "verified"
+              },
+              {
+                "id": "bsc-ind-course-51213",
+                "question": "מה ידוע על ניהול איכות סטטיסטי (51213)?",
+                "answer": "הרשומה 51213 — ניהול איכות סטטיסטי מופיעה בטבלאות המקור של שנתון תשפ״ז. נקודות זכות: 4. מופיעה בטבלת סמסטר 5. לא הושלם אימות תנאי הקדם והקורסים הצמודים, ולכן אין כאן אישור לקחת את הקורס. ",
+                "keywords": [
+                  "51213",
+                  "ניהול איכות סטטיסטי"
+                ],
+                "sourceIds": [
+                  "curriculum-bsc-ind"
+                ],
+                "academicYear": "2026-2027",
+                "retrievedAt": "2026-11-05",
+                "verificationStatus": "verified"
+              },
+              {
+                "id": "bsc-ind-course-51429",
+                "question": "מה ידוע על אפיון וניתוח מערכות מידע (51429)?",
+                "answer": "הרשומה 51429 — אפיון וניתוח מערכות מידע מופיעה בטבלאות המקור של שנתון תשפ״ז. נקודות זכות: 4. מופיעה בטבלת סמסטר 5. לא הושלם אימות תנאי הקדם והקורסים הצמודים, ולכן אין כאן אישור לקחת את הקורס. ",
+                "keywords": [
+                  "51429",
+                  "אפיון וניתוח מערכות מידע"
+                ],
+                "sourceIds": [
+                  "curriculum-bsc-ind"
+                ],
+                "academicYear": "2026-2027",
+                "retrievedAt": "2026-11-05",
+                "verificationStatus": "verified"
+              },
+              {
+                "id": "bsc-ind-course-51525",
+                "question": "מה ידוע על כריית נתונים (51525)?",
+                "answer": "הרשומה 51525 — כריית נתונים מופיעה בטבלאות המקור של שנתון תשפ״ז. נקודות זכות: 2.5. מופיעה בטבלת סמסטר 5. לא הושלם אימות תנאי הקדם והקורסים הצמודים, ולכן אין כאן אישור לקחת את הקורס. ",
+                "keywords": [
+                  "51525",
+                  "כריית נתונים"
+                ],
+                "sourceIds": [
+                  "curriculum-bsc-ind"
+                ],
+                "academicYear": "2026-2027",
+                "retrievedAt": "2026-11-05",
+                "verificationStatus": "verified"
+              },
+              {
+                "id": "bsc-ind-course-51724",
+                "question": "מה ידוע על סימולציה ספרתית (51724)?",
+                "answer": "הרשומה 51724 — סימולציה ספרתית מופיעה בטבלאות המקור של שנתון תשפ״ז. נקודות זכות: 3. מופיעה בטבלת סמסטר 5. לא הושלם אימות תנאי הקדם והקורסים הצמודים, ולכן אין כאן אישור לקחת את הקורס. ",
+                "keywords": [
+                  "51724",
+                  "סימולציה ספרתית"
+                ],
+                "sourceIds": [
+                  "curriculum-bsc-ind"
+                ],
+                "academicYear": "2026-2027",
+                "retrievedAt": "2026-11-05",
+                "verificationStatus": "verified"
+              },
+              {
+                "id": "bsc-ind-course-51030",
+                "question": "מה ידוע על ניתוח ותפעול של מערכות שירות (51030)?",
+                "answer": "הרשומה 51030 — ניתוח ותפעול של מערכות שירות מופיעה בטבלאות המקור של שנתון תשפ״ז. נקודות זכות: 2.5. מופיעה בטבלת סמסטר 6. לא הושלם אימות תנאי הקדם והקורסים הצמודים, ולכן אין כאן אישור לקחת את הקורס. ",
+                "keywords": [
+                  "51030",
+                  "ניתוח ותפעול של מערכות שירות"
+                ],
+                "sourceIds": [
+                  "curriculum-bsc-ind"
+                ],
+                "academicYear": "2026-2027",
+                "retrievedAt": "2026-11-05",
+                "verificationStatus": "verified"
+              },
+              {
+                "id": "bsc-ind-course-51131",
+                "question": "מה ידוע על ניהול מערכות ייצור (51131)?",
+                "answer": "הרשומה 51131 — ניהול מערכות ייצור מופיעה בטבלאות המקור של שנתון תשפ״ז. נקודות זכות: 4. מופיעה בטבלת סמסטר 6. לא הושלם אימות תנאי הקדם והקורסים הצמודים, ולכן אין כאן אישור לקחת את הקורס. ",
+                "keywords": [
+                  "51131",
+                  "ניהול מערכות ייצור"
+                ],
+                "sourceIds": [
+                  "curriculum-bsc-ind"
+                ],
+                "academicYear": "2026-2027",
+                "retrievedAt": "2026-11-05",
+                "verificationStatus": "verified"
+              },
+              {
+                "id": "bsc-ind-course-51430",
+                "question": "מה ידוע על תכנון פרויקטים וניהולם (51430)?",
+                "answer": "הרשומה 51430 — תכנון פרויקטים וניהולם מופיעה בטבלאות המקור של שנתון תשפ״ז. נקודות זכות: 3. מופיעה בטבלת סמסטר 6. לא הושלם אימות תנאי הקדם והקורסים הצמודים, ולכן אין כאן אישור לקחת את הקורס. ",
+                "keywords": [
+                  "51430",
+                  "תכנון פרויקטים וניהולם"
+                ],
+                "sourceIds": [
+                  "curriculum-bsc-ind"
+                ],
+                "academicYear": "2026-2027",
+                "retrievedAt": "2026-11-05",
+                "verificationStatus": "verified"
+              },
+              {
+                "id": "bsc-ind-course-51519",
+                "question": "מה ידוע על מסדי נתונים (51519)?",
+                "answer": "הרשומה 51519 — מסדי נתונים מופיעה בטבלאות המקור של שנתון תשפ״ז. נקודות זכות: 3. מופיעה בטבלת סמסטר 6. לא הושלם אימות תנאי הקדם והקורסים הצמודים, ולכן אין כאן אישור לקחת את הקורס. ",
+                "keywords": [
+                  "51519",
+                  "מסדי נתונים"
+                ],
+                "sourceIds": [
+                  "curriculum-bsc-ind"
+                ],
+                "academicYear": "2026-2027",
+                "retrievedAt": "2026-11-05",
+                "verificationStatus": "verified"
+              },
+              {
+                "id": "bsc-ind-course-51535",
+                "question": "מה ידוע על למידה עמוקה (51535)?",
+                "answer": "הרשומה 51535 — למידה עמוקה מופיעה בטבלאות המקור של שנתון תשפ״ז. נקודות זכות: 2.5. מופיעה בטבלת סמסטר 6. לא הושלם אימות תנאי הקדם והקורסים הצמודים, ולכן אין כאן אישור לקחת את הקורס. ",
+                "keywords": [
+                  "51535",
+                  "למידה עמוקה"
+                ],
+                "sourceIds": [
+                  "curriculum-bsc-ind"
+                ],
+                "academicYear": "2026-2027",
+                "retrievedAt": "2026-11-05",
+                "verificationStatus": "verified"
+              },
+              {
+                "id": "bsc-ind-course-51955",
+                "question": "מה ידוע על חשבונאות ניהולית ומימון (51955)?",
+                "answer": "הרשומה 51955 — חשבונאות ניהולית ומימון מופיעה בטבלאות המקור של שנתון תשפ״ז. נקודות זכות: 2.5. מופיעה בטבלת סמסטר 6. לא הושלם אימות תנאי הקדם והקורסים הצמודים, ולכן אין כאן אישור לקחת את הקורס. ",
+                "keywords": [
+                  "51955",
+                  "חשבונאות ניהולית ומימון"
+                ],
+                "sourceIds": [
+                  "curriculum-bsc-ind"
+                ],
+                "academicYear": "2026-2027",
+                "retrievedAt": "2026-11-05",
+                "verificationStatus": "verified"
+              },
+              {
+                "id": "bsc-ind-course-51023",
+                "question": "מה ידוע על פרוייקט גמר בהתמחות מדעי הנתונים שלב א' (51023)?",
+                "answer": "הרשומה 51023 — פרוייקט גמר בהתמחות מדעי הנתונים שלב א' מופיעה בטבלאות המקור של שנתון תשפ״ז. נקודות זכות: 4. מופיעה בטבלת סמסטר 7. לא הושלם אימות תנאי הקדם והקורסים הצמודים, ולכן אין כאן אישור לקחת את הקורס. ",
+                "keywords": [
+                  "51023",
+                  "פרוייקט גמר בהתמחות מדעי הנתונים שלב א'"
+                ],
+                "sourceIds": [
+                  "curriculum-bsc-ind"
+                ],
+                "academicYear": "2026-2027",
+                "retrievedAt": "2026-11-05",
+                "verificationStatus": "verified"
+              },
+              {
+                "id": "bsc-ind-course-51136",
+                "question": "מה ידוע על תכן מערך העבודה (51136)?",
+                "answer": "הרשומה 51136 — תכן מערך העבודה מופיעה בטבלאות המקור של שנתון תשפ״ז. נקודות זכות: 3. מופיעה בטבלת סמסטר 7. לא הושלם אימות תנאי הקדם והקורסים הצמודים, ולכן אין כאן אישור לקחת את הקורס. ",
+                "keywords": [
+                  "51136",
+                  "תכן מערך העבודה"
+                ],
+                "sourceIds": [
+                  "curriculum-bsc-ind"
+                ],
+                "academicYear": "2026-2027",
+                "retrievedAt": "2026-11-05",
+                "verificationStatus": "verified"
+              },
+              {
+                "id": "bsc-ind-course-51024",
+                "question": "מה ידוע על פרויקט גמר בהתמחות מדעי הנתונים שלב ב' (51024)?",
+                "answer": "הרשומה 51024 — פרויקט גמר בהתמחות מדעי הנתונים שלב ב' מופיעה בטבלאות המקור של שנתון תשפ״ז. נקודות זכות: 4. מופיעה בטבלת סמסטר 8. לא הושלם אימות תנאי הקדם והקורסים הצמודים, ולכן אין כאן אישור לקחת את הקורס. ",
+                "keywords": [
+                  "51024",
+                  "פרויקט גמר בהתמחות מדעי הנתונים שלב ב'"
+                ],
+                "sourceIds": [
+                  "curriculum-bsc-ind"
+                ],
+                "academicYear": "2026-2027",
+                "retrievedAt": "2026-11-05",
+                "verificationStatus": "verified"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "supportedAcademicYears": [
+      "2026-2027"
+    ],
+    "generatedAt": "2026-11-05",
+    "programId": "bsc-ind",
+    "entryYear": "2026-2027",
+    "coverage": "partial_course_facts_requirements_unresolved"
+  },
+  "observed": {
+    "schemaVersion": 1,
+    "programId": "bsc-ind",
+    "academicYear": "2026-2027",
+    "sections": [],
+    "notice": "אין עדיין נתוני מפגשים שנבדקו עבור התואר והשנתון שנבחרו."
+  }
+}

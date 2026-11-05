@@ -1,0 +1,1537 @@
+{
+  "schemaVersion": 1,
+  "programId": "msc-bio",
+  "entryYear": "2026-2027",
+  "coverage": "partial_course_facts_requirements_unresolved",
+  "academic": {
+    "schemaVersion": 1,
+    "programId": "msc-bio",
+    "curriculumYear": "2026-2027",
+    "status": "verified",
+    "sourceUrl": "https://w3.braude.ac.il/shnaton-26-27/msc/#section-id-2",
+    "verifiedAt": "2026-11-05",
+    "timetable": {
+      "status": "unavailable",
+      "sourceUrl": "https://info.braude.ac.il/yedion/fireflyweb.aspx?prgname=Enter_Search",
+      "validFrom": null,
+      "validUntil": null
+    },
+    "courses": [
+      {
+        "id": "43101",
+        "name": "תקינה ופיתוח מוצרים ביוטכנולוגיים ורפואיים",
+        "year": null,
+        "semester": null,
+        "recommendedSemester": null,
+        "recommendationStatus": "unknown",
+        "credits": null,
+        "prerequisites": null,
+        "corequisites": [],
+        "requirementsStatus": "unresolved",
+        "requirementsText": "לא חולצו תנאי קדם מטבלה זו; נדרשת בדיקה במקור.",
+        "sourceTableIndex": 0,
+        "sourceUrl": "https://w3.braude.ac.il/shnaton-26-27/msc/#section-id-2",
+        "academicYear": "2026-2027",
+        "retrievedAt": "2026-11-05",
+        "verificationStatus": "verified_table_fields_only",
+        "groups": [],
+        "pageTitle": "ביוטכנולוגיה — שנתון תשפ״ז"
+      },
+      {
+        "id": "43104",
+        "name": "טכנולוגיות חלבונים ופפטידים",
+        "year": null,
+        "semester": null,
+        "recommendedSemester": null,
+        "recommendationStatus": "unknown",
+        "credits": null,
+        "prerequisites": null,
+        "corequisites": [],
+        "requirementsStatus": "unresolved",
+        "requirementsText": "לא חולצו תנאי קדם מטבלה זו; נדרשת בדיקה במקור.",
+        "sourceTableIndex": 0,
+        "sourceUrl": "https://w3.braude.ac.il/shnaton-26-27/msc/#section-id-2",
+        "academicYear": "2026-2027",
+        "retrievedAt": "2026-11-05",
+        "verificationStatus": "verified_table_fields_only",
+        "groups": [],
+        "pageTitle": "ביוטכנולוגיה — שנתון תשפ״ז"
+      },
+      {
+        "id": "43106",
+        "name": "תכנון ופתוח תרופות",
+        "year": null,
+        "semester": null,
+        "recommendedSemester": null,
+        "recommendationStatus": "unknown",
+        "credits": null,
+        "prerequisites": null,
+        "corequisites": [],
+        "requirementsStatus": "unresolved",
+        "requirementsText": "לא חולצו תנאי קדם מטבלה זו; נדרשת בדיקה במקור.",
+        "sourceTableIndex": 1,
+        "sourceUrl": "https://w3.braude.ac.il/shnaton-26-27/msc/#section-id-2",
+        "academicYear": "2026-2027",
+        "retrievedAt": "2026-11-05",
+        "verificationStatus": "verified_table_fields_only",
+        "groups": [],
+        "pageTitle": "ביוטכנולוגיה — שנתון תשפ״ז"
+      },
+      {
+        "id": "43501",
+        "name": "כתיבה ותקשורת מדעית ועסקית באנגלית",
+        "year": null,
+        "semester": null,
+        "recommendedSemester": null,
+        "recommendationStatus": "unknown",
+        "credits": null,
+        "prerequisites": null,
+        "corequisites": [],
+        "requirementsStatus": "unresolved",
+        "requirementsText": "לא חולצו תנאי קדם מטבלה זו; נדרשת בדיקה במקור.",
+        "sourceTableIndex": 1,
+        "sourceUrl": "https://w3.braude.ac.il/shnaton-26-27/msc/#section-id-2",
+        "academicYear": "2026-2027",
+        "retrievedAt": "2026-11-05",
+        "verificationStatus": "verified_table_fields_only",
+        "groups": [],
+        "pageTitle": "ביוטכנולוגיה — שנתון תשפ״ז"
+      },
+      {
+        "id": "43208",
+        "name": "פרויקט סיום 1",
+        "year": null,
+        "semester": null,
+        "recommendedSemester": null,
+        "recommendationStatus": "unknown",
+        "credits": null,
+        "prerequisites": null,
+        "corequisites": [],
+        "requirementsStatus": "unresolved",
+        "requirementsText": "לא חולצו תנאי קדם מטבלה זו; נדרשת בדיקה במקור.",
+        "sourceTableIndex": 2,
+        "sourceUrl": "https://w3.braude.ac.il/shnaton-26-27/msc/#section-id-2",
+        "academicYear": "2026-2027",
+        "retrievedAt": "2026-11-05",
+        "verificationStatus": "verified_table_fields_only",
+        "groups": [],
+        "pageTitle": "ביוטכנולוגיה — שנתון תשפ״ז"
+      },
+      {
+        "id": "43103",
+        "name": "הנדסה גנטית מתקדמת",
+        "year": null,
+        "semester": null,
+        "recommendedSemester": null,
+        "recommendationStatus": "unknown",
+        "credits": null,
+        "prerequisites": null,
+        "corequisites": [],
+        "requirementsStatus": "unresolved",
+        "requirementsText": "לא חולצו תנאי קדם מטבלה זו; נדרשת בדיקה במקור.",
+        "sourceTableIndex": 2,
+        "sourceUrl": "https://w3.braude.ac.il/shnaton-26-27/msc/#section-id-2",
+        "academicYear": "2026-2027",
+        "retrievedAt": "2026-11-05",
+        "verificationStatus": "verified_table_fields_only",
+        "groups": [],
+        "pageTitle": "ביוטכנולוגיה — שנתון תשפ״ז"
+      },
+      {
+        "id": "43113",
+        "name": "מעבדה בהנדסה גנטית מתקדמת",
+        "year": null,
+        "semester": null,
+        "recommendedSemester": null,
+        "recommendationStatus": "unknown",
+        "credits": null,
+        "prerequisites": null,
+        "corequisites": [],
+        "requirementsStatus": "unresolved",
+        "requirementsText": "לא חולצו תנאי קדם מטבלה זו; נדרשת בדיקה במקור.",
+        "sourceTableIndex": 2,
+        "sourceUrl": "https://w3.braude.ac.il/shnaton-26-27/msc/#section-id-2",
+        "academicYear": "2026-2027",
+        "retrievedAt": "2026-11-05",
+        "verificationStatus": "verified_table_fields_only",
+        "groups": [],
+        "pageTitle": "ביוטכנולוגיה — שנתון תשפ״ז"
+      },
+      {
+        "id": "43209",
+        "name": "פרויקט סיום 2",
+        "year": null,
+        "semester": null,
+        "recommendedSemester": null,
+        "recommendationStatus": "unknown",
+        "credits": null,
+        "prerequisites": null,
+        "corequisites": [],
+        "requirementsStatus": "unresolved",
+        "requirementsText": "לא חולצו תנאי קדם מטבלה זו; נדרשת בדיקה במקור.",
+        "sourceTableIndex": 3,
+        "sourceUrl": "https://w3.braude.ac.il/shnaton-26-27/msc/#section-id-2",
+        "academicYear": "2026-2027",
+        "retrievedAt": "2026-11-05",
+        "verificationStatus": "verified_table_fields_only",
+        "groups": [],
+        "pageTitle": "ביוטכנולוגיה — שנתון תשפ״ז"
+      },
+      {
+        "id": "43114",
+        "name": "מעבדה לטכנולוגיות תאים ורקמות",
+        "year": null,
+        "semester": null,
+        "recommendedSemester": null,
+        "recommendationStatus": "unknown",
+        "credits": null,
+        "prerequisites": null,
+        "corequisites": [],
+        "requirementsStatus": "unresolved",
+        "requirementsText": "לא חולצו תנאי קדם מטבלה זו; נדרשת בדיקה במקור.",
+        "sourceTableIndex": 3,
+        "sourceUrl": "https://w3.braude.ac.il/shnaton-26-27/msc/#section-id-2",
+        "academicYear": "2026-2027",
+        "retrievedAt": "2026-11-05",
+        "verificationStatus": "verified_table_fields_only",
+        "groups": [],
+        "pageTitle": "ביוטכנולוגיה — שנתון תשפ״ז"
+      },
+      {
+        "id": "43105",
+        "name": "טכנולוגיות תאים ורקמות",
+        "year": null,
+        "semester": null,
+        "recommendedSemester": null,
+        "recommendationStatus": "unknown",
+        "credits": null,
+        "prerequisites": null,
+        "corequisites": [],
+        "requirementsStatus": "unresolved",
+        "requirementsText": "לא חולצו תנאי קדם מטבלה זו; נדרשת בדיקה במקור.",
+        "sourceTableIndex": 3,
+        "sourceUrl": "https://w3.braude.ac.il/shnaton-26-27/msc/#section-id-2",
+        "academicYear": "2026-2027",
+        "retrievedAt": "2026-11-05",
+        "verificationStatus": "verified_table_fields_only",
+        "groups": [],
+        "pageTitle": "ביוטכנולוגיה — שנתון תשפ״ז"
+      },
+      {
+        "id": "43203",
+        "name": "פטנטים בביוטכנולוגיה",
+        "year": null,
+        "semester": null,
+        "recommendedSemester": null,
+        "recommendationStatus": "unknown",
+        "credits": null,
+        "prerequisites": null,
+        "corequisites": [],
+        "requirementsStatus": "unresolved",
+        "requirementsText": "לא חולצו תנאי קדם מטבלה זו; נדרשת בדיקה במקור.",
+        "sourceTableIndex": 4,
+        "sourceUrl": "https://w3.braude.ac.il/shnaton-26-27/msc/#section-id-2",
+        "academicYear": "2026-2027",
+        "retrievedAt": "2026-11-05",
+        "verificationStatus": "verified_table_fields_only",
+        "groups": [],
+        "pageTitle": "ביוטכנולוגיה — שנתון תשפ״ז"
+      },
+      {
+        "id": "43201",
+        "name": "ביואתיקה, חברה ומשפט בביוטכנולוגיה",
+        "year": null,
+        "semester": null,
+        "recommendedSemester": null,
+        "recommendationStatus": "unknown",
+        "credits": null,
+        "prerequisites": null,
+        "corequisites": [],
+        "requirementsStatus": "unresolved",
+        "requirementsText": "לא חולצו תנאי קדם מטבלה זו; נדרשת בדיקה במקור.",
+        "sourceTableIndex": 4,
+        "sourceUrl": "https://w3.braude.ac.il/shnaton-26-27/msc/#section-id-2",
+        "academicYear": "2026-2027",
+        "retrievedAt": "2026-11-05",
+        "verificationStatus": "verified_table_fields_only",
+        "groups": [],
+        "pageTitle": "ביוטכנולוגיה — שנתון תשפ״ז"
+      },
+      {
+        "id": "43202",
+        "name": "מידענות ומידע בביוטכנולוגיה",
+        "year": null,
+        "semester": null,
+        "recommendedSemester": null,
+        "recommendationStatus": "unknown",
+        "credits": null,
+        "prerequisites": null,
+        "corequisites": [],
+        "requirementsStatus": "unresolved",
+        "requirementsText": "לא חולצו תנאי קדם מטבלה זו; נדרשת בדיקה במקור.",
+        "sourceTableIndex": 4,
+        "sourceUrl": "https://w3.braude.ac.il/shnaton-26-27/msc/#section-id-2",
+        "academicYear": "2026-2027",
+        "retrievedAt": "2026-11-05",
+        "verificationStatus": "verified_table_fields_only",
+        "groups": [],
+        "pageTitle": "ביוטכנולוגיה — שנתון תשפ״ז"
+      },
+      {
+        "id": "43206",
+        "name": "CRA",
+        "year": null,
+        "semester": null,
+        "recommendedSemester": null,
+        "recommendationStatus": "unknown",
+        "credits": null,
+        "prerequisites": null,
+        "corequisites": [],
+        "requirementsStatus": "unresolved",
+        "requirementsText": "לא חולצו תנאי קדם מטבלה זו; נדרשת בדיקה במקור.",
+        "sourceTableIndex": 4,
+        "sourceUrl": "https://w3.braude.ac.il/shnaton-26-27/msc/#section-id-2",
+        "academicYear": "2026-2027",
+        "retrievedAt": "2026-11-05",
+        "verificationStatus": "verified_table_fields_only",
+        "groups": [],
+        "pageTitle": "ביוטכנולוגיה — שנתון תשפ״ז"
+      },
+      {
+        "id": "41010",
+        "name": "כימיה כללית ואנליטית",
+        "year": null,
+        "semester": null,
+        "recommendedSemester": null,
+        "recommendationStatus": "unknown",
+        "credits": null,
+        "prerequisites": null,
+        "corequisites": [],
+        "requirementsStatus": "unresolved",
+        "requirementsText": "לא חולצו תנאי קדם מטבלה זו; נדרשת בדיקה במקור.",
+        "sourceTableIndex": 5,
+        "sourceUrl": "https://w3.braude.ac.il/shnaton-26-27/msc/#section-id-2",
+        "academicYear": "2026-2027",
+        "retrievedAt": "2026-11-05",
+        "verificationStatus": "verified_table_fields_only",
+        "groups": [],
+        "pageTitle": "ביוטכנולוגיה — שנתון תשפ״ז"
+      },
+      {
+        "id": "41020",
+        "name": "כימיה כללית ופיסיקלית",
+        "year": null,
+        "semester": null,
+        "recommendedSemester": null,
+        "recommendationStatus": "unknown",
+        "credits": null,
+        "prerequisites": null,
+        "corequisites": [],
+        "requirementsStatus": "unresolved",
+        "requirementsText": "לא חולצו תנאי קדם מטבלה זו; נדרשת בדיקה במקור.",
+        "sourceTableIndex": 5,
+        "sourceUrl": "https://w3.braude.ac.il/shnaton-26-27/msc/#section-id-2",
+        "academicYear": "2026-2027",
+        "retrievedAt": "2026-11-05",
+        "verificationStatus": "verified_table_fields_only",
+        "groups": [],
+        "pageTitle": "ביוטכנולוגיה — שנתון תשפ״ז"
+      },
+      {
+        "id": "41050",
+        "name": "כימיה אורגנית 1",
+        "year": null,
+        "semester": null,
+        "recommendedSemester": null,
+        "recommendationStatus": "unknown",
+        "credits": null,
+        "prerequisites": null,
+        "corequisites": [],
+        "requirementsStatus": "unresolved",
+        "requirementsText": "לא חולצו תנאי קדם מטבלה זו; נדרשת בדיקה במקור.",
+        "sourceTableIndex": 5,
+        "sourceUrl": "https://w3.braude.ac.il/shnaton-26-27/msc/#section-id-2",
+        "academicYear": "2026-2027",
+        "retrievedAt": "2026-11-05",
+        "verificationStatus": "verified_table_fields_only",
+        "groups": [],
+        "pageTitle": "ביוטכנולוגיה — שנתון תשפ״ז"
+      },
+      {
+        "id": "41060",
+        "name": "כימיה אורגנית 2",
+        "year": null,
+        "semester": null,
+        "recommendedSemester": null,
+        "recommendationStatus": "unknown",
+        "credits": null,
+        "prerequisites": null,
+        "corequisites": [],
+        "requirementsStatus": "unresolved",
+        "requirementsText": "לא חולצו תנאי קדם מטבלה זו; נדרשת בדיקה במקור.",
+        "sourceTableIndex": 5,
+        "sourceUrl": "https://w3.braude.ac.il/shnaton-26-27/msc/#section-id-2",
+        "academicYear": "2026-2027",
+        "retrievedAt": "2026-11-05",
+        "verificationStatus": "verified_table_fields_only",
+        "groups": [],
+        "pageTitle": "ביוטכנולוגיה — שנתון תשפ״ז"
+      },
+      {
+        "id": "51701",
+        "name": "מבוא להסתברות וסטטיסטיקה",
+        "year": null,
+        "semester": null,
+        "recommendedSemester": null,
+        "recommendationStatus": "unknown",
+        "credits": null,
+        "prerequisites": null,
+        "corequisites": [],
+        "requirementsStatus": "unresolved",
+        "requirementsText": "לא חולצו תנאי קדם מטבלה זו; נדרשת בדיקה במקור.",
+        "sourceTableIndex": 5,
+        "sourceUrl": "https://w3.braude.ac.il/shnaton-26-27/msc/#section-id-2",
+        "academicYear": "2026-2027",
+        "retrievedAt": "2026-11-05",
+        "verificationStatus": "verified_table_fields_only",
+        "groups": [],
+        "pageTitle": "ביוטכנולוגיה — שנתון תשפ״ז"
+      },
+      {
+        "id": "41041",
+        "name": "תרמודינמיקה וקינטיקה (רק לסטודנטים שייקחו כקורס בחירה את נושאים נבחרים בפיתוח ביוראקטורים)",
+        "year": null,
+        "semester": null,
+        "recommendedSemester": null,
+        "recommendationStatus": "unknown",
+        "credits": null,
+        "prerequisites": null,
+        "corequisites": [],
+        "requirementsStatus": "unresolved",
+        "requirementsText": "לא חולצו תנאי קדם מטבלה זו; נדרשת בדיקה במקור.",
+        "sourceTableIndex": 5,
+        "sourceUrl": "https://w3.braude.ac.il/shnaton-26-27/msc/#section-id-2",
+        "academicYear": "2026-2027",
+        "retrievedAt": "2026-11-05",
+        "verificationStatus": "verified_table_fields_only",
+        "groups": [],
+        "pageTitle": "ביוטכנולוגיה — שנתון תשפ״ז"
+      },
+      {
+        "id": "11136",
+        "name": "משוואות דיפרנציאליות רגילות וחלקיות",
+        "year": null,
+        "semester": null,
+        "recommendedSemester": null,
+        "recommendationStatus": "unknown",
+        "credits": null,
+        "prerequisites": null,
+        "corequisites": [],
+        "requirementsStatus": "unresolved",
+        "requirementsText": "לא חולצו תנאי קדם מטבלה זו; נדרשת בדיקה במקור.",
+        "sourceTableIndex": 5,
+        "sourceUrl": "https://w3.braude.ac.il/shnaton-26-27/msc/#section-id-2",
+        "academicYear": "2026-2027",
+        "retrievedAt": "2026-11-05",
+        "verificationStatus": "verified_table_fields_only",
+        "groups": [],
+        "pageTitle": "ביוטכנולוגיה — שנתון תשפ״ז"
+      },
+      {
+        "id": "41225",
+        "name": "מיקרוביולוגיה",
+        "year": null,
+        "semester": null,
+        "recommendedSemester": null,
+        "recommendationStatus": "unknown",
+        "credits": null,
+        "prerequisites": null,
+        "corequisites": [],
+        "requirementsStatus": "unresolved",
+        "requirementsText": "לא חולצו תנאי קדם מטבלה זו; נדרשת בדיקה במקור.",
+        "sourceTableIndex": 5,
+        "sourceUrl": "https://w3.braude.ac.il/shnaton-26-27/msc/#section-id-2",
+        "academicYear": "2026-2027",
+        "retrievedAt": "2026-11-05",
+        "verificationStatus": "verified_table_fields_only",
+        "groups": [],
+        "pageTitle": "ביוטכנולוגיה — שנתון תשפ״ז"
+      },
+      {
+        "id": "41113",
+        "name": "ביולוגיה של התא",
+        "year": null,
+        "semester": null,
+        "recommendedSemester": null,
+        "recommendationStatus": "unknown",
+        "credits": null,
+        "prerequisites": null,
+        "corequisites": [],
+        "requirementsStatus": "unresolved",
+        "requirementsText": "לא חולצו תנאי קדם מטבלה זו; נדרשת בדיקה במקור.",
+        "sourceTableIndex": 5,
+        "sourceUrl": "https://w3.braude.ac.il/shnaton-26-27/msc/#section-id-2",
+        "academicYear": "2026-2027",
+        "retrievedAt": "2026-11-05",
+        "verificationStatus": "verified_table_fields_only",
+        "groups": [],
+        "pageTitle": "ביוטכנולוגיה — שנתון תשפ״ז"
+      },
+      {
+        "id": "41150",
+        "name": "גנטיקה",
+        "year": null,
+        "semester": null,
+        "recommendedSemester": null,
+        "recommendationStatus": "unknown",
+        "credits": null,
+        "prerequisites": null,
+        "corequisites": [],
+        "requirementsStatus": "unresolved",
+        "requirementsText": "לא חולצו תנאי קדם מטבלה זו; נדרשת בדיקה במקור.",
+        "sourceTableIndex": 6,
+        "sourceUrl": "https://w3.braude.ac.il/shnaton-26-27/msc/#section-id-2",
+        "academicYear": "2026-2027",
+        "retrievedAt": "2026-11-05",
+        "verificationStatus": "verified_table_fields_only",
+        "groups": [],
+        "pageTitle": "ביוטכנולוגיה — שנתון תשפ״ז"
+      },
+      {
+        "id": "41161",
+        "name": "ביולוגיה מולקולרית ומבוא להנדסה גנטית",
+        "year": null,
+        "semester": null,
+        "recommendedSemester": null,
+        "recommendationStatus": "unknown",
+        "credits": null,
+        "prerequisites": null,
+        "corequisites": [],
+        "requirementsStatus": "unresolved",
+        "requirementsText": "לא חולצו תנאי קדם מטבלה זו; נדרשת בדיקה במקור.",
+        "sourceTableIndex": 6,
+        "sourceUrl": "https://w3.braude.ac.il/shnaton-26-27/msc/#section-id-2",
+        "academicYear": "2026-2027",
+        "retrievedAt": "2026-11-05",
+        "verificationStatus": "verified_table_fields_only",
+        "groups": [],
+        "pageTitle": "ביוטכנולוגיה — שנתון תשפ״ז"
+      },
+      {
+        "id": "41162",
+        "name": "מעבדה בביולוגיה מולקולרית*",
+        "year": null,
+        "semester": null,
+        "recommendedSemester": null,
+        "recommendationStatus": "unknown",
+        "credits": null,
+        "prerequisites": null,
+        "corequisites": [],
+        "requirementsStatus": "unresolved",
+        "requirementsText": "לא חולצו תנאי קדם מטבלה זו; נדרשת בדיקה במקור.",
+        "sourceTableIndex": 6,
+        "sourceUrl": "https://w3.braude.ac.il/shnaton-26-27/msc/#section-id-2",
+        "academicYear": "2026-2027",
+        "retrievedAt": "2026-11-05",
+        "verificationStatus": "verified_table_fields_only",
+        "groups": [],
+        "pageTitle": "ביוטכנולוגיה — שנתון תשפ״ז"
+      },
+      {
+        "id": "41305",
+        "name": "ביוכימיה",
+        "year": null,
+        "semester": null,
+        "recommendedSemester": null,
+        "recommendationStatus": "unknown",
+        "credits": null,
+        "prerequisites": null,
+        "corequisites": [],
+        "requirementsStatus": "unresolved",
+        "requirementsText": "לא חולצו תנאי קדם מטבלה זו; נדרשת בדיקה במקור.",
+        "sourceTableIndex": 7,
+        "sourceUrl": "https://w3.braude.ac.il/shnaton-26-27/msc/#section-id-2",
+        "academicYear": "2026-2027",
+        "retrievedAt": "2026-11-05",
+        "verificationStatus": "verified_table_fields_only",
+        "groups": [],
+        "pageTitle": "ביוטכנולוגיה — שנתון תשפ״ז"
+      },
+      {
+        "id": "41335",
+        "name": "מטבוליזם ואנזימולוגיה",
+        "year": null,
+        "semester": null,
+        "recommendedSemester": null,
+        "recommendationStatus": "unknown",
+        "credits": null,
+        "prerequisites": null,
+        "corequisites": [],
+        "requirementsStatus": "unresolved",
+        "requirementsText": "לא חולצו תנאי קדם מטבלה זו; נדרשת בדיקה במקור.",
+        "sourceTableIndex": 7,
+        "sourceUrl": "https://w3.braude.ac.il/shnaton-26-27/msc/#section-id-2",
+        "academicYear": "2026-2027",
+        "retrievedAt": "2026-11-05",
+        "verificationStatus": "verified_table_fields_only",
+        "groups": [],
+        "pageTitle": "ביוטכנולוגיה — שנתון תשפ״ז"
+      },
+      {
+        "id": "41180",
+        "name": "אימונולוגיה",
+        "year": null,
+        "semester": null,
+        "recommendedSemester": null,
+        "recommendationStatus": "unknown",
+        "credits": null,
+        "prerequisites": null,
+        "corequisites": [],
+        "requirementsStatus": "unresolved",
+        "requirementsText": "לא חולצו תנאי קדם מטבלה זו; נדרשת בדיקה במקור.",
+        "sourceTableIndex": 7,
+        "sourceUrl": "https://w3.braude.ac.il/shnaton-26-27/msc/#section-id-2",
+        "academicYear": "2026-2027",
+        "retrievedAt": "2026-11-05",
+        "verificationStatus": "verified_table_fields_only",
+        "groups": [],
+        "pageTitle": "ביוטכנולוגיה — שנתון תשפ״ז"
+      },
+      {
+        "id": "51728",
+        "name": "הבטחת איכות",
+        "year": null,
+        "semester": null,
+        "recommendedSemester": null,
+        "recommendationStatus": "unknown",
+        "credits": null,
+        "prerequisites": null,
+        "corequisites": [],
+        "requirementsStatus": "unresolved",
+        "requirementsText": "לא חולצו תנאי קדם מטבלה זו; נדרשת בדיקה במקור.",
+        "sourceTableIndex": 7,
+        "sourceUrl": "https://w3.braude.ac.il/shnaton-26-27/msc/#section-id-2",
+        "academicYear": "2026-2027",
+        "retrievedAt": "2026-11-05",
+        "verificationStatus": "verified_table_fields_only",
+        "groups": [],
+        "pageTitle": "ביוטכנולוגיה — שנתון תשפ״ז"
+      },
+      {
+        "id": "51605",
+        "name": "מבוא לכלכלה למהנדסים",
+        "year": null,
+        "semester": null,
+        "recommendedSemester": null,
+        "recommendationStatus": "unknown",
+        "credits": null,
+        "prerequisites": null,
+        "corequisites": [],
+        "requirementsStatus": "unresolved",
+        "requirementsText": "לא חולצו תנאי קדם מטבלה זו; נדרשת בדיקה במקור.",
+        "sourceTableIndex": 7,
+        "sourceUrl": "https://w3.braude.ac.il/shnaton-26-27/msc/#section-id-2",
+        "academicYear": "2026-2027",
+        "retrievedAt": "2026-11-05",
+        "verificationStatus": "verified_table_fields_only",
+        "groups": [],
+        "pageTitle": "ביוטכנולוגיה — שנתון תשפ״ז"
+      },
+      {
+        "id": "11058",
+        "name": "(43001) אנגלית טכנית לביוטכנולוגיה בציון 70**",
+        "year": null,
+        "semester": null,
+        "recommendedSemester": null,
+        "recommendationStatus": "unknown",
+        "credits": null,
+        "prerequisites": null,
+        "corequisites": [],
+        "requirementsStatus": "unresolved",
+        "requirementsText": "לא חולצו תנאי קדם מטבלה זו; נדרשת בדיקה במקור.",
+        "sourceTableIndex": 8,
+        "sourceUrl": "https://w3.braude.ac.il/shnaton-26-27/msc/#section-id-2",
+        "academicYear": "2026-2027",
+        "retrievedAt": "2026-11-05",
+        "verificationStatus": "verified_table_fields_only",
+        "groups": [],
+        "pageTitle": "ביוטכנולוגיה — שנתון תשפ״ז"
+      },
+      {
+        "id": "43306",
+        "name": "כלכלת מוצרים ביוטכנולוגיים",
+        "year": null,
+        "semester": null,
+        "recommendedSemester": null,
+        "recommendationStatus": "unknown",
+        "credits": 2.0,
+        "prerequisites": null,
+        "corequisites": [],
+        "requirementsStatus": "unresolved",
+        "requirementsText": "לא חולצו תנאי קדם מטבלה זו; נדרשת בדיקה במקור.",
+        "sourceTableIndex": 9,
+        "sourceUrl": "https://w3.braude.ac.il/shnaton-26-27/msc/#section-id-2",
+        "academicYear": "2026-2027",
+        "retrievedAt": "2026-11-05",
+        "verificationStatus": "verified_table_fields_only",
+        "groups": [],
+        "pageTitle": "ביוטכנולוגיה — שנתון תשפ״ז"
+      },
+      {
+        "id": "43502",
+        "name": "פרמוקוקנטיקה ופרמוקודינמיקה",
+        "year": null,
+        "semester": null,
+        "recommendedSemester": null,
+        "recommendationStatus": "unknown",
+        "credits": 3.0,
+        "prerequisites": null,
+        "corequisites": [],
+        "requirementsStatus": "unresolved",
+        "requirementsText": "לא חולצו תנאי קדם מטבלה זו; נדרשת בדיקה במקור.",
+        "sourceTableIndex": 9,
+        "sourceUrl": "https://w3.braude.ac.il/shnaton-26-27/msc/#section-id-2",
+        "academicYear": "2026-2027",
+        "retrievedAt": "2026-11-05",
+        "verificationStatus": "verified_table_fields_only",
+        "groups": [],
+        "pageTitle": "ביוטכנולוגיה — שנתון תשפ״ז"
+      },
+      {
+        "id": "43404",
+        "name": "עקרונות פיתוח מוצרים ביוטכנולוגיים",
+        "year": null,
+        "semester": null,
+        "recommendedSemester": null,
+        "recommendationStatus": "unknown",
+        "credits": 3.5,
+        "prerequisites": null,
+        "corequisites": [],
+        "requirementsStatus": "unresolved",
+        "requirementsText": "לא חולצו תנאי קדם מטבלה זו; נדרשת בדיקה במקור.",
+        "sourceTableIndex": 9,
+        "sourceUrl": "https://w3.braude.ac.il/shnaton-26-27/msc/#section-id-2",
+        "academicYear": "2026-2027",
+        "retrievedAt": "2026-11-05",
+        "verificationStatus": "verified_table_fields_only",
+        "groups": [],
+        "pageTitle": "ביוטכנולוגיה — שנתון תשפ״ז"
+      },
+      {
+        "id": "43402",
+        "name": "אפידמיולוגיה",
+        "year": null,
+        "semester": null,
+        "recommendedSemester": null,
+        "recommendationStatus": "unknown",
+        "credits": 3.0,
+        "prerequisites": null,
+        "corequisites": [],
+        "requirementsStatus": "unresolved",
+        "requirementsText": "לא חולצו תנאי קדם מטבלה זו; נדרשת בדיקה במקור.",
+        "sourceTableIndex": 9,
+        "sourceUrl": "https://w3.braude.ac.il/shnaton-26-27/msc/#section-id-2",
+        "academicYear": "2026-2027",
+        "retrievedAt": "2026-11-05",
+        "verificationStatus": "verified_table_fields_only",
+        "groups": [],
+        "pageTitle": "ביוטכנולוגיה — שנתון תשפ״ז"
+      },
+      {
+        "id": "43109",
+        "name": "דיאגנוסטיקה מולקולארית",
+        "year": null,
+        "semester": null,
+        "recommendedSemester": null,
+        "recommendationStatus": "unknown",
+        "credits": 2.0,
+        "prerequisites": null,
+        "corequisites": [],
+        "requirementsStatus": "unresolved",
+        "requirementsText": "לא חולצו תנאי קדם מטבלה זו; נדרשת בדיקה במקור.",
+        "sourceTableIndex": 9,
+        "sourceUrl": "https://w3.braude.ac.il/shnaton-26-27/msc/#section-id-2",
+        "academicYear": "2026-2027",
+        "retrievedAt": "2026-11-05",
+        "verificationStatus": "verified_table_fields_only",
+        "groups": [],
+        "pageTitle": "ביוטכנולוגיה — שנתון תשפ״ז"
+      },
+      {
+        "id": "43304",
+        "name": "ניהול ותפעול תהליך האספקה",
+        "year": null,
+        "semester": null,
+        "recommendedSemester": null,
+        "recommendationStatus": "unknown",
+        "credits": 2.0,
+        "prerequisites": null,
+        "corequisites": [],
+        "requirementsStatus": "unresolved",
+        "requirementsText": "לא חולצו תנאי קדם מטבלה זו; נדרשת בדיקה במקור.",
+        "sourceTableIndex": 9,
+        "sourceUrl": "https://w3.braude.ac.il/shnaton-26-27/msc/#section-id-2",
+        "academicYear": "2026-2027",
+        "retrievedAt": "2026-11-05",
+        "verificationStatus": "verified_table_fields_only",
+        "groups": [],
+        "pageTitle": "ביוטכנולוגיה — שנתון תשפ״ז"
+      },
+      {
+        "id": "43102",
+        "name": "ביוטכנולוגיה וסביבה",
+        "year": null,
+        "semester": null,
+        "recommendedSemester": null,
+        "recommendationStatus": "unknown",
+        "credits": 2.0,
+        "prerequisites": null,
+        "corequisites": [],
+        "requirementsStatus": "unresolved",
+        "requirementsText": "לא חולצו תנאי קדם מטבלה זו; נדרשת בדיקה במקור.",
+        "sourceTableIndex": 9,
+        "sourceUrl": "https://w3.braude.ac.il/shnaton-26-27/msc/#section-id-2",
+        "academicYear": "2026-2027",
+        "retrievedAt": "2026-11-05",
+        "verificationStatus": "verified_table_fields_only",
+        "groups": [],
+        "pageTitle": "ביוטכנולוגיה — שנתון תשפ״ז"
+      },
+      {
+        "id": "43405",
+        "name": "תקינה תכנון וניהול ניסויים קליניים",
+        "year": null,
+        "semester": null,
+        "recommendedSemester": null,
+        "recommendationStatus": "unknown",
+        "credits": 3.0,
+        "prerequisites": null,
+        "corequisites": [],
+        "requirementsStatus": "unresolved",
+        "requirementsText": "לא חולצו תנאי קדם מטבלה זו; נדרשת בדיקה במקור.",
+        "sourceTableIndex": 9,
+        "sourceUrl": "https://w3.braude.ac.il/shnaton-26-27/msc/#section-id-2",
+        "academicYear": "2026-2027",
+        "retrievedAt": "2026-11-05",
+        "verificationStatus": "verified_table_fields_only",
+        "groups": [],
+        "pageTitle": "ביוטכנולוגיה — שנתון תשפ״ז"
+      },
+      {
+        "id": "43307",
+        "name": "שיווק מוצרים ביוטכנולוגיים",
+        "year": null,
+        "semester": null,
+        "recommendedSemester": null,
+        "recommendationStatus": "unknown",
+        "credits": 3.0,
+        "prerequisites": null,
+        "corequisites": [],
+        "requirementsStatus": "unresolved",
+        "requirementsText": "לא חולצו תנאי קדם מטבלה זו; נדרשת בדיקה במקור.",
+        "sourceTableIndex": 9,
+        "sourceUrl": "https://w3.braude.ac.il/shnaton-26-27/msc/#section-id-2",
+        "academicYear": "2026-2027",
+        "retrievedAt": "2026-11-05",
+        "verificationStatus": "verified_table_fields_only",
+        "groups": [],
+        "pageTitle": "ביוטכנולוגיה — שנתון תשפ״ז"
+      }
+    ],
+    "notice": "נבדקו 41 רשומות מהטבלאות במקור. אומתו מזהים, שמות ונ״ז כשהם מצוינים. דרישות קדם וקורסים צמודים דורשים בדיקה ידנית. לא סווגו קורסי חובה, בחירה והשלמה ולא חולצה המלצה לפי סמסטר לתואר שני."
+  },
+  "knowledge": {
+    "schemaVersion": 1,
+    "categories": [
+      {
+        "id": "program-msc-bio",
+        "title": "ביוטכנולוגיה · תואר שני",
+        "subcategories": [
+          {
+            "id": "overview",
+            "title": "מידע על התכנית וכיסוי הנתונים",
+            "entries": [
+              {
+                "id": "about-msc-bio",
+                "question": "איפה מוצאים מידע רשמי על ביוטכנולוגיה (תואר שני)?",
+                "answer": "התכנית מופיעה ברשימת התארים באתר המכללה. בבדיקה התקבלה מעמוד התכנית תגובת HTTP 503; הופעתה ברשימת התארים אומתה באתר הראשי. במאגר שנת הכניסה מופיעות 41 רשומות קורסים מהמקור. רמת האימות של הדרישות והמלצות הסמסטר מפורטת בנפרד.",
+                "keywords": [
+                  "ביוטכנולוגיה",
+                  "msc",
+                  "תואר",
+                  "תכנית"
+                ],
+                "sourceIds": [
+                  "program-msc-bio",
+                  "home"
+                ],
+                "academicYear": "2026-2027",
+                "retrievedAt": "2026-11-05",
+                "verificationStatus": "verified"
+              },
+              {
+                "id": "curriculum-location-msc-bio",
+                "question": "איפה נמצא שנתון ביוטכנולוגיה לשנת 2026–2027?",
+                "answer": "עמוד השנתון הרשמי לתכנית נפתח בהצלחה. הקישור מצורף. יש לקרוא את תנאי המסלול וההערות במקור; זמינות עמוד אינה הוכחה שכל נתוניו חולצו למתכנן.",
+                "keywords": [
+                  "ביוטכנולוגיה",
+                  "שנתון",
+                  "תכנית",
+                  "2026",
+                  "2027"
+                ],
+                "sourceIds": [
+                  "curriculum-msc-bio"
+                ],
+                "academicYear": "2026-2027",
+                "retrievedAt": "2026-11-05",
+                "verificationStatus": "verified"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "msc-bio-courses",
+        "title": "ביוטכנולוגיה — רשומות קורסים",
+        "subcategories": [
+          {
+            "id": "table-facts",
+            "title": "פרטי טבלאות מקור; לא אישור רישום",
+            "entries": [
+              {
+                "id": "msc-bio-course-43101",
+                "question": "מה ידוע על תקינה ופיתוח מוצרים ביוטכנולוגיים ורפואיים (43101)?",
+                "answer": "הרשומה 43101 — תקינה ופיתוח מוצרים ביוטכנולוגיים ורפואיים מופיעה בטבלאות המקור של שנתון תשפ״ז. לא נקבע ערך נ״ז מספרי חד־משמעי. לא הושלם אימות תנאי הקדם והקורסים הצמודים, ולכן אין כאן אישור לקחת את הקורס. הטבלאות עשויות לכלול חובה, בחירה או השלמות; הסיווג לא אומת.",
+                "keywords": [
+                  "43101",
+                  "תקינה ופיתוח מוצרים ביוטכנולוגיים ורפואיים"
+                ],
+                "sourceIds": [
+                  "curriculum-msc-bio"
+                ],
+                "academicYear": "2026-2027",
+                "retrievedAt": "2026-11-05",
+                "verificationStatus": "verified"
+              },
+              {
+                "id": "msc-bio-course-43104",
+                "question": "מה ידוע על טכנולוגיות חלבונים ופפטידים (43104)?",
+                "answer": "הרשומה 43104 — טכנולוגיות חלבונים ופפטידים מופיעה בטבלאות המקור של שנתון תשפ״ז. לא נקבע ערך נ״ז מספרי חד־משמעי. לא הושלם אימות תנאי הקדם והקורסים הצמודים, ולכן אין כאן אישור לקחת את הקורס. הטבלאות עשויות לכלול חובה, בחירה או השלמות; הסיווג לא אומת.",
+                "keywords": [
+                  "43104",
+                  "טכנולוגיות חלבונים ופפטידים"
+                ],
+                "sourceIds": [
+                  "curriculum-msc-bio"
+                ],
+                "academicYear": "2026-2027",
+                "retrievedAt": "2026-11-05",
+                "verificationStatus": "verified"
+              },
+              {
+                "id": "msc-bio-course-43106",
+                "question": "מה ידוע על תכנון ופתוח תרופות (43106)?",
+                "answer": "הרשומה 43106 — תכנון ופתוח תרופות מופיעה בטבלאות המקור של שנתון תשפ״ז. לא נקבע ערך נ״ז מספרי חד־משמעי. לא הושלם אימות תנאי הקדם והקורסים הצמודים, ולכן אין כאן אישור לקחת את הקורס. הטבלאות עשויות לכלול חובה, בחירה או השלמות; הסיווג לא אומת.",
+                "keywords": [
+                  "43106",
+                  "תכנון ופתוח תרופות"
+                ],
+                "sourceIds": [
+                  "curriculum-msc-bio"
+                ],
+                "academicYear": "2026-2027",
+                "retrievedAt": "2026-11-05",
+                "verificationStatus": "verified"
+              },
+              {
+                "id": "msc-bio-course-43501",
+                "question": "מה ידוע על כתיבה ותקשורת מדעית ועסקית באנגלית (43501)?",
+                "answer": "הרשומה 43501 — כתיבה ותקשורת מדעית ועסקית באנגלית מופיעה בטבלאות המקור של שנתון תשפ״ז. לא נקבע ערך נ״ז מספרי חד־משמעי. לא הושלם אימות תנאי הקדם והקורסים הצמודים, ולכן אין כאן אישור לקחת את הקורס. הטבלאות עשויות לכלול חובה, בחירה או השלמות; הסיווג לא אומת.",
+                "keywords": [
+                  "43501",
+                  "כתיבה ותקשורת מדעית ועסקית באנגלית"
+                ],
+                "sourceIds": [
+                  "curriculum-msc-bio"
+                ],
+                "academicYear": "2026-2027",
+                "retrievedAt": "2026-11-05",
+                "verificationStatus": "verified"
+              },
+              {
+                "id": "msc-bio-course-43208",
+                "question": "מה ידוע על פרויקט סיום 1 (43208)?",
+                "answer": "הרשומה 43208 — פרויקט סיום 1 מופיעה בטבלאות המקור של שנתון תשפ״ז. לא נקבע ערך נ״ז מספרי חד־משמעי. לא הושלם אימות תנאי הקדם והקורסים הצמודים, ולכן אין כאן אישור לקחת את הקורס. הטבלאות עשויות לכלול חובה, בחירה או השלמות; הסיווג לא אומת.",
+                "keywords": [
+                  "43208",
+                  "פרויקט סיום 1"
+                ],
+                "sourceIds": [
+                  "curriculum-msc-bio"
+                ],
+                "academicYear": "2026-2027",
+                "retrievedAt": "2026-11-05",
+                "verificationStatus": "verified"
+              },
+              {
+                "id": "msc-bio-course-43103",
+                "question": "מה ידוע על הנדסה גנטית מתקדמת (43103)?",
+                "answer": "הרשומה 43103 — הנדסה גנטית מתקדמת מופיעה בטבלאות המקור של שנתון תשפ״ז. לא נקבע ערך נ״ז מספרי חד־משמעי. לא הושלם אימות תנאי הקדם והקורסים הצמודים, ולכן אין כאן אישור לקחת את הקורס. הטבלאות עשויות לכלול חובה, בחירה או השלמות; הסיווג לא אומת.",
+                "keywords": [
+                  "43103",
+                  "הנדסה גנטית מתקדמת"
+                ],
+                "sourceIds": [
+                  "curriculum-msc-bio"
+                ],
+                "academicYear": "2026-2027",
+                "retrievedAt": "2026-11-05",
+                "verificationStatus": "verified"
+              },
+              {
+                "id": "msc-bio-course-43113",
+                "question": "מה ידוע על מעבדה בהנדסה גנטית מתקדמת (43113)?",
+                "answer": "הרשומה 43113 — מעבדה בהנדסה גנטית מתקדמת מופיעה בטבלאות המקור של שנתון תשפ״ז. לא נקבע ערך נ״ז מספרי חד־משמעי. לא הושלם אימות תנאי הקדם והקורסים הצמודים, ולכן אין כאן אישור לקחת את הקורס. הטבלאות עשויות לכלול חובה, בחירה או השלמות; הסיווג לא אומת.",
+                "keywords": [
+                  "43113",
+                  "מעבדה בהנדסה גנטית מתקדמת"
+                ],
+                "sourceIds": [
+                  "curriculum-msc-bio"
+                ],
+                "academicYear": "2026-2027",
+                "retrievedAt": "2026-11-05",
+                "verificationStatus": "verified"
+              },
+              {
+                "id": "msc-bio-course-43209",
+                "question": "מה ידוע על פרויקט סיום 2 (43209)?",
+                "answer": "הרשומה 43209 — פרויקט סיום 2 מופיעה בטבלאות המקור של שנתון תשפ״ז. לא נקבע ערך נ״ז מספרי חד־משמעי. לא הושלם אימות תנאי הקדם והקורסים הצמודים, ולכן אין כאן אישור לקחת את הקורס. הטבלאות עשויות לכלול חובה, בחירה או השלמות; הסיווג לא אומת.",
+                "keywords": [
+                  "43209",
+                  "פרויקט סיום 2"
+                ],
+                "sourceIds": [
+                  "curriculum-msc-bio"
+                ],
+                "academicYear": "2026-2027",
+                "retrievedAt": "2026-11-05",
+                "verificationStatus": "verified"
+              },
+              {
+                "id": "msc-bio-course-43114",
+                "question": "מה ידוע על מעבדה לטכנולוגיות תאים ורקמות (43114)?",
+                "answer": "הרשומה 43114 — מעבדה לטכנולוגיות תאים ורקמות מופיעה בטבלאות המקור של שנתון תשפ״ז. לא נקבע ערך נ״ז מספרי חד־משמעי. לא הושלם אימות תנאי הקדם והקורסים הצמודים, ולכן אין כאן אישור לקחת את הקורס. הטבלאות עשויות לכלול חובה, בחירה או השלמות; הסיווג לא אומת.",
+                "keywords": [
+                  "43114",
+                  "מעבדה לטכנולוגיות תאים ורקמות"
+                ],
+                "sourceIds": [
+                  "curriculum-msc-bio"
+                ],
+                "academicYear": "2026-2027",
+                "retrievedAt": "2026-11-05",
+                "verificationStatus": "verified"
+              },
+              {
+                "id": "msc-bio-course-43105",
+                "question": "מה ידוע על טכנולוגיות תאים ורקמות (43105)?",
+                "answer": "הרשומה 43105 — טכנולוגיות תאים ורקמות מופיעה בטבלאות המקור של שנתון תשפ״ז. לא נקבע ערך נ״ז מספרי חד־משמעי. לא הושלם אימות תנאי הקדם והקורסים הצמודים, ולכן אין כאן אישור לקחת את הקורס. הטבלאות עשויות לכלול חובה, בחירה או השלמות; הסיווג לא אומת.",
+                "keywords": [
+                  "43105",
+                  "טכנולוגיות תאים ורקמות"
+                ],
+                "sourceIds": [
+                  "curriculum-msc-bio"
+                ],
+                "academicYear": "2026-2027",
+                "retrievedAt": "2026-11-05",
+                "verificationStatus": "verified"
+              },
+              {
+                "id": "msc-bio-course-43203",
+                "question": "מה ידוע על פטנטים בביוטכנולוגיה (43203)?",
+                "answer": "הרשומה 43203 — פטנטים בביוטכנולוגיה מופיעה בטבלאות המקור של שנתון תשפ״ז. לא נקבע ערך נ״ז מספרי חד־משמעי. לא הושלם אימות תנאי הקדם והקורסים הצמודים, ולכן אין כאן אישור לקחת את הקורס. הטבלאות עשויות לכלול חובה, בחירה או השלמות; הסיווג לא אומת.",
+                "keywords": [
+                  "43203",
+                  "פטנטים בביוטכנולוגיה"
+                ],
+                "sourceIds": [
+                  "curriculum-msc-bio"
+                ],
+                "academicYear": "2026-2027",
+                "retrievedAt": "2026-11-05",
+                "verificationStatus": "verified"
+              },
+              {
+                "id": "msc-bio-course-43201",
+                "question": "מה ידוע על ביואתיקה, חברה ומשפט בביוטכנולוגיה (43201)?",
+                "answer": "הרשומה 43201 — ביואתיקה, חברה ומשפט בביוטכנולוגיה מופיעה בטבלאות המקור של שנתון תשפ״ז. לא נקבע ערך נ״ז מספרי חד־משמעי. לא הושלם אימות תנאי הקדם והקורסים הצמודים, ולכן אין כאן אישור לקחת את הקורס. הטבלאות עשויות לכלול חובה, בחירה או השלמות; הסיווג לא אומת.",
+                "keywords": [
+                  "43201",
+                  "ביואתיקה, חברה ומשפט בביוטכנולוגיה"
+                ],
+                "sourceIds": [
+                  "curriculum-msc-bio"
+                ],
+                "academicYear": "2026-2027",
+                "retrievedAt": "2026-11-05",
+                "verificationStatus": "verified"
+              },
+              {
+                "id": "msc-bio-course-43202",
+                "question": "מה ידוע על מידענות ומידע בביוטכנולוגיה (43202)?",
+                "answer": "הרשומה 43202 — מידענות ומידע בביוטכנולוגיה מופיעה בטבלאות המקור של שנתון תשפ״ז. לא נקבע ערך נ״ז מספרי חד־משמעי. לא הושלם אימות תנאי הקדם והקורסים הצמודים, ולכן אין כאן אישור לקחת את הקורס. הטבלאות עשויות לכלול חובה, בחירה או השלמות; הסיווג לא אומת.",
+                "keywords": [
+                  "43202",
+                  "מידענות ומידע בביוטכנולוגיה"
+                ],
+                "sourceIds": [
+                  "curriculum-msc-bio"
+                ],
+                "academicYear": "2026-2027",
+                "retrievedAt": "2026-11-05",
+                "verificationStatus": "verified"
+              },
+              {
+                "id": "msc-bio-course-43206",
+                "question": "מה ידוע על CRA (43206)?",
+                "answer": "הרשומה 43206 — CRA מופיעה בטבלאות המקור של שנתון תשפ״ז. לא נקבע ערך נ״ז מספרי חד־משמעי. לא הושלם אימות תנאי הקדם והקורסים הצמודים, ולכן אין כאן אישור לקחת את הקורס. הטבלאות עשויות לכלול חובה, בחירה או השלמות; הסיווג לא אומת.",
+                "keywords": [
+                  "43206",
+                  "CRA"
+                ],
+                "sourceIds": [
+                  "curriculum-msc-bio"
+                ],
+                "academicYear": "2026-2027",
+                "retrievedAt": "2026-11-05",
+                "verificationStatus": "verified"
+              },
+              {
+                "id": "msc-bio-course-41010",
+                "question": "מה ידוע על כימיה כללית ואנליטית (41010)?",
+                "answer": "הרשומה 41010 — כימיה כללית ואנליטית מופיעה בטבלאות המקור של שנתון תשפ״ז. לא נקבע ערך נ״ז מספרי חד־משמעי. לא הושלם אימות תנאי הקדם והקורסים הצמודים, ולכן אין כאן אישור לקחת את הקורס. הטבלאות עשויות לכלול חובה, בחירה או השלמות; הסיווג לא אומת.",
+                "keywords": [
+                  "41010",
+                  "כימיה כללית ואנליטית"
+                ],
+                "sourceIds": [
+                  "curriculum-msc-bio"
+                ],
+                "academicYear": "2026-2027",
+                "retrievedAt": "2026-11-05",
+                "verificationStatus": "verified"
+              },
+              {
+                "id": "msc-bio-course-41020",
+                "question": "מה ידוע על כימיה כללית ופיסיקלית (41020)?",
+                "answer": "הרשומה 41020 — כימיה כללית ופיסיקלית מופיעה בטבלאות המקור של שנתון תשפ״ז. לא נקבע ערך נ״ז מספרי חד־משמעי. לא הושלם אימות תנאי הקדם והקורסים הצמודים, ולכן אין כאן אישור לקחת את הקורס. הטבלאות עשויות לכלול חובה, בחירה או השלמות; הסיווג לא אומת.",
+                "keywords": [
+                  "41020",
+                  "כימיה כללית ופיסיקלית"
+                ],
+                "sourceIds": [
+                  "curriculum-msc-bio"
+                ],
+                "academicYear": "2026-2027",
+                "retrievedAt": "2026-11-05",
+                "verificationStatus": "verified"
+              },
+              {
+                "id": "msc-bio-course-41050",
+                "question": "מה ידוע על כימיה אורגנית 1 (41050)?",
+                "answer": "הרשומה 41050 — כימיה אורגנית 1 מופיעה בטבלאות המקור של שנתון תשפ״ז. לא נקבע ערך נ״ז מספרי חד־משמעי. לא הושלם אימות תנאי הקדם והקורסים הצמודים, ולכן אין כאן אישור לקחת את הקורס. הטבלאות עשויות לכלול חובה, בחירה או השלמות; הסיווג לא אומת.",
+                "keywords": [
+                  "41050",
+                  "כימיה אורגנית 1"
+                ],
+                "sourceIds": [
+                  "curriculum-msc-bio"
+                ],
+                "academicYear": "2026-2027",
+                "retrievedAt": "2026-11-05",
+                "verificationStatus": "verified"
+              },
+              {
+                "id": "msc-bio-course-41060",
+                "question": "מה ידוע על כימיה אורגנית 2 (41060)?",
+                "answer": "הרשומה 41060 — כימיה אורגנית 2 מופיעה בטבלאות המקור של שנתון תשפ״ז. לא נקבע ערך נ״ז מספרי חד־משמעי. לא הושלם אימות תנאי הקדם והקורסים הצמודים, ולכן אין כאן אישור לקחת את הקורס. הטבלאות עשויות לכלול חובה, בחירה או השלמות; הסיווג לא אומת.",
+                "keywords": [
+                  "41060",
+                  "כימיה אורגנית 2"
+                ],
+                "sourceIds": [
+                  "curriculum-msc-bio"
+                ],
+                "academicYear": "2026-2027",
+                "retrievedAt": "2026-11-05",
+                "verificationStatus": "verified"
+              },
+              {
+                "id": "msc-bio-course-51701",
+                "question": "מה ידוע על מבוא להסתברות וסטטיסטיקה (51701)?",
+                "answer": "הרשומה 51701 — מבוא להסתברות וסטטיסטיקה מופיעה בטבלאות המקור של שנתון תשפ״ז. לא נקבע ערך נ״ז מספרי חד־משמעי. לא הושלם אימות תנאי הקדם והקורסים הצמודים, ולכן אין כאן אישור לקחת את הקורס. הטבלאות עשויות לכלול חובה, בחירה או השלמות; הסיווג לא אומת.",
+                "keywords": [
+                  "51701",
+                  "מבוא להסתברות וסטטיסטיקה"
+                ],
+                "sourceIds": [
+                  "curriculum-msc-bio"
+                ],
+                "academicYear": "2026-2027",
+                "retrievedAt": "2026-11-05",
+                "verificationStatus": "verified"
+              },
+              {
+                "id": "msc-bio-course-41041",
+                "question": "מה ידוע על תרמודינמיקה וקינטיקה (רק לסטודנטים שייקחו כקורס בחירה את נושאים נבחרים בפיתוח ביוראקטורים) (41041)?",
+                "answer": "הרשומה 41041 — תרמודינמיקה וקינטיקה (רק לסטודנטים שייקחו כקורס בחירה את נושאים נבחרים בפיתוח ביוראקטורים) מופיעה בטבלאות המקור של שנתון תשפ״ז. לא נקבע ערך נ״ז מספרי חד־משמעי. לא הושלם אימות תנאי הקדם והקורסים הצמודים, ולכן אין כאן אישור לקחת את הקורס. הטבלאות עשויות לכלול חובה, בחירה או השלמות; הסיווג לא אומת.",
+                "keywords": [
+                  "41041",
+                  "תרמודינמיקה וקינטיקה (רק לסטודנטים שייקחו כקורס בחירה את נושאים נבחרים בפיתוח ביוראקטורים)"
+                ],
+                "sourceIds": [
+                  "curriculum-msc-bio"
+                ],
+                "academicYear": "2026-2027",
+                "retrievedAt": "2026-11-05",
+                "verificationStatus": "verified"
+              },
+              {
+                "id": "msc-bio-course-11136",
+                "question": "מה ידוע על משוואות דיפרנציאליות רגילות וחלקיות (11136)?",
+                "answer": "הרשומה 11136 — משוואות דיפרנציאליות רגילות וחלקיות מופיעה בטבלאות המקור של שנתון תשפ״ז. לא נקבע ערך נ״ז מספרי חד־משמעי. לא הושלם אימות תנאי הקדם והקורסים הצמודים, ולכן אין כאן אישור לקחת את הקורס. הטבלאות עשויות לכלול חובה, בחירה או השלמות; הסיווג לא אומת.",
+                "keywords": [
+                  "11136",
+                  "משוואות דיפרנציאליות רגילות וחלקיות"
+                ],
+                "sourceIds": [
+                  "curriculum-msc-bio"
+                ],
+                "academicYear": "2026-2027",
+                "retrievedAt": "2026-11-05",
+                "verificationStatus": "verified"
+              },
+              {
+                "id": "msc-bio-course-41225",
+                "question": "מה ידוע על מיקרוביולוגיה (41225)?",
+                "answer": "הרשומה 41225 — מיקרוביולוגיה מופיעה בטבלאות המקור של שנתון תשפ״ז. לא נקבע ערך נ״ז מספרי חד־משמעי. לא הושלם אימות תנאי הקדם והקורסים הצמודים, ולכן אין כאן אישור לקחת את הקורס. הטבלאות עשויות לכלול חובה, בחירה או השלמות; הסיווג לא אומת.",
+                "keywords": [
+                  "41225",
+                  "מיקרוביולוגיה"
+                ],
+                "sourceIds": [
+                  "curriculum-msc-bio"
+                ],
+                "academicYear": "2026-2027",
+                "retrievedAt": "2026-11-05",
+                "verificationStatus": "verified"
+              },
+              {
+                "id": "msc-bio-course-41113",
+                "question": "מה ידוע על ביולוגיה של התא (41113)?",
+                "answer": "הרשומה 41113 — ביולוגיה של התא מופיעה בטבלאות המקור של שנתון תשפ״ז. לא נקבע ערך נ״ז מספרי חד־משמעי. לא הושלם אימות תנאי הקדם והקורסים הצמודים, ולכן אין כאן אישור לקחת את הקורס. הטבלאות עשויות לכלול חובה, בחירה או השלמות; הסיווג לא אומת.",
+                "keywords": [
+                  "41113",
+                  "ביולוגיה של התא"
+                ],
+                "sourceIds": [
+                  "curriculum-msc-bio"
+                ],
+                "academicYear": "2026-2027",
+                "retrievedAt": "2026-11-05",
+                "verificationStatus": "verified"
+              },
+              {
+                "id": "msc-bio-course-41150",
+                "question": "מה ידוע על גנטיקה (41150)?",
+                "answer": "הרשומה 41150 — גנטיקה מופיעה בטבלאות המקור של שנתון תשפ״ז. לא נקבע ערך נ״ז מספרי חד־משמעי. לא הושלם אימות תנאי הקדם והקורסים הצמודים, ולכן אין כאן אישור לקחת את הקורס. הטבלאות עשויות לכלול חובה, בחירה או השלמות; הסיווג לא אומת.",
+                "keywords": [
+                  "41150",
+                  "גנטיקה"
+                ],
+                "sourceIds": [
+                  "curriculum-msc-bio"
+                ],
+                "academicYear": "2026-2027",
+                "retrievedAt": "2026-11-05",
+                "verificationStatus": "verified"
+              },
+              {
+                "id": "msc-bio-course-41161",
+                "question": "מה ידוע על ביולוגיה מולקולרית ומבוא להנדסה גנטית (41161)?",
+                "answer": "הרשומה 41161 — ביולוגיה מולקולרית ומבוא להנדסה גנטית מופיעה בטבלאות המקור של שנתון תשפ״ז. לא נקבע ערך נ״ז מספרי חד־משמעי. לא הושלם אימות תנאי הקדם והקורסים הצמודים, ולכן אין כאן אישור לקחת את הקורס. הטבלאות עשויות לכלול חובה, בחירה או השלמות; הסיווג לא אומת.",
+                "keywords": [
+                  "41161",
+                  "ביולוגיה מולקולרית ומבוא להנדסה גנטית"
+                ],
+                "sourceIds": [
+                  "curriculum-msc-bio"
+                ],
+                "academicYear": "2026-2027",
+                "retrievedAt": "2026-11-05",
+                "verificationStatus": "verified"
+              },
+              {
+                "id": "msc-bio-course-41162",
+                "question": "מה ידוע על מעבדה בביולוגיה מולקולרית* (41162)?",
+                "answer": "הרשומה 41162 — מעבדה בביולוגיה מולקולרית* מופיעה בטבלאות המקור של שנתון תשפ״ז. לא נקבע ערך נ״ז מספרי חד־משמעי. לא הושלם אימות תנאי הקדם והקורסים הצמודים, ולכן אין כאן אישור לקחת את הקורס. הטבלאות עשויות לכלול חובה, בחירה או השלמות; הסיווג לא אומת.",
+                "keywords": [
+                  "41162",
+                  "מעבדה בביולוגיה מולקולרית*"
+                ],
+                "sourceIds": [
+                  "curriculum-msc-bio"
+                ],
+                "academicYear": "2026-2027",
+                "retrievedAt": "2026-11-05",
+                "verificationStatus": "verified"
+              },
+              {
+                "id": "msc-bio-course-41305",
+                "question": "מה ידוע על ביוכימיה (41305)?",
+                "answer": "הרשומה 41305 — ביוכימיה מופיעה בטבלאות המקור של שנתון תשפ״ז. לא נקבע ערך נ״ז מספרי חד־משמעי. לא הושלם אימות תנאי הקדם והקורסים הצמודים, ולכן אין כאן אישור לקחת את הקורס. הטבלאות עשויות לכלול חובה, בחירה או השלמות; הסיווג לא אומת.",
+                "keywords": [
+                  "41305",
+                  "ביוכימיה"
+                ],
+                "sourceIds": [
+                  "curriculum-msc-bio"
+                ],
+                "academicYear": "2026-2027",
+                "retrievedAt": "2026-11-05",
+                "verificationStatus": "verified"
+              },
+              {
+                "id": "msc-bio-course-41335",
+                "question": "מה ידוע על מטבוליזם ואנזימולוגיה (41335)?",
+                "answer": "הרשומה 41335 — מטבוליזם ואנזימולוגיה מופיעה בטבלאות המקור של שנתון תשפ״ז. לא נקבע ערך נ״ז מספרי חד־משמעי. לא הושלם אימות תנאי הקדם והקורסים הצמודים, ולכן אין כאן אישור לקחת את הקורס. הטבלאות עשויות לכלול חובה, בחירה או השלמות; הסיווג לא אומת.",
+                "keywords": [
+                  "41335",
+                  "מטבוליזם ואנזימולוגיה"
+                ],
+                "sourceIds": [
+                  "curriculum-msc-bio"
+                ],
+                "academicYear": "2026-2027",
+                "retrievedAt": "2026-11-05",
+                "verificationStatus": "verified"
+              },
+              {
+                "id": "msc-bio-course-41180",
+                "question": "מה ידוע על אימונולוגיה (41180)?",
+                "answer": "הרשומה 41180 — אימונולוגיה מופיעה בטבלאות המקור של שנתון תשפ״ז. לא נקבע ערך נ״ז מספרי חד־משמעי. לא הושלם אימות תנאי הקדם והקורסים הצמודים, ולכן אין כאן אישור לקחת את הקורס. הטבלאות עשויות לכלול חובה, בחירה או השלמות; הסיווג לא אומת.",
+                "keywords": [
+                  "41180",
+                  "אימונולוגיה"
+                ],
+                "sourceIds": [
+                  "curriculum-msc-bio"
+                ],
+                "academicYear": "2026-2027",
+                "retrievedAt": "2026-11-05",
+                "verificationStatus": "verified"
+              },
+              {
+                "id": "msc-bio-course-51728",
+                "question": "מה ידוע על הבטחת איכות (51728)?",
+                "answer": "הרשומה 51728 — הבטחת איכות מופיעה בטבלאות המקור של שנתון תשפ״ז. לא נקבע ערך נ״ז מספרי חד־משמעי. לא הושלם אימות תנאי הקדם והקורסים הצמודים, ולכן אין כאן אישור לקחת את הקורס. הטבלאות עשויות לכלול חובה, בחירה או השלמות; הסיווג לא אומת.",
+                "keywords": [
+                  "51728",
+                  "הבטחת איכות"
+                ],
+                "sourceIds": [
+                  "curriculum-msc-bio"
+                ],
+                "academicYear": "2026-2027",
+                "retrievedAt": "2026-11-05",
+                "verificationStatus": "verified"
+              },
+              {
+                "id": "msc-bio-course-51605",
+                "question": "מה ידוע על מבוא לכלכלה למהנדסים (51605)?",
+                "answer": "הרשומה 51605 — מבוא לכלכלה למהנדסים מופיעה בטבלאות המקור של שנתון תשפ״ז. לא נקבע ערך נ״ז מספרי חד־משמעי. לא הושלם אימות תנאי הקדם והקורסים הצמודים, ולכן אין כאן אישור לקחת את הקורס. הטבלאות עשויות לכלול חובה, בחירה או השלמות; הסיווג לא אומת.",
+                "keywords": [
+                  "51605",
+                  "מבוא לכלכלה למהנדסים"
+                ],
+                "sourceIds": [
+                  "curriculum-msc-bio"
+                ],
+                "academicYear": "2026-2027",
+                "retrievedAt": "2026-11-05",
+                "verificationStatus": "verified"
+              },
+              {
+                "id": "msc-bio-course-11058",
+                "question": "מה ידוע על (43001) אנגלית טכנית לביוטכנולוגיה בציון 70** (11058)?",
+                "answer": "הרשומה 11058 — (43001) אנגלית טכנית לביוטכנולוגיה בציון 70** מופיעה בטבלאות המקור של שנתון תשפ״ז. לא נקבע ערך נ״ז מספרי חד־משמעי. לא הושלם אימות תנאי הקדם והקורסים הצמודים, ולכן אין כאן אישור לקחת את הקורס. הטבלאות עשויות לכלול חובה, בחירה או השלמות; הסיווג לא אומת.",
+                "keywords": [
+                  "11058",
+                  "(43001) אנגלית טכנית לביוטכנולוגיה בציון 70**"
+                ],
+                "sourceIds": [
+                  "curriculum-msc-bio"
+                ],
+                "academicYear": "2026-2027",
+                "retrievedAt": "2026-11-05",
+                "verificationStatus": "verified"
+              },
+              {
+                "id": "msc-bio-course-43306",
+                "question": "מה ידוע על כלכלת מוצרים ביוטכנולוגיים (43306)?",
+                "answer": "הרשומה 43306 — כלכלת מוצרים ביוטכנולוגיים מופיעה בטבלאות המקור של שנתון תשפ״ז. נקודות זכות: 2. לא הושלם אימות תנאי הקדם והקורסים הצמודים, ולכן אין כאן אישור לקחת את הקורס. הטבלאות עשויות לכלול חובה, בחירה או השלמות; הסיווג לא אומת.",
+                "keywords": [
+                  "43306",
+                  "כלכלת מוצרים ביוטכנולוגיים"
+                ],
+                "sourceIds": [
+                  "curriculum-msc-bio"
+                ],
+                "academicYear": "2026-2027",
+                "retrievedAt": "2026-11-05",
+                "verificationStatus": "verified"
+              },
+              {
+                "id": "msc-bio-course-43502",
+                "question": "מה ידוע על פרמוקוקנטיקה ופרמוקודינמיקה (43502)?",
+                "answer": "הרשומה 43502 — פרמוקוקנטיקה ופרמוקודינמיקה מופיעה בטבלאות המקור של שנתון תשפ״ז. נקודות זכות: 3. לא הושלם אימות תנאי הקדם והקורסים הצמודים, ולכן אין כאן אישור לקחת את הקורס. הטבלאות עשויות לכלול חובה, בחירה או השלמות; הסיווג לא אומת.",
+                "keywords": [
+                  "43502",
+                  "פרמוקוקנטיקה ופרמוקודינמיקה"
+                ],
+                "sourceIds": [
+                  "curriculum-msc-bio"
+                ],
+                "academicYear": "2026-2027",
+                "retrievedAt": "2026-11-05",
+                "verificationStatus": "verified"
+              },
+              {
+                "id": "msc-bio-course-43404",
+                "question": "מה ידוע על עקרונות פיתוח מוצרים ביוטכנולוגיים (43404)?",
+                "answer": "הרשומה 43404 — עקרונות פיתוח מוצרים ביוטכנולוגיים מופיעה בטבלאות המקור של שנתון תשפ״ז. נקודות זכות: 3.5. לא הושלם אימות תנאי הקדם והקורסים הצמודים, ולכן אין כאן אישור לקחת את הקורס. הטבלאות עשויות לכלול חובה, בחירה או השלמות; הסיווג לא אומת.",
+                "keywords": [
+                  "43404",
+                  "עקרונות פיתוח מוצרים ביוטכנולוגיים"
+                ],
+                "sourceIds": [
+                  "curriculum-msc-bio"
+                ],
+                "academicYear": "2026-2027",
+                "retrievedAt": "2026-11-05",
+                "verificationStatus": "verified"
+              },
+              {
+                "id": "msc-bio-course-43402",
+                "question": "מה ידוע על אפידמיולוגיה (43402)?",
+                "answer": "הרשומה 43402 — אפידמיולוגיה מופיעה בטבלאות המקור של שנתון תשפ״ז. נקודות זכות: 3. לא הושלם אימות תנאי הקדם והקורסים הצמודים, ולכן אין כאן אישור לקחת את הקורס. הטבלאות עשויות לכלול חובה, בחירה או השלמות; הסיווג לא אומת.",
+                "keywords": [
+                  "43402",
+                  "אפידמיולוגיה"
+                ],
+                "sourceIds": [
+                  "curriculum-msc-bio"
+                ],
+                "academicYear": "2026-2027",
+                "retrievedAt": "2026-11-05",
+                "verificationStatus": "verified"
+              },
+              {
+                "id": "msc-bio-course-43109",
+                "question": "מה ידוע על דיאגנוסטיקה מולקולארית (43109)?",
+                "answer": "הרשומה 43109 — דיאגנוסטיקה מולקולארית מופיעה בטבלאות המקור של שנתון תשפ״ז. נקודות זכות: 2. לא הושלם אימות תנאי הקדם והקורסים הצמודים, ולכן אין כאן אישור לקחת את הקורס. הטבלאות עשויות לכלול חובה, בחירה או השלמות; הסיווג לא אומת.",
+                "keywords": [
+                  "43109",
+                  "דיאגנוסטיקה מולקולארית"
+                ],
+                "sourceIds": [
+                  "curriculum-msc-bio"
+                ],
+                "academicYear": "2026-2027",
+                "retrievedAt": "2026-11-05",
+                "verificationStatus": "verified"
+              },
+              {
+                "id": "msc-bio-course-43304",
+                "question": "מה ידוע על ניהול ותפעול תהליך האספקה (43304)?",
+                "answer": "הרשומה 43304 — ניהול ותפעול תהליך האספקה מופיעה בטבלאות המקור של שנתון תשפ״ז. נקודות זכות: 2. לא הושלם אימות תנאי הקדם והקורסים הצמודים, ולכן אין כאן אישור לקחת את הקורס. הטבלאות עשויות לכלול חובה, בחירה או השלמות; הסיווג לא אומת.",
+                "keywords": [
+                  "43304",
+                  "ניהול ותפעול תהליך האספקה"
+                ],
+                "sourceIds": [
+                  "curriculum-msc-bio"
+                ],
+                "academicYear": "2026-2027",
+                "retrievedAt": "2026-11-05",
+                "verificationStatus": "verified"
+              },
+              {
+                "id": "msc-bio-course-43102",
+                "question": "מה ידוע על ביוטכנולוגיה וסביבה (43102)?",
+                "answer": "הרשומה 43102 — ביוטכנולוגיה וסביבה מופיעה בטבלאות המקור של שנתון תשפ״ז. נקודות זכות: 2. לא הושלם אימות תנאי הקדם והקורסים הצמודים, ולכן אין כאן אישור לקחת את הקורס. הטבלאות עשויות לכלול חובה, בחירה או השלמות; הסיווג לא אומת.",
+                "keywords": [
+                  "43102",
+                  "ביוטכנולוגיה וסביבה"
+                ],
+                "sourceIds": [
+                  "curriculum-msc-bio"
+                ],
+                "academicYear": "2026-2027",
+                "retrievedAt": "2026-11-05",
+                "verificationStatus": "verified"
+              },
+              {
+                "id": "msc-bio-course-43405",
+                "question": "מה ידוע על תקינה תכנון וניהול ניסויים קליניים (43405)?",
+                "answer": "הרשומה 43405 — תקינה תכנון וניהול ניסויים קליניים מופיעה בטבלאות המקור של שנתון תשפ״ז. נקודות זכות: 3. לא הושלם אימות תנאי הקדם והקורסים הצמודים, ולכן אין כאן אישור לקחת את הקורס. הטבלאות עשויות לכלול חובה, בחירה או השלמות; הסיווג לא אומת.",
+                "keywords": [
+                  "43405",
+                  "תקינה תכנון וניהול ניסויים קליניים"
+                ],
+                "sourceIds": [
+                  "curriculum-msc-bio"
+                ],
+                "academicYear": "2026-2027",
+                "retrievedAt": "2026-11-05",
+                "verificationStatus": "verified"
+              },
+              {
+                "id": "msc-bio-course-43307",
+                "question": "מה ידוע על שיווק מוצרים ביוטכנולוגיים (43307)?",
+                "answer": "הרשומה 43307 — שיווק מוצרים ביוטכנולוגיים מופיעה בטבלאות המקור של שנתון תשפ״ז. נקודות זכות: 3. לא הושלם אימות תנאי הקדם והקורסים הצמודים, ולכן אין כאן אישור לקחת את הקורס. הטבלאות עשויות לכלול חובה, בחירה או השלמות; הסיווג לא אומת.",
+                "keywords": [
+                  "43307",
+                  "שיווק מוצרים ביוטכנולוגיים"
+                ],
+                "sourceIds": [
+                  "curriculum-msc-bio"
+                ],
+                "academicYear": "2026-2027",
+                "retrievedAt": "2026-11-05",
+                "verificationStatus": "verified"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "supportedAcademicYears": [
+      "2026-2027"
+    ],
+    "generatedAt": "2026-11-05",
+    "programId": "msc-bio",
+    "entryYear": "2026-2027",
+    "coverage": "partial_course_facts_requirements_unresolved"
+  },
+  "observed": {
+    "schemaVersion": 1,
+    "programId": "msc-bio",
+    "academicYear": "2026-2027",
+    "sections": [],
+    "notice": "אין עדיין נתוני מפגשים שנבדקו עבור התואר והשנתון שנבחרו."
+  }
+}
