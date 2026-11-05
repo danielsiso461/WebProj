@@ -23,7 +23,7 @@ try{
  const call=(method,params={})=>new Promise((resolve,reject)=>{const id=++seq;const timer=setTimeout(()=>{pending.delete(id);reject(Error('CDP timeout '+method));},10000);pending.set(id,{resolve,reject,timer});ws.send(JSON.stringify({id,method,params}));});
  const evaluate=async expression=>{const r=await call('Runtime.evaluate',{expression,awaitPromise:true,returnByValue:true});if(r.exceptionDetails)throw Error(JSON.stringify(r.exceptionDetails));return r.result.value;};
  await call('Page.navigate',{url:base});
- for(let i=0;i<100;i++){if(await evaluate("document.querySelectorAll('#degree-program option').length>0"))break;await delay(100);}
+ for(let i=0;i<100;i++){if(await evaluate("document.querySelectorAll('#degree-program option[value]:not([value=\"\"])').length>0&&!document.getElementById('choose-degree').disabled&&document.querySelectorAll('#source-list .source').length>0"))break;await delay(100);}
  assert.equal(await evaluate("document.documentElement.dir"),'rtl');
  assert.equal(await evaluate("document.getElementById('planner-content').hidden"),true);
  const choose=async(level,id)=>{
