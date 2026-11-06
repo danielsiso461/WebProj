@@ -1,0 +1,8 @@
+{
+  "public/app.js": "1b626c0af4e653f0519204027ad87680b5092e3d4ed1a6e9c9f0477789d5231e",
+  "public/index.html": "a8cdc3c9cd31ecd2644dd55286aa825e08459018cf2b0a047f95733f13cacba7",
+  "public/style.css": "e5754dfdc67ae45f9b808a002b04d4fe6fde8c00aef987208a70a43c4abaf7ae",
+  "server.js": "89878cfc8ace05848141408daba07c1828816e7ebe3a30ea72854cb283924015",
+  "scripts/browser-functionality.js": "b7d8e5de4089e2bc3e33f942c5071a7c9e1b329b08906d538b844e0f5aa73f51",
+  "scripts/ui-review.js": "738b5cebb97e1b0152676884a53736793d82a788649b04e5cb34b1cf97a18c80"
+}

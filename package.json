@@ -6,8 +6,8 @@
   "scripts": {
     "start": "node server.js",
     "test": "node --test",
-    "check": "node --check server.js && node --check public/app.js && node --check public/core.js && node --check public/knowledge.js && node --check public/programs.js && node --check public/planning.js && node --check lib/live-search.js",
-    "test:browser": "node scripts/browser-smoke.js",
+    "check": "node --check server.js && node --check public/app.js && node --check public/core.js && node --check public/knowledge.js && node --check public/programs.js && node --check public/planning.js && node --check lib/live-search.js && node --check public/api-client.js && node --check public/data-validation.js && node --check public/bootstrap.js",
+    "test:browser": "node scripts/browser-smoke.js && node scripts/browser-functionality.js",
     "sources:refresh": "python3 scripts/refresh-sources.py",
     "programs:discover": "python3 scripts/discover-programs.py",
     "report": "node scripts/report-sources.js",
