@@ -1,0 +1,162 @@
+{
+  "programs": 15,
+  "degreeCounts": {
+    "bsc": 11,
+    "msc": 4
+  },
+  "courseRecords": 423,
+  "findings": [],
+  "summary": [
+    {
+      "program": "bsc-civil",
+      "year": "2026-2027",
+      "courses": 40,
+      "status": "verified",
+      "missingCredits": 2,
+      "unknownPrerequisites": 40,
+      "unclassifiedSemesters": 0,
+      "groups": 0
+    },
+    {
+      "program": "bsc-bio",
+      "year": "2026-2027",
+      "courses": 55,
+      "status": "verified",
+      "missingCredits": 5,
+      "unknownPrerequisites": 55,
+      "unclassifiedSemesters": 0,
+      "groups": 0
+    },
+    {
+      "program": "bsc-elec",
+      "year": "2026-2027",
+      "courses": 0,
+      "status": "unavailable",
+      "missingCredits": 0,
+      "unknownPrerequisites": 0,
+      "unclassifiedSemesters": 0,
+      "groups": 0
+    },
+    {
+      "program": "bsc-mech",
+      "year": "2026-2027",
+      "courses": 32,
+      "status": "verified",
+      "missingCredits": 5,
+      "unknownPrerequisites": 32,
+      "unclassifiedSemesters": 0,
+      "groups": 0
+    },
+    {
+      "program": "bsc-software2",
+      "year": "2026-2027",
+      "courses": 45,
+      "status": "verified",
+      "missingCredits": 3,
+      "unknownPrerequisites": 45,
+      "unclassifiedSemesters": 0,
+      "groups": 0
+    },
+    {
+      "program": "bsc-software",
+      "year": "2026-2027",
+      "courses": 44,
+      "status": "verified",
+      "missingCredits": 4,
+      "unknownPrerequisites": 13,
+      "unclassifiedSemesters": 0,
+      "groups": 0
+    },
+    {
+      "program": "bsc-ind",
+      "year": "2026-2027",
+      "courses": 44,
+      "status": "verified",
+      "missingCredits": 3,
+      "unknownPrerequisites": 44,
+      "unclassifiedSemesters": 0,
+      "groups": 0
+    },
+    {
+      "program": "bsc3-software",
+      "year": "2026-2027",
+      "courses": 26,
+      "status": "verified",
+      "missingCredits": 2,
+      "unknownPrerequisites": 26,
+      "unclassifiedSemesters": 0,
+      "groups": 0
+    },
+    {
+      "program": "bsc-math",
+      "year": "2026-2027",
+      "courses": 24,
+      "status": "verified",
+      "missingCredits": 3,
+      "unknownPrerequisites": 24,
+      "unclassifiedSemesters": 0,
+      "groups": 0
+    },
+    {
+      "program": "bsc-elec-mech",
+      "year": "2026-2027",
+      "courses": 0,
+      "status": "unavailable",
+      "missingCredits": 0,
+      "unknownPrerequisites": 0,
+      "unclassifiedSemesters": 0,
+      "groups": 0
+    },
+    {
+      "program": "bsc-elec-math",
+      "year": "2026-2027",
+      "courses": 0,
+      "status": "unavailable",
+      "missingCredits": 0,
+      "unknownPrerequisites": 0,
+      "unclassifiedSemesters": 0,
+      "groups": 0
+    },
+    {
+      "program": "msc-bio",
+      "year": "2026-2027",
+      "courses": 41,
+      "status": "verified",
+      "missingCredits": 32,
+      "unknownPrerequisites": 41,
+      "unclassifiedSemesters": 41,
+      "groups": 0
+    },
+    {
+      "program": "msc-ind2",
+      "year": "2026-2027",
+      "courses": 22,
+      "status": "verified",
+      "missingCredits": 0,
+      "unknownPrerequisites": 22,
+      "unclassifiedSemesters": 22,
+      "groups": 0
+    },
+    {
+      "program": "msc-software",
+      "year": "2026-2027",
+      "courses": 14,
+      "status": "verified",
+      "missingCredits": 0,
+      "unknownPrerequisites": 14,
+      "unclassifiedSemesters": 14,
+      "groups": 0
+    },
+    {
+      "program": "msc-ind",
+      "year": "2026-2027",
+      "courses": 36,
+      "status": "verified",
+      "missingCredits": 0,
+      "unknownPrerequisites": 36,
+      "unclassifiedSemesters": 36,
+      "groups": 0
+    }
+  ],
+  "note": "Cross-program course-code reuse is allowed; missing fields are coverage limitations, not invented or corrected facts."
+}

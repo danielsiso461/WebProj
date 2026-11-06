@@ -41,7 +41,13 @@ try{
  const unchecked=await evaluate("document.querySelector('#courses input:not(:disabled)').checked");assert.equal(unchecked,false);
  await click('#completed input');assert.equal(await evaluate("document.querySelector('#courses input:not(:disabled)').checked"),false);
  await change();faults.slow=true;await select('#degree-program','bsc-software');await click('#choose-degree');
- await waitFor("document.getElementById('choose-degree').disabled");await select('#degree-level','msc');await delay(500);
+ await waitFor("document.getElementById('choose-degree').disabled");assert.equal(await evaluate("[...document.querySelectorAll('#degree-form select')].every(e=>!e.disabled)"),true);
+ await select('#degree-level','msc');
+ assert.match(await evaluate("document.getElementById('degree-load-status').textContent"),/בוטלה/);
+ assert.equal(await evaluate("document.getElementById('degree-form').getAttribute('aria-busy')"),'false');
+ assert.equal(await evaluate("document.getElementById('choose-degree').disabled"),false);
+ assert.equal(await evaluate("document.activeElement.id"),'degree-program');
+ await delay(500);
  assert.equal(await evaluate("document.getElementById('planner-content').hidden"),true);assert.equal(await evaluate("document.getElementById('degree-level').value"),'msc');faults.slow=false;
  await select('#degree-program','msc-software');await enter();await change();
  faults.bundle=true;await select('#degree-level','bsc');await select('#degree-program','bsc-software');await click('#choose-degree');await waitFor("document.getElementById('degree-error').textContent.includes('לנסות שוב')");assert.equal(await evaluate("document.getElementById('planner-content').hidden"),true);assert.equal(await evaluate("document.getElementById('choose-degree').disabled"),false);faults.bundle=false;await enter();await change();
