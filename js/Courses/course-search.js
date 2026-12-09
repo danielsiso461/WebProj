@@ -2,60 +2,103 @@ window.SWBOT = window.SWBOT || {};
 
 (function () {
   const { cls, esc } = SWBOT.ui;
-  const { t, courseName, number, searchText } = SWBOT.i18n;
+  const { t, date, courseName, number, searchText } = SWBOT.i18n;
   SWBOT.courses = SWBOT.courses || {};
 
-  const defaults = { q: '', semester: 'all', type: 'all' };
+  const defaults = { q: '', department: null, year: 'all', semester: 'all', type: 'all' };
   const state = { ...defaults };
+
+  function department() {
+    return state.department ?? SWBOT.user.Auth.currentUser()?.department ?? 'all';
+  }
+
+  function inScope(record) {
+    return (department() === 'all' || record.department === department()) &&
+      (state.year === 'all' || state.year === record.academicYear) &&
+      (state.semester === 'all' || state.semester === String(record.semester)) &&
+      (state.type === 'all' || record.elective === (state.type === 'elective'));
+  }
+
+  function option(value, label, current) {
+    return `<option value="${esc(value)}" ${String(value) === current ? 'selected' : ''}>${esc(label)}</option>`;
+  }
 
   SWBOT.courses.CourseSearch = {
     matches(course, query) {
       const q = searchText(query);
       return !q || course.code.startsWith(q) ||
         ['he', 'ar', 'en'].some((language) => searchText(courseName(course, language)).includes(q)) ||
+        course.curricula.some((record) => searchText(record.name).includes(q)) ||
         (course.lecturers || []).some((lecturer) => searchText(lecturer).includes(q));
     },
 
+    curriculum(course) {
+      return course.curricula.find(inScope) || null;
+    },
+
     filtered() {
-      return SWBOT.api.courses().filter(
-        (course) => SWBOT.courses.CourseSearch.matches(course, state.q) &&
-          (state.semester === 'all' || String(course.semester) === state.semester) &&
-          (state.type === 'all' || (state.type === 'elective') === course.elective),
-      );
+      return SWBOT.api.courses().filter((course) => this.matches(course, state.q) && this.curriculum(course));
     },
 
     reset() {
       Object.assign(state, defaults);
     },
 
+    renderSources(root) {
+      const programs = SWBOT.api.academicPrograms().filter((program) =>
+        (department() === 'all' || program.department === department()) &&
+        (state.year === 'all' || program.academicYear === state.year));
+      root.innerHTML = programs.length ? `
+        <p class="${cls.muted}">${esc(t('courses.cachedCatalog'))}</p>
+        <ul class="space-y-1 text-sm">
+          ${programs.map((program) => `<li>
+            <a class="underline" href="${esc(program.sourceUrl)}" target="_blank" rel="noopener noreferrer">${esc(t('department.' + program.department))} · <bdi>${esc(program.academicYear)}</bdi></a>
+            <span class="text-slate-500"> · ${esc(t('courses.lastChecked', { date: date(program.retrievedAt) }))}</span>
+          </li>`).join('')}
+        </ul>` : '';
+    },
+
     render(root, onChange) {
-      const semesters = [...new Set(SWBOT.api.courses().map((course) => course.semester))].sort((a, b) => a - b)
-        .map((semester) => `<option value="${semester}" ${state.semester === String(semester) ? 'selected' : ''}>${esc(t('academic.semester', { semester: number(semester) }))}</option>`)
-        .join('');
+      const programs = SWBOT.api.academicPrograms();
+      const years = [...new Set(programs.map((program) => program.academicYear))].sort().reverse();
+      const semesters = [...new Set(SWBOT.api.courses().flatMap((course) =>
+        course.curricula.map((record) => record.semester)).filter(Number.isFinite))].sort((a, b) => a - b);
       root.innerHTML = `
-        <div class="grid gap-2 sm:grid-cols-3">
-          <input id="cs-q" dir="auto" type="search" placeholder="${esc(t('courses.searchPlaceholder'))}" value="${esc(state.q)}" aria-label="${esc(t('courses.searchLabel'))}" class="${cls.input} min-w-0 sm:col-span-3" />
-          <select id="cs-sem" aria-label="${esc(t('courses.filterSemester'))}" class="${cls.input}">
-            <option value="all">${esc(t('courses.allSemesters'))}</option>${semesters}
+        <div class="grid gap-2 sm:grid-cols-2">
+          <input id="cs-q" dir="auto" type="search" placeholder="${esc(t('courses.searchPlaceholder'))}" value="${esc(state.q)}" aria-label="${esc(t('courses.searchLabel'))}" class="${cls.input} min-w-0 sm:col-span-2" />
+          <select id="cs-dept" aria-label="${esc(t('courses.filterDepartment'))}" class="${cls.input}">
+            ${option('all', t('courses.allDepartments'), department())}
+            ${SWBOT.user.Auth.departments.map((id) => option(id, t('department.' + id), department())).join('')}
           </select>
-          <select id="cs-type" aria-label="${esc(t('courses.filterType'))}" class="${cls.input} sm:col-span-2">
-            <option value="all" ${state.type === 'all' ? 'selected' : ''}>${esc(t('courses.allTypes'))}</option>
-            <option value="required" ${state.type === 'required' ? 'selected' : ''}>${esc(t('courses.requiredOnly'))}</option>
-            <option value="elective" ${state.type === 'elective' ? 'selected' : ''}>${esc(t('courses.electiveOnly'))}</option>
+          <select id="cs-year" aria-label="${esc(t('courses.curriculumYear'))}" class="${cls.input}">
+            ${option('all', t('courses.allCurriculumYears'), state.year)}
+            ${years.map((year) => option(year, year, state.year)).join('')}
+          </select>
+          <select id="cs-sem" aria-label="${esc(t('courses.filterSemester'))}" class="${cls.input}">
+            ${option('all', t('courses.allSemesters'), state.semester)}
+            ${semesters.map((semester) => option(semester, t('academic.semester', { semester: number(semester) }), state.semester)).join('')}
+          </select>
+          <select id="cs-type" aria-label="${esc(t('courses.filterType'))}" class="${cls.input}">
+            ${option('all', t('courses.allTypes'), state.type)}
+            ${option('required', t('courses.requiredOnly'), state.type)}
+            ${option('elective', t('courses.electiveOnly'), state.type)}
           </select>
         </div>`;
-      const q = root.querySelector('#cs-q');
-      const sem = root.querySelector('#cs-sem');
-      const type = root.querySelector('#cs-type');
-      const update = () => {
-        state.q = q.value;
-        state.semester = sem.value;
-        state.type = type.value;
-        onChange();
+      const fields = {
+        q: root.querySelector('#cs-q'),
+        department: root.querySelector('#cs-dept'),
+        year: root.querySelector('#cs-year'),
+        semester: root.querySelector('#cs-sem'),
+        type: root.querySelector('#cs-type'),
       };
-      q.oninput = update;
-      sem.onchange = update;
-      type.onchange = update;
+      for (const [key, field] of Object.entries(fields)) {
+        const update = () => {
+          state[key] = field.value;
+          onChange();
+        };
+        if (key === 'q') field.oninput = update;
+        else field.onchange = update;
+      }
     },
   };
 })();

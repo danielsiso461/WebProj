@@ -23,8 +23,12 @@ window.SWBOT = window.SWBOT || {};
         ['auth.username', profile.username],
         ['auth.role', t(isStudent ? 'auth.studentRole' : 'auth.adminRole')],
       ];
-      const picked = isStudent ? Object.keys(SWBOT.cache.get().picks) : [];
-      const credits = picked.reduce((sum, code) => sum + (SWBOT.api.course(code)?.credits || 0), 0);
+      const picked = isStudent ? Object.entries(SWBOT.cache.get().scheduleCourses) : [];
+      const creditValues = picked.map(([code, { curriculumScope }]) => SWBOT.api.curriculum(
+        code, curriculumScope?.department ?? profile.department, curriculumScope?.academicYear,
+      )?.credits);
+      const knownCredits = creditValues.filter(Number.isFinite);
+      const credits = knownCredits.reduce((sum, value) => sum + value, 0);
       const academics = isStudent ? [
         ['auth.name', profile.name],
         ['auth.studentId', profile.studentId, 'ltr'],
@@ -32,7 +36,9 @@ window.SWBOT = window.SWBOT || {};
         ['auth.year', t('auth.yearValue', { number: SWBOT.i18n.number(profile.year) })],
         ['auth.semester', t('auth.semesterValue', { number: SWBOT.i18n.number(profile.semester) })],
         ['auth.coursesPicked', SWBOT.i18n.number(picked.length), 'ltr'],
-        ['auth.creditsPicked', SWBOT.i18n.number(credits), 'ltr'],
+        ['auth.creditsPicked', knownCredits.length === creditValues.length
+          ? SWBOT.i18n.number(credits)
+          : t('progress.partialCredits', { credits: SWBOT.i18n.number(credits) })],
       ] : [];
 
       root.innerHTML = `
@@ -48,10 +54,12 @@ window.SWBOT = window.SWBOT || {};
             <button id="up-logout" class="${cls.btnGhost} w-full">${t('logout')}</button>
           </section>
         </div>
-        ${isStudent ? '<div id="up-edit" class="mt-6"></div>' : ''}`;
+        ${isStudent ? '<div id="up-edit" class="mt-6"></div><div id="up-progress" class="mt-6 grid items-start gap-6 md:grid-cols-2"></div>' : ''}`;
 
       root.querySelector('#up-logout').onclick = () => auth.logout();
       if (!isStudent) return;
+
+      SWBOT.user.AcademicProgress.render(root.querySelector('#up-progress'), profile);
 
       const options = auth.studyOptions(profile.department);
       const { yearOptions, semesterOptions } = SWBOT.user.StudyFields;

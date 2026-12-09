@@ -5,40 +5,97 @@ window.SWBOT = window.SWBOT || {};
   const { t, number } = SWBOT.i18n;
   SWBOT.grades = SWBOT.grades || {};
 
-  const isGraded = (item) => typeof item.grade === 'number' && item.credits > 0;
+  const validGrade = (grade) => Number.isFinite(grade) && grade >= 0 && grade <= 100;
+  const validCredits = (credits) => Number.isFinite(credits) && credits > 0;
+
+  function summarize(items) {
+    const seenCodes = new Set();
+    let weighted = 0;
+    let credits = 0;
+    let count = 0;
+    for (const item of items) {
+      if (!validGrade(item.grade) || !validCredits(item.credits) || seenCodes.has(item.code)) continue;
+      if (item.code !== undefined) seenCodes.add(item.code);
+      weighted += item.grade * item.credits;
+      credits += item.credits;
+      count++;
+    }
+    return { average: credits ? weighted / credits : null, credits, count };
+  }
+
+  function creditsFor(course, entry) {
+    if (!course) return null;
+    const scope = entry?.creditScope;
+    const curriculum = SWBOT.api.curriculum?.(course.code, scope?.department ?? SWBOT.cache.get().user?.department, scope?.academicYear);
+    if (curriculum) return curriculum.credits;
+    return scope ? null : course.credits;
+  }
 
   SWBOT.grades.rules = {
+    setPick(code, on, curriculum) {
+      if (on && !SWBOT.api.course(code)) return false;
+      SWBOT.cache.update(({ gradeCourses }) => {
+        if (!on) delete gradeCourses[code];
+        else gradeCourses[code] ??= {
+          grade: null,
+          creditScope: curriculum?.department ? { department: curriculum.department, academicYear: curriculum.academicYear } : null,
+        };
+      });
+      return true;
+    },
+    setGrade(code, grade) {
+      if (!Object.hasOwn(SWBOT.cache.get().gradeCourses, code) || (grade !== null && !validGrade(grade))) return false;
+      SWBOT.cache.update(({ gradeCourses }) => { gradeCourses[code].grade = grade; }, 'grades:changed');
+      return true;
+    },
+    clear() {
+      SWBOT.cache.update((state) => { state.gradeCourses = {}; });
+    },
+    creditsFor,
+    validCredits,
     weightedAverage(items) {
-      const graded = items.filter(isGraded);
-      const credits = graded.reduce((sum, i) => sum + i.credits, 0);
-      if (!credits) return null;
-      const total = graded.reduce((sum, i) => sum + i.grade * i.credits, 0);
-      return Math.round((total / credits) * 10) / 10;
+      const { average } = summarize(items);
+      return average === null ? null : Math.round(average * 10) / 10;
+    },
+    summary() {
+      return summarize(Object.entries(SWBOT.cache.get().gradeCourses).map(([code, entry]) => ({
+        code,
+        credits: creditsFor(SWBOT.api.course(code), entry),
+        grade: entry.grade,
+      })));
     },
   };
 
+  function drawSummary(root) {
+    const { average, credits, count } = SWBOT.grades.rules.summary();
+    root.innerHTML = `
+      <h2 class="${cls.h2}">${esc(t('grades.average'))}</h2>
+      <p class="my-4 text-5xl font-bold text-indigo-700">${average === null ? '—' : esc(number(average, { maximumFractionDigits: 2 }))}</p>
+      <p class="${cls.muted}">${esc(t('grades.count', { count: number(count) }))}</p>
+      <p class="${cls.muted}">${esc(t('grades.includedCredits', { credits: number(credits) }))}</p>
+      <p class="${cls.muted} mt-3">${esc(t('grades.estimate'))}</p>`;
+  }
+
+  // Update the summary in place so committing a grade on blur preserves the next focused control.
+  SWBOT.bus.on('grades:changed', () => {
+    const summary = document.getElementById('ac-summary');
+    if (summary) drawSummary(summary);
+  });
+
   SWBOT.grades.AverageCalculator = {
     render(root) {
-      const s = SWBOT.cache.get();
-      const items = Object.keys(s.picks).map((code) => ({
-        credits: SWBOT.api.course(code)?.credits,
-        grade: s.grades[code],
-      }));
-      const avg = SWBOT.grades.rules.weightedAverage(items);
-      const count = items.filter(isGraded).length;
       root.innerHTML = `
         <h1 class="${cls.h1}">${esc(t('grades.title'))}</h1>
         <div class="grid gap-6 md:grid-cols-3">
           <section class="${cls.card} md:col-span-2">
             <h2 class="${cls.h2}">${esc(t('grades.entries'))}</h2>
+            <div id="ac-picker" class="mb-4"></div>
             <div id="ac-input"></div>
           </section>
-          <section class="${cls.card} text-center">
-            <h2 class="${cls.h2}">${esc(t('grades.average'))}</h2>
-            <p class="my-4 text-5xl font-bold text-indigo-700">${avg === null ? '—' : esc(number(avg))}</p>
-            <p class="${cls.muted}">${esc(t('grades.count', { count: number(count) }))}</p>
-          </section>
+          <section id="ac-summary" class="${cls.card} text-center" aria-live="polite"></section>
         </div>`;
+      drawSummary(root.querySelector('#ac-summary'));
+      SWBOT.courses.CourseList.renderPicker(root.querySelector('#ac-picker'), 'grades');
       SWBOT.grades.GradeInput.render(root.querySelector('#ac-input'));
     },
   };

@@ -43,7 +43,8 @@ test('legacy cached admin and unrelated private state grant no access', () => {
   assert.equal(auth.canAccess('courses'), false);
   assert.equal(auth.canAccess('register'), true);
   assert.equal(cache.get().chat.length, 0);
-  assert.equal(Object.keys(cache.get().picks).length, 0);
+  assert.equal(Object.keys(cache.get().scheduleCourses).length, 0);
+  assert.equal(Object.keys(cache.get().gradeCourses).length, 0);
   assert.deepEqual(JSON.parse(storage.get('swbot-v2')), {
     lang: 'ar',
     announcements: [{ id: 'one' }],
@@ -95,21 +96,21 @@ test('private course, grade, and chat state are isolated and expire on refresh',
   assert.equal(auth.register(account).username, account.username);
   auth.login(account.username, account.password);
   cache.update((state) => {
-    state.picks['61741'] = '1';
-    state.grades['61741'] = 94;
+    state.scheduleCourses['61741'] = { groupIds: ['1'], manualMeetings: [] };
+    state.gradeCourses['61741'] = { grade: 94 };
     state.chat.push({ role: 'user', text: 'First account chat' });
   });
   cache.setLang('ar');
   auth.logout();
   auth.login('student', 'Student123!');
   assert.equal(cache.get().chat.length, 0);
-  assert.equal(cache.get().grades['61741'], undefined);
-  assert.equal(cache.get().picks['61741'], undefined);
+  assert.equal(cache.get().gradeCourses['61741'], undefined);
+  assert.equal(cache.get().scheduleCourses['61741'], undefined);
   auth.logout();
   auth.login(account.username, account.password);
   assert.equal(cache.get().chat[0].text, 'First account chat');
-  assert.equal(cache.get().grades['61741'], 94);
-  assert.equal(cache.get().picks['61741'], '1');
+  assert.equal(cache.get().gradeCourses['61741'].grade, 94);
+  assert.equal(cache.get().scheduleCourses['61741'].groupIds[0], '1');
   assert.equal(cache.get().lang, 'ar');
   assert.deepEqual(JSON.parse(storage.get('swbot-v2')), { lang: 'ar', announcements: [] });
   const refreshed = runtime(storage);

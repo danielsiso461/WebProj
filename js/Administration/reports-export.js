@@ -6,7 +6,12 @@ window.SWBOT = window.SWBOT || {};
 
   SWBOT.admin.ReportsExport = {
     toCsv(rows) {
-      return '\uFEFF' + rows.map((r) => r.map((v) => `"${String(v).replace(/"/g, '""')}"`).join(',')).join('\r\n');
+      const cell = (value) => {
+        let text = String(value);
+        if (typeof value === 'string' && (/^\s*[=+@-]/u.test(text) || /^[\t\r\n]/.test(text))) text = "'" + text;
+        return `"${text.replace(/"/g, '""')}"`;
+      };
+      return '\uFEFF' + rows.map((row) => row.map(cell).join(',')).join('\r\n');
     },
     download(filename, rows) {
       const blob = new Blob([SWBOT.admin.ReportsExport.toCsv(rows)], { type: 'text/csv;charset=utf-8' });
@@ -22,7 +27,7 @@ window.SWBOT = window.SWBOT || {};
       root.innerHTML = `<button id="csv-export" type="button" class="${cls.btnGhost}">${esc(t('admin.exportCsv'))}</button>`;
       root.querySelector('#csv-export').onclick = () => {
         if (SWBOT.user.Auth.currentUser()?.role !== 'admin') return;
-        const rows = [[t('admin.metric'), t('admin.value')], ...SWBOT.admin.UsageStatistics.rows()];
+        const rows = [[t('admin.metric'), t('admin.value')], ...SWBOT.admin.UsageStatistics.reportRows()];
         SWBOT.admin.ReportsExport.download('usage-report.csv', rows);
       };
     },

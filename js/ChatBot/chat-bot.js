@@ -5,6 +5,14 @@ window.SWBOT = window.SWBOT || {};
   const { t, searchText } = SWBOT.i18n;
   SWBOT.chat = SWBOT.chat || {};
 
+  let useAi = false;
+  let activeMessage = null;
+  SWBOT.bus.on('auth:changed', () => {
+    useAi = false;
+    if (activeMessage) activeMessage.pending = false;
+    activeMessage = null;
+  });
+
   const FAQ_TOPICS = {
     faq1: /הרשמה לקורסים|(?:موعد|متى|كيف).*(?:التسجيل|اسجل).*(?:مساق|مقرر)|course registration|register for courses/,
     faq2: /כמה נקודות זכות|(?:كم|عدد).*(?:ساعة معتمدة|ساعات معتمدة|نقاط دراسية|وحدات دراسية)|(?:how many|number of).*(?:credits|credit hours)/,
@@ -49,14 +57,12 @@ window.SWBOT = window.SWBOT || {};
     }
 
     if (AVERAGE_COMMANDS.some((command) => command.test(query))) {
-      const state = SWBOT.cache.get();
-      const items = Object.keys(state.picks).flatMap((code) => {
-        const course = SWBOT.api.course(code);
-        return course ? [{ credits: course.credits, grade: state.grades[code] }] : [];
-      });
-      const average = SWBOT.grades.rules.weightedAverage(items);
+      const { average } = SWBOT.grades.rules.summary();
       return average === null ? { key: 'chat.answer.noGrades' } : { key: 'chat.answer.average', average };
     }
+
+    const recommendation = SWBOT.courses.Recommendations.answer(text);
+    if (recommendation) return recommendation;
 
     const withoutQuestionMark = query.replace(/[?؟]+$/, '');
     const faq = SWBOT.api.faq().find((item) => {
@@ -72,9 +78,10 @@ window.SWBOT = window.SWBOT || {};
   }
 
   SWBOT.chat.Chat = {
-    send(text) {
+    async send(text) {
       const trimmed = text.trim();
-      if (!trimmed) return;
+      const chat = SWBOT.cache.get().chat;
+      if (!trimmed || trimmed.length > 600 || chat.some((message) => message.pending)) return;
 
       let reply;
       try {
@@ -82,20 +89,54 @@ window.SWBOT = window.SWBOT || {};
       } catch {
         reply = { key: 'chat.answer.error' };
       }
+
+      const courseCodes = useAi && (reply.mode === 'local' || reply.key === 'chat.answer.help')
+        ? SWBOT.courses.Recommendations.contextCodes(trimmed, reply).slice(0, 6)
+        : [];
+      const message = { role: 'bot', reply, feedback: null, mode: reply.mode || 'rule' };
+      if (courseCodes.length) {
+        message.pending = true;
+        activeMessage = message;
+      }
       SWBOT.cache.update((state) => {
         state.chat.push({ role: 'user', text: trimmed });
-        state.chat.push({ role: 'bot', reply, feedback: null });
+        state.chat.push(message);
+      });
+
+      if (!message.pending) return;
+      const query = searchText(trimmed);
+      let intent = reply.intent || 'overview';
+      if (!reply.intent && /דריש|קדם|متطلب|سابق|prerequi/.test(query)) intent = 'prerequisites';
+      else if (!reply.intent && /השוו|השווא|مقارن|قارن|compar/.test(query)) intent = 'comparison';
+      const department = SWBOT.user.Auth.currentUser()?.department || null;
+      const result = await SWBOT.api.aiExplanation({ language: SWBOT.i18n.lang(), intent, department, courseCodes });
+      if (activeMessage !== message) return;
+      activeMessage = null;
+      if (SWBOT.cache.get().chat !== chat || !chat.includes(message)) return;
+      SWBOT.cache.update(() => {
+        message.pending = false;
+        if (result) {
+          message.ai = result;
+          message.mode = 'ai';
+        } else {
+          message.aiUnavailable = true;
+        }
       });
     },
     render(root) {
       const state = SWBOT.cache.get();
+      const pending = state.chat.some((message) => message.pending);
       root.innerHTML = `
         <h1 class="${cls.h1}">${esc(t('chat.title'))}</h1>
         <div class="${cls.card} flex h-[70vh] flex-col">
           <div id="chat-log" class="flex-1 space-y-3 overflow-y-auto p-2" role="log" aria-label="${esc(t('chat.history'))}"></div>
+          <div id="conversation-feedback"></div>
+          <label class="mt-3 block text-sm"><input id="chat-ai" type="checkbox" ${useAi ? 'checked' : ''} />
+            ${esc(t('chat.aiOptIn'))}</label>
+          <p class="${cls.muted}">${esc(t('chat.aiPrivacy'))}</p>
           <form id="chat-form" class="mt-3 flex gap-2">
-            <input id="chat-input" class="${cls.input} min-w-0" placeholder="${esc(t('chat.placeholder'))}" aria-label="${esc(t('chat.input'))}" dir="auto" />
-            <button class="${cls.btn}" type="submit">${esc(t('chat.send'))}</button>
+            <input id="chat-input" maxlength="600" ${pending ? 'disabled' : ''} class="${cls.input} min-w-0" placeholder="${esc(t('chat.placeholder'))}" aria-label="${esc(t('chat.input'))}" dir="auto" />
+            <button class="${cls.btn}" type="submit" ${pending ? 'disabled' : ''}>${esc(t('chat.send'))}</button>
           </form>
         </div>`;
       const log = root.querySelector('#chat-log');
@@ -104,6 +145,8 @@ window.SWBOT = window.SWBOT || {};
       } else {
         SWBOT.chat.ChatHistory.render(log, state.chat);
       }
+      SWBOT.chat.ConversationFeedback.render(root.querySelector('#conversation-feedback'), state.chat);
+      root.querySelector('#chat-ai').onchange = (event) => { useAi = event.target.checked; };
       root.querySelector('#chat-form').onsubmit = (event) => {
         event.preventDefault();
         const input = root.querySelector('#chat-input');

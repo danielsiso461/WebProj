@@ -16,7 +16,12 @@ function app() {
   });
   const warnings = [];
   const events = [];
-  const cache = { lang: 'he', picks: { 61741: '1' }, announcements: [] };
+  const cache = {
+    lang: 'he',
+    scheduleCourses: { 61741: { groupIds: ['1'], manualMeetings: [] } },
+    gradeCourses: { 61741: { grade: 94 } },
+    announcements: [],
+  };
   context.window = context;
   context.SWBOT = {
     cache: { get: () => cache, setLang: (language) => { cache.lang = language; } },
@@ -51,7 +56,8 @@ test('language changes update direction and title and leave application state in
   assert.equal(document.documentElement.lang, 'ar');
   assert.equal(document.documentElement.dir, 'rtl');
   assert.match(document.title, /المساعد الأكاديمي/);
-  assert.equal(cache.picks[61741], '1');
+  assert.equal(cache.scheduleCourses[61741].groupIds[0], '1');
+  assert.equal(cache.gradeCourses[61741].grade, 94);
   assert.deepEqual(events, [['language:changed', 'ar']]);
   i18n.setLang('en');
   assert.equal(document.documentElement.dir, 'ltr');
@@ -153,7 +159,7 @@ test('search recognizes Hebrew and Arabic names, lecturer names, and Arabic-Indi
 test('language switching localizes schedule labels without changing meeting times or conflicts', () => {
   const { i18n, schedule, cache } = app();
   const { meetings, conflicts } = schedule.rules;
-  const before = meetings(cache.picks);
+  const before = meetings(cache.scheduleCourses);
   assert.ok(before.length > 1);
   const conflict = { ...before[0], code: '61740' };
   assert.equal(conflicts([before[0], conflict]).length, 1);
@@ -161,7 +167,7 @@ test('language switching localizes schedule labels without changing meeting time
   assert.match(schedule.display.meeting(before[0], true), /[א-ת]/u);
   i18n.setLang('ar');
   assert.match(schedule.display.meeting(before[0], true), /\p{Script=Arabic}/u);
-  assert.deepEqual(meetings(cache.picks), before);
+  assert.deepEqual(meetings(cache.scheduleCourses), before);
 });
 
 test('weighted average excludes ungraded and non-credit courses', () => {

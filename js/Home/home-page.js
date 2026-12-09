@@ -9,7 +9,7 @@ window.SWBOT = window.SWBOT || {};
       const { t, number } = SWBOT.i18n;
       const state = SWBOT.cache.get();
       const name = state.user?.name || t('home.guest');
-      const count = number(Object.keys(state.picks).length);
+      const count = number(Object.keys(state.scheduleCourses).length);
       const latest = SWBOT.announcements.AnnouncementList.all()
         .slice(0, 3)
         .map((announcement) => SWBOT.announcements.AnnouncementItem.display(announcement));

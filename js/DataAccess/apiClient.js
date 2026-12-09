@@ -1,7 +1,6 @@
 window.SWBOT = window.SWBOT || {};
 
-// Course catalog and lecturers come from scripts/fetch-software-courses.mjs. Announcements, FAQ and forms are fake.
-// Group times are generated deterministically per course.
+// Official curriculum snapshots are provided by catalog-data.js. Groups below are for timetable demonstrations.
 (function () {
   const DAYS = ['ראשון', 'שני', 'שלישי', 'רביעי', 'חמישי'];
   const NO_LECTURER = 'טרם פורסם';
@@ -49,7 +48,8 @@ window.SWBOT = window.SWBOT || {};
       ['tutorial', 'תרגול', course.tutorial],
       ['lab', 'מעבדה', course.lab],
     ].filter((s) => s[2] > 0);
-    const count = slots.length === 0 ? 1 : rnd(2) + 1;
+    if (!slots.length) return [];
+    const count = rnd(2) + 1;
     const groups = [];
     for (let i = 0; i < count; i++) {
       const base = rnd(5);
@@ -59,7 +59,7 @@ window.SWBOT = window.SWBOT || {};
         return { typeId: key, type: label, day: (base + k * 2) % 5, start, end: start + len };
       });
       const lecturer = course.lecturers.length ? course.lecturers[i % course.lecturers.length] : NO_LECTURER;
-      groups.push({ id: String(i + 1), lecturer, missingLecturer: !course.lecturers.length, meetings });
+      groups.push({ id: String(i + 1), lecturer, missingLecturer: !course.lecturers.length, meetings, verificationStatus: 'demonstration' });
     }
     return groups;
   }
@@ -72,9 +72,39 @@ window.SWBOT = window.SWBOT || {};
     course(code) {
       return SWBOT.CATALOG.find((c) => c.code === code) || null;
     },
-    groups(code) {
+    academicPrograms() {
+      return SWBOT.ACADEMIC_PROGRAMS;
+    },
+    curriculum(code, department, academicYear) {
+      return SWBOT.api.course(code)?.curricula.find((record) =>
+        (!department || record.department === department) &&
+        (!academicYear || record.academicYear === academicYear)) || null;
+    },
+    timetableObservation(code, department, academicYear) {
+      const snapshot = SWBOT.TIMETABLE_OBSERVATION;
+      if (snapshot.department !== department || snapshot.academicYear !== academicYear) return null;
+      const sections = snapshot.sections.filter((section) => section.courseCode === code);
+      return sections.length ? { ...snapshot, sections } : null;
+    },
+    groups(code, department, academicYear) {
       const course = SWBOT.api.course(code);
-      return course ? makeGroups(course) : [];
+      const curriculum = SWBOT.api.curriculum(code, department, academicYear);
+      return course && curriculum ? makeGroups({ ...course, ...curriculum }) : [];
+    },
+    async aiExplanation({ language, intent, department, courseCodes }) {
+      try {
+        const response = await fetch('/api/ai', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ language, intent, department, courseCodes }),
+          signal: AbortSignal.timeout(10000),
+        });
+        if (!response.ok) return null;
+        const result = await response.json();
+        return typeof result.answer === 'string' && Array.isArray(result.sources) ? result : null;
+      } catch {
+        return null;
+      }
     },
     announcements() {
       return ANNOUNCEMENTS;

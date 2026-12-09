@@ -1,26 +1,36 @@
 # SW-BOT
 
-SW-BOT is a static academic assistant for Braude College of Engineering. The application on `feature/v2-localization-authentication` is based on the uploaded V2 archive, imported unchanged in commit `02743e5ee142acbabbacc3010eef4ea2b5ed1c88`. The approved Section H architecture is the reference for the feature directories and shared services.
+SW-BOT is a vanilla JavaScript academic assistant for Braude College of Engineering. The application on `feature/v2-localization-authentication` is based on the uploaded V2 archive, imported unchanged in commit `02743e5ee142acbabbacc3010eef4ea2b5ed1c88`. The approved Section H architecture is the reference for the feature directories and shared services.
 
 Baseline validation found that the Tailwind CDN was blocked in the Cloud environment, student and administrator sign-in accepted unverified input, the blocked admin route kept its hash, and students could open the announcement editor. The feature changes address these findings.
 
 ## Run locally
 
-Serve this directory over HTTP with Python 3:
-
-```sh
-npm start
-```
-
-Open `http://127.0.0.1:4173/`. The equivalent command without npm is `python3 -m http.server 4173 --bind 127.0.0.1`. The browser loads the checked-in Tailwind stylesheet and needs no network access or runtime package installation.
-
-Use Node.js 22 or later for tests and development. After changing Tailwind classes, rebuild the checked-in stylesheet:
+Open the repository folder in VS Code and use **Terminal → New Terminal**. Install Node.js 24.5 or later from the Node.js 24 LTS line. The development and tests were run with Node.js 24.22.3.
 
 ```sh
 npm ci
+npm start
+```
+
+Open `http://127.0.0.1:4173/`. One Node process serves both the checked-in frontend and the optional AI endpoint. `npm ci` installs the Tailwind build tools. The server has no runtime package dependencies and needs no API key for local academic features. Always use the supplied server when a private `.env` file is present: it serves only the frontend assets.
+
+After changing Tailwind classes, rebuild the checked-in stylesheet and run the test suite:
+
+```sh
 npm run build:css
 npm test
 ```
+
+## Optional Gemini setup
+
+In [Google AI Studio](https://aistudio.google.com/apikey), create an API key in a project with billing disabled. Copy `.env.example` to `.env` in the repository root, set `GEMINI_API_KEY`, and restart `npm start`. The file is ignored by Git and excluded from HTTP serving. The default `GEMINI_MODEL` is `gemini-4-hydrogen`. Google describes Hydrogen as the fast everyday Gemini 4 model on the free and paid tiers. Verify free-tier availability for the selected model and your region before changing models. [Google model reference](https://github.com/google-gemini/cookbook/blob/66a685fc048fa7a5eeb088def54ca59bd3146823/README.md) · [Pricing](https://ai.google.dev/gemini-api/docs/pricing)
+
+Opt in from the chatbot to get a Gemini explanation of matching catalog records. Only a fixed request type, selected language, and canonical public course data reach Gemini. Credentials, profile identifiers, private coursework, and free-form chat text stay local. Google may use unpaid-tier submissions and responses to improve products, subject to its regional terms. Explanations are supplementary to the catalog and deterministic eligibility checks. [Gemini API terms](https://ai.google.dev/gemini-api/terms)
+
+The Node server requires HTTPS access to `generativelanguage.googleapis.com` for AI. The route is for local use and accepts only loopback host names. Each process permits up to six outbound requests per minute, two in flight, at most six records per request, a 400-token output limit, and an eight-second provider timeout. After a quota response it pauses provider calls for 60 seconds. The application never enables billing or switches providers automatically. If the key, backend, provider, or usable result is unavailable, the rules and cached catalog remain available. Free-tier quotas and regional availability can change.
+
+To replace the provider, supply an async function to `createApplication({ provider })` in `backend/server.mjs`. It receives `{ language, intent, records }` and returns `{ answer, courseCodes }`. The Gemini implementation is isolated in `backend/gemini.mjs`.
 
 ## Demonstration accounts
 
@@ -41,14 +51,46 @@ Hebrew is the default. Hebrew and Arabic use right-to-left layout, and English u
 
 `js/Localization/translation-service.js` exposes `SWBOT.i18n.t(key, params)`, `lang()`, `setLang(language)`, `date(value)`, `number(value, options)`, `searchText(value)`, and `courseName(course, language?)`. Templates are resolved at render time. Add a key to the applicable file in `js/Localization/` as an array of Hebrew, Arabic, and English strings, in that order. Parameters use `{name}` syntax. Pass translated strings through the existing HTML escaping utility when inserting them into markup.
 
-`course-names.js` maps stable catalog course codes to Arabic and English display names. Add a translation under the original code when introducing a course. The generated `catalog-data.js` stays the source for the Hebrew name and academic fields. The localized course names are application translations. V2 contains no course descriptions. The data-fetching script remains in `scripts/fetch-software-courses.mjs`.
+`course-names.js` maps stable catalog course codes to Arabic and English display names. Add a translation under the original code when introducing a course. The generated `catalog-data.js` stays the source for the Hebrew name and academic fields. The localized course names are application translations. Descriptions are included only when verified. The data-fetching script remains in `scripts/fetch-software-courses.mjs`.
 
 Built-in FAQ entries, forms, and announcements are demo content with translated versions. Announcements authored or edited in the app are shown as written. Simulated schedule groups and meeting times must be checked against the college before use.
 
-## Agent 2 handoff
+## Academic catalog and refresh
 
-Create Agent 2’s branch from the completed `feature/v2-localization-authentication` branch. The department identifiers are `softwareEngineering`, `computerScience`, and `informationSystems`. `SWBOT.user.Auth.currentUser()` exposes the signed-in profile without credentials. Student profiles contain `role`, `username`, `name`, `studentId`, `department`, `year`, and `semester`. `Auth.studyOptions(department)` is the shared source for the registration and profile selections.
+The catalog is a checked-in cache of Braude’s public 2026–2027 yearbook. Each stable course code has one shared entry and distinct curriculum records for each program and year in which it appears. The existing program IDs are preserved. Braude lists these as separate program routes under its Software Engineering department.
 
-`SWBOT.api.courses()`, `course(code)`, and `groups(code)` expose catalog and group data. The catalog and course selection still use the original V2 identifiers. Meeting objects carry a stable `typeId` for translation. `SWBOT.cache.get()` and `update(callback)` expose the active account’s `picks`, `grades`, and `chat`. Existing course selection is shared by the schedule and grade calculator in this branch. Chat history preserves the text originally entered by the user and the structured data needed to render generated replies in the selected language. History items are `{ role: 'user', text }`, `{ role: 'bot', text, feedback }` for externally generated text, or `{ role: 'bot', reply, feedback }` for localized rule-based replies. A structured `reply` contains a translation `key` and may include `params`, `courseCode`, `average`, or a `sample` flag.
+| Program | Official yearbook | Cached program records |
+| --- | --- | ---: |
+| Software Engineering | [Yearbook](https://w3.braude.ac.il/shnaton-26-27/bsc/software/) | 117 |
+| Computer Science | [Yearbook](https://w3.braude.ac.il/shnaton-26-27/bsc/computer-science/) | 26 |
+| Information Systems | [Yearbook](https://w3.braude.ac.il/shnaton-26-27/bsc/sys) | 45 |
+
+The cached official table evidence dates to November 5, 2026. The Software Engineering total includes 73 electives preserved from Agent 1’s yearbook-derived catalog; their individual retrieval dates were not recorded. Coverage is partial for each program. Course descriptions, lecturer assignments, live groups, and current offering status have gaps. Credits, recommended semesters, hours, requirements, and course type are shown when available. Unresolved parsed prerequisites and corequisites stay unknown even when the original yearbook gives free-text conditions. Arabic and English display names are application translations. Simulated study groups stay labeled as demonstrations, and manually entered meetings are labeled as manual.
+
+Inspect a refresh by program. Add `--apply` only after reviewing the results and the official yearbook:
+
+```sh
+node --use-env-proxy --use-system-ca scripts/fetch-academic-courses.mjs softwareEngineering
+node --use-env-proxy --use-system-ca scripts/fetch-academic-courses.mjs computerScience
+node --use-env-proxy --use-system-ca scripts/fetch-academic-courses.mjs informationSystems
+```
+
+The script honors robots rules, checks the expected semester sections and table fields, and writes the updated cache atomically. A failed or incomplete retrieval keeps the last valid snapshot. Review the Git diff after applying a refresh and add localized names for new course codes. The yearbook shown by the app is the last cached snapshot, which may lag behind registration updates. To add another program, verify its official public yearbook and data structure, add its ID and scope in the catalog and shared authentication study options, and add localized UI names.
+
+## Academic workflows and feedback
+
+- **Courses** filters by program, curriculum year, semester, and type. Search recognizes official codes, localized course names, and known lecturer names. Course details expose the available fields and source.
+- **Grades** uses its own course list and displays credits included in the estimate. Empty grades and invalid or unavailable credits are excluded. Zero and failed grades are valid. The estimate uses credit-weighted arithmetic. Institutional rules for repeats or exemptions can differ.
+- **Timetable** uses a separate list. Adding a course leaves it pending until a group or manual meeting is selected. The weekly grid checks overlaps across all selected meetings and keeps adjacent slots compatible. Export opens the localized print view for saving as PDF. Both selections are per-account and temporary. Agent 1 stored selections and grades in memory, so there is no account-owned history to migrate across a page reload. The existing browser-cache migration discards unowned pre-Agent-1 private values.
+- **Profile and recommendations** track passed, failed, and completed-without-result status separately from planning and grade practice. Set a curriculum year, desired credits, and interests in the profile. Chat can rank catalog courses by program, semester, missing requirements, declared results, and planned workload. It flags known missing requirements and unresolved eligibility. A suggested course has a source and explicit actions for opening details or adding it to either list. A place in the yearbook does not verify a current offering.
+- **Feedback** preserves answer-level thumbs and optional comments. Finish a topic to skip or add one optional rating from 1 to 5 while continuing the conversation. Administration shows actual feedback from the temporary accounts in that browser tab, with rating counts, averages, distributions, topics, response modes, and comments in the CSV report.
+
+Feature modules continue to own their views and rules. `DataAccess` shares the catalog, session cache, and AI request. `UserManagement` exposes academic progress through the existing session. A recommendation view reads structured results and calls the existing Grades and Schedule interfaces when the user selects an action. Central localization supplies all application-generated labels.
+
+## Agent 1 handoff reference
+
+The Agent 2 branch was created from the completed `feature/v2-localization-authentication` branch. The department identifiers are `softwareEngineering`, `computerScience`, and `informationSystems`. `SWBOT.user.Auth.currentUser()` exposes the signed-in profile without credentials. Student profiles contain `role`, `username`, `name`, `studentId`, `department`, `year`, and `semester`. `Auth.studyOptions(department)` is the shared source for the registration and profile selections.
+
+`SWBOT.api.courses()`, `course(code)`, and `groups(code)` expose catalog and group data. The catalog keeps original V2 course codes where they match the official yearbook. Meetings carry a stable `typeId` for translation. The Agent 1 baseline shared `picks` and `grades`. The current `SWBOT.cache.get()` and `update(callback)` expose the active account’s separate `gradeCourses`, `scheduleCourses`, and `chat`. Chat history preserves the text originally entered by the user and the structured data needed to render generated replies in the selected language. History items are `{ role: 'user', text }`, `{ role: 'bot', text, feedback }` for externally generated text, or `{ role: 'bot', reply, feedback }` for localized rule-based replies. A structured `reply` contains a translation `key` and may include `params`, `courseCode`, `average`, or a `sample` flag.
 
 Authentication and profile handling stay in `UserManagement`, localization in `Localization`, and cache and catalog access in `DataAccess`. The feature modules use those interfaces and retain their own calculations, rendering, and workflows. This keeps closely related operations together and limits the dependencies across feature directories.

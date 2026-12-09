@@ -30,6 +30,11 @@ window.SWBOT = window.SWBOT || {};
     }],
   ]);
   let currentProfile = null;
+  const PROGRESS_STATUSES = new Set(['completed', 'passed', 'failed']);
+  const EMPTY_ACADEMICS = Object.freeze({
+    progress: Object.freeze({}),
+    preferences: Object.freeze({ credits: null, interest: '', curriculumYear: '' }),
+  });
 
   function normalizeUsername(username) {
     return typeof username === 'string' ? username.normalize('NFKC').trim().toLowerCase() : '';
@@ -118,6 +123,41 @@ window.SWBOT = window.SWBOT || {};
       accounts.get(currentProfile.username).profile = currentProfile;
       SWBOT.bus.emit('data:changed', SWBOT.cache.get());
       return { profile: currentProfile };
+    },
+    academics() {
+      return accounts.get(currentProfile?.username)?.academics ?? EMPTY_ACADEMICS;
+    },
+    updateCourseProgress(code, status) {
+      if (currentProfile?.role !== 'student') return { error: 'auth.error.denied' };
+      code = normalizeStudentId(code);
+      if (!/^\d{4,8}$/.test(code) || (status !== '' && !PROGRESS_STATUSES.has(status))) {
+        return { error: 'progress.invalidCourse' };
+      }
+      const account = accounts.get(currentProfile.username);
+      const academics = this.academics();
+      const progress = { ...academics.progress };
+      if (status) progress[code] = status;
+      else delete progress[code];
+      account.academics = Object.freeze({ ...academics, progress: Object.freeze(progress) });
+      SWBOT.bus.emit('data:changed', SWBOT.cache.get());
+      return {};
+    },
+    updateAcademicPreferences(input) {
+      if (currentProfile?.role !== 'student') return { error: 'auth.error.denied' };
+      const credits = input.credits === '' ? null : Number(input.credits);
+      const interest = typeof input.interest === 'string' ? input.interest.trim() : '';
+      const curriculumYear = typeof input.curriculumYear === 'string' ? input.curriculumYear : '';
+      if ((credits !== null && (!Number.isFinite(credits) || credits <= 0 || credits > 60)) ||
+          interest.length > 100 || (curriculumYear && !/^\d{4}-\d{4}$/.test(curriculumYear))) {
+        return { error: 'progress.invalidPreferences' };
+      }
+      const account = accounts.get(currentProfile.username);
+      account.academics = Object.freeze({
+        ...this.academics(),
+        preferences: Object.freeze({ credits, interest, curriculumYear }),
+      });
+      SWBOT.bus.emit('data:changed', SWBOT.cache.get());
+      return {};
     },
     logout() {
       setSession(null);
