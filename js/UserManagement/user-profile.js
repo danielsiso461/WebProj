@@ -2,48 +2,91 @@ window.SWBOT = window.SWBOT || {};
 
 (function () {
   const { cls, esc } = SWBOT.ui;
+  const t = (...args) => SWBOT.i18n.t(...args);
   SWBOT.user = SWBOT.user || {};
+
+  function details(items) {
+    return `<dl class="grid grid-cols-2 gap-3 text-sm">${items.map(([label, value, direction = 'auto']) => `
+      <div class="min-w-0">
+        <dt class="text-slate-500">${t(label)}</dt>
+        <dd class="break-words font-medium"><bdi dir="${direction}">${esc(value)}</bdi></dd>
+      </div>`).join('')}</dl>`;
+  }
 
   SWBOT.user.UserProfile = {
     render(root) {
-      const s = SWBOT.cache.get();
-      if (!s.user) {
-        root.innerHTML = `
-          <h1 class="${cls.h1}">כניסה למערכת</h1>
-          <div class="grid gap-6 md:grid-cols-2">
-            <div id="up-login"></div>
-            <div id="up-register"></div>
-          </div>`;
-        SWBOT.user.Login.render(root.querySelector('#up-login'));
-        SWBOT.user.Register.render(root.querySelector('#up-register'));
-        return;
-      }
-      const credits = Object.keys(s.picks).reduce((sum, code) => sum + (SWBOT.api.course(code)?.credits || 0), 0);
+      const auth = SWBOT.user.Auth;
+      const profile = auth.currentUser();
+      if (!profile) return;
+      const isStudent = profile.role === 'student';
+      const account = [
+        ['auth.username', profile.username],
+        ['auth.role', t(isStudent ? 'auth.studentRole' : 'auth.adminRole')],
+      ];
+      const picked = isStudent ? Object.keys(SWBOT.cache.get().picks) : [];
+      const credits = picked.reduce((sum, code) => sum + (SWBOT.api.course(code)?.credits || 0), 0);
+      const academics = isStudent ? [
+        ['auth.name', profile.name],
+        ['auth.studentId', profile.studentId, 'ltr'],
+        ['auth.department', t('department.' + profile.department)],
+        ['auth.year', t('auth.yearValue', { number: SWBOT.i18n.number(profile.year) })],
+        ['auth.semester', t('auth.semesterValue', { number: SWBOT.i18n.number(profile.semester) })],
+        ['auth.coursesPicked', SWBOT.i18n.number(picked.length), 'ltr'],
+        ['auth.creditsPicked', SWBOT.i18n.number(credits), 'ltr'],
+      ] : [];
+
       root.innerHTML = `
-        <h1 class="${cls.h1}">הפרופיל שלי</h1>
+        <h1 class="${cls.h1}">${t('auth.profileTitle')}</h1>
         <div class="grid gap-6 md:grid-cols-3">
-          <section class="${cls.card} md:col-span-2">
-            <h2 class="${cls.h2}">פרטים אקדמיים</h2>
-            <dl class="grid grid-cols-2 gap-3 text-sm">
-              <div><dt class="text-slate-500">שם</dt><dd class="font-medium">${esc(s.user.name)}</dd></div>
-              <div><dt class="text-slate-500">מספר סטודנט</dt><dd class="font-medium">${esc(s.user.studentId)}</dd></div>
-              <div><dt class="text-slate-500">מחלקה</dt><dd class="font-medium">הנדסת תוכנה</dd></div>
-              <div><dt class="text-slate-500">שנה</dt><dd class="font-medium">שנה ${s.user.year}</dd></div>
-              <div><dt class="text-slate-500">קורסים במערכת</dt><dd class="font-medium">${Object.keys(s.picks).length}</dd></div>
-              <div><dt class="text-slate-500">נקודות זכות שנבחרו</dt><dd class="font-medium">${credits}</dd></div>
-            </dl>
-          </section>
-          <section class="${cls.card} space-y-3">
-            <h2 class="${cls.h2}">חשבון</h2>
-            <button id="up-logout" class="${cls.btnGhost} w-full">התנתק</button>
+          ${isStudent ? `<section class="${cls.card} md:col-span-2">
+            <h2 class="${cls.h2}">${t('auth.academicDetails')}</h2>
+            ${details(academics)}
+          </section>` : ''}
+          <section class="${cls.card} space-y-3${isStudent ? '' : ' md:col-span-2'}">
+            <h2 class="${cls.h2}">${t('auth.account')}</h2>
+            ${details(account)}
+            <button id="up-logout" class="${cls.btnGhost} w-full">${t('logout')}</button>
           </section>
         </div>
-        <div id="up-register" class="mt-6"></div>`;
-      SWBOT.user.Register.render(root.querySelector('#up-register'));
-      root.querySelector('#up-logout').onclick = () => {
-        SWBOT.cache.update((st) => {
-          st.user = null;
-        });
+        ${isStudent ? '<div id="up-edit" class="mt-6"></div>' : ''}`;
+
+      root.querySelector('#up-logout').onclick = () => auth.logout();
+      if (!isStudent) return;
+
+      const options = auth.studyOptions(profile.department);
+      const { yearOptions, semesterOptions } = SWBOT.user.StudyFields;
+      root.querySelector('#up-edit').innerHTML = `
+        <form id="profile-form" class="${cls.card} max-w-2xl space-y-4" novalidate>
+          <h2 class="${cls.h2}">${t('auth.editProfile')}</h2>
+          <div class="grid gap-4 sm:grid-cols-2">
+            <label class="block text-sm font-medium">${t('auth.name')}
+              <input name="name" dir="auto" required autocomplete="name" value="${esc(profile.name)}" class="${cls.input}" />
+            </label>
+            <label class="block text-sm font-medium">${t('auth.studentId')}
+              <input name="studentId" dir="ltr" required inputmode="numeric" value="${esc(profile.studentId)}" class="${cls.input}" />
+            </label>
+            <label class="block text-sm font-medium">${t('auth.year')}
+              <select name="year" class="${cls.input}">${yearOptions(options.years, profile.year)}</select>
+            </label>
+            <label class="block text-sm font-medium">${t('auth.semester')}
+              <select name="semester" class="${cls.input}">${semesterOptions(options.semesters, profile.semester)}</select>
+            </label>
+          </div>
+          <p id="profile-error" role="alert" data-draft-message class="text-sm text-rose-700"></p>
+          <button class="${cls.btn}" type="submit">${t('auth.saveProfile')}</button>
+        </form>`;
+
+      const form = root.querySelector('#profile-form');
+      form.onsubmit = (event) => {
+        event.preventDefault();
+        const { error } = auth.updateProfile(Object.fromEntries(new FormData(form)));
+        if (error) {
+          const notice = form.querySelector('#profile-error');
+          notice.dataset.draftMessage = error;
+          notice.textContent = t(error);
+          return;
+        }
+        SWBOT.ui.toastMessage('auth.profileSaved');
       };
     },
   };

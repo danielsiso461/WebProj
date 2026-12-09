@@ -1,0 +1,12 @@
+{
+  "name": "sw-bot",
+  "private": true,
+  "scripts": {
+    "start": "python3 -m http.server 4173 --bind 127.0.0.1",
+    "build:css": "tailwindcss -i styles/tailwind.css -o styles/swbot.css --content './index.html,./js/**/*.js' --minify",
+    "test": "node --test"
+  },
+  "devDependencies": {
+    "tailwindcss": "3.4.19"
+  }
+}

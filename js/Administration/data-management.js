@@ -1,21 +1,22 @@
 window.SWBOT = window.SWBOT || {};
 
 (function () {
-  const { cls } = SWBOT.ui;
+  const { cls, esc } = SWBOT.ui;
   SWBOT.admin = SWBOT.admin || {};
 
   SWBOT.admin.DataManagement = {
     render(root) {
+      const { t } = SWBOT.i18n;
       root.innerHTML = `
-        <h2 class="${cls.h2}">ניהול נתונים</h2>
-        <p class="mb-3 ${cls.muted}">הנתונים נשמרים בדפדפן זה בלבד (localStorage).</p>
+        <h2 class="${cls.h2}">${esc(t('admin.data'))}</h2>
+        <p class="mb-3 ${cls.muted}">${esc(t('admin.storage'))}</p>
         <div class="flex flex-wrap gap-2">
-          <button id="data-reset" class="${cls.btnGhost}">איפוס נתוני משתמש</button>
+          <button id="data-reset" type="button" class="${cls.btnGhost}">${esc(t('admin.reset'))}</button>
         </div>`;
       root.querySelector('#data-reset').onclick = () => {
-        if (!confirm('לאפס את כל הנתונים השמורים בדפדפן?')) return;
+        if (SWBOT.user.Auth.currentUser()?.role !== 'admin' || !confirm(t('admin.confirmReset'))) return;
         SWBOT.cache.reset();
-        SWBOT.ui.toast('הנתונים אופסו');
+        SWBOT.ui.toastMessage('admin.resetDone');
       };
     },
   };

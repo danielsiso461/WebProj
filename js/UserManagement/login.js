@@ -3,56 +3,52 @@ window.SWBOT = window.SWBOT || {};
 (function () {
   const { cls } = SWBOT.ui;
   SWBOT.user = SWBOT.user || {};
+  const t = (...args) => SWBOT.i18n.t(...args);
 
   SWBOT.user.Login = {
     render(root) {
       root.innerHTML = `
-        <h1 class="${cls.h1}">ברוכים הבאים ל-SW-BOT</h1>
-        <p class="${cls.muted} mb-6">בחרו את סוג הכניסה למערכת.</p>
-        <div class="grid gap-6 md:grid-cols-2">
-          <form id="student-login" class="${cls.card} space-y-3">
-            <h2 class="${cls.h2}">כניסה לסטודנטים</h2>
-            <label class="block text-sm font-medium">מספר סטודנט
-              <input name="studentId" inputmode="numeric" required class="${cls.input}" />
-            </label>
-            <label class="block text-sm font-medium">סיסמה (הדגמה, לפחות 4 תווים)
-              <input name="password" type="password" required minlength="4" class="${cls.input}" />
-            </label>
-            <button class="${cls.btn}">התחבר</button>
-          </form>
-          <form id="admin-login" class="${cls.card} space-y-3">
-            <h2 class="${cls.h2}">כניסה למנהל מערכת</h2>
-            <label class="block text-sm font-medium">שם משתמש
-              <input name="username" required class="${cls.input}" />
-            </label>
-            <label class="block text-sm font-medium">סיסמה (הדגמה, לפחות 4 תווים)
-              <input name="password" type="password" required minlength="4" class="${cls.input}" />
-            </label>
-            <button class="${cls.btn}">כניסה לניהול</button>
-          </form>
-        </div>
-        <p class="mt-6 text-xs text-slate-400">ההתחברות היא הדגמה בלבד ואינה בודקת סיסמה אמיתית.</p>`;
+        <h1 class="${cls.h1}">${t('auth.loginTitle')}</h1>
+        <form id="login-form" class="${cls.card} max-w-lg space-y-3" novalidate>
+          <label class="block text-sm font-medium">${t('auth.username')}
+            <input name="username" type="text" autocomplete="username" dir="auto" required class="${cls.input}" />
+          </label>
+          <label class="block text-sm font-medium">${t('auth.password')}
+            <input id="login-password" name="password" type="password" autocomplete="current-password" dir="ltr" required
+              data-password-toggle="login-password-toggle" class="${cls.input}" />
+          </label>
+          <button id="login-password-toggle" type="button" class="${cls.btnGhost}" aria-controls="login-password" aria-pressed="false">
+            ${t('auth.showPassword')}
+          </button>
+          <p id="login-error" role="alert" data-draft-message class="text-sm text-rose-700"></p>
+          <div class="flex flex-wrap items-center gap-3">
+            <button class="${cls.btn}" type="submit">${t('auth.signIn')}</button>
+            <a href="#/register" class="font-medium text-indigo-700 underline">${t('auth.createAccount')}</a>
+          </div>
+        </form>
+        <p class="mt-6 text-xs text-slate-500">${t('auth.demoNotice')}</p>`;
 
-      const enter = (user, route) => {
-        SWBOT.cache.update((s) => {
-          s.user = user;
-        });
-        SWBOT.ui.toast(`ברוכים הבאים, ${user.name}`);
-        location.hash = `#/${route}`;
+      const form = root.querySelector('#login-form');
+      const password = form.elements.namedItem('password');
+      const toggle = form.querySelector('#login-password-toggle');
+      toggle.onclick = () => {
+        const visible = password.type === 'password';
+        password.type = visible ? 'text' : 'password';
+        toggle.setAttribute('aria-pressed', String(visible));
+        toggle.textContent = t(visible ? 'auth.hidePassword' : 'auth.showPassword');
       };
 
-      root.querySelector('#student-login').onsubmit = (e) => {
-        e.preventDefault();
-        const id = e.target.studentId.value.trim();
-        const prev = SWBOT.cache.get().user;
-        const year = prev && prev.role === 'student' ? prev.year : 1;
-        enter({ role: 'student', studentId: id, name: `סטודנט/ית ${id}`, year }, 'home');
-      };
-
-      root.querySelector('#admin-login').onsubmit = (e) => {
-        e.preventDefault();
-        const username = e.target.username.value.trim();
-        enter({ role: 'admin', studentId: username, name: `מנהל/ת: ${username}`, year: null }, 'admin');
+      form.onsubmit = (event) => {
+        event.preventDefault();
+        const result = SWBOT.user.Auth.login(form.elements.namedItem('username').value, password.value);
+        if (result.error) {
+          const notice = form.querySelector('#login-error');
+          notice.dataset.draftMessage = result.error;
+          notice.textContent = t(result.error);
+          return;
+        }
+        SWBOT.ui.toastMessage('auth.welcome', { name: result.profile.name });
+        location.hash = result.profile.role === 'admin' ? '#/admin' : '#/home';
       };
     },
   };

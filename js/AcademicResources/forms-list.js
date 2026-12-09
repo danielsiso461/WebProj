@@ -6,13 +6,15 @@ window.SWBOT = window.SWBOT || {};
 
   SWBOT.resources.FormsList = {
     render(root) {
+      const { t } = SWBOT.i18n;
+      const forms = SWBOT.api.forms().map((form) => ({
+        title: form.id ? t(`resources.${form.id}.title`) : form.title,
+        desc: form.id ? t(`resources.${form.id}.description`) : form.desc,
+      }));
       root.innerHTML = `
-        <h2 class="${cls.h2}">טפסים</h2>
+        <h2 class="${cls.h2}">${esc(t('resources.forms'))}</h2>
         <ul class="divide-y divide-slate-100">
-          ${SWBOT.api
-            .forms()
-            .map((f) => `<li class="py-3"><div class="font-medium">${esc(f.title)}</div><div class="${cls.muted}">${esc(f.desc)}</div></li>`)
-            .join('')}
+          ${forms.map((form) => `<li class="py-3"><div class="font-medium">${esc(form.title)}</div><div class="${cls.muted}">${esc(form.desc)}</div></li>`).join('')}
         </ul>`;
     },
   };

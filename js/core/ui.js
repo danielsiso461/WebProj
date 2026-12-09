@@ -3,6 +3,20 @@ window.SWBOT = window.SWBOT || {};
 (function () {
   const ESC = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
   let toastTimer = null;
+  let localizedToast = null;
+
+  SWBOT.bus.on('language:changed', () => {
+    const el = document.getElementById('toast');
+    if (el && localizedToast) {
+      el.textContent = SWBOT.i18n.t(localizedToast.key, localizedToast.params);
+    }
+  });
+
+  SWBOT.bus.on('auth:changed', () => {
+    clearTimeout(toastTimer);
+    localizedToast = null;
+    document.getElementById('toast')?.remove();
+  });
 
   SWBOT.ui = {
     cls: {
@@ -17,7 +31,12 @@ window.SWBOT = window.SWBOT || {};
     esc(s) {
       return String(s).replace(/[&<>"']/g, (c) => ESC[c]);
     },
+    toastMessage(key, params) {
+      SWBOT.ui.toast(SWBOT.i18n.t(key, params));
+      localizedToast = { key, params };
+    },
     toast(msg) {
+      localizedToast = null;
       let el = document.getElementById('toast');
       if (!el) {
         el = document.createElement('div');
@@ -30,7 +49,10 @@ window.SWBOT = window.SWBOT || {};
       el.textContent = msg;
       el.style.opacity = '1';
       clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => (el.style.opacity = '0'), 2600);
+      toastTimer = setTimeout(() => {
+        el.style.opacity = '0';
+        localizedToast = null;
+      }, 2600);
     },
   };
 })();

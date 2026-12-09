@@ -1,7 +1,8 @@
 window.SWBOT = window.SWBOT || {};
 
 (function () {
-  const { cls, esc } = { cls: SWBOT.ui.cls, esc: SWBOT.ui.esc };
+  const { cls, esc } = SWBOT.ui;
+  const { t, courseName, number } = SWBOT.i18n;
   const FIRST = 8;
   const LAST = 20;
   const HOUR_PX = 48;
@@ -14,40 +15,74 @@ window.SWBOT = window.SWBOT || {};
     'bg-violet-100 border-violet-500 text-violet-900',
     'bg-teal-100 border-teal-500 text-teal-900',
   ];
+  const legacyTypes = { הרצאה: 'lecture', תרגול: 'tutorial', מעבדה: 'lab' };
+  const dayName = (index) => t('academic.day.' + index);
+  const groupName = (id) => t('academic.group', { group: number(id) });
+
+  function clock(hour) {
+    const minutes = Math.round(hour * 60);
+    return String(Math.floor(minutes / 60)).padStart(2, '0') + ':' + String(minutes % 60).padStart(2, '0');
+  }
+
+  function timeRange(meeting) {
+    return `${clock(meeting.start)}–${clock(meeting.end)}`;
+  }
+
+  function typeName(meeting) {
+    const type = meeting.typeId || legacyTypes[meeting.type];
+    return type ? t('academic.' + type) : meeting.type;
+  }
+
+  function localizedMeeting(meeting, withType) {
+    return t(withType ? 'academic.meetingWithType' : 'academic.meeting', {
+      day: dayName(meeting.day),
+      time: timeRange(meeting),
+      type: typeName(meeting),
+    });
+  }
+
+  SWBOT.schedule = SWBOT.schedule || {};
+  SWBOT.schedule.display = { group: groupName, meeting: localizedMeeting };
 
   function colorFor(code) {
-    let h = 0;
-    for (const ch of code) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
-    return PALETTE[h % PALETTE.length];
+    let hash = 0;
+    for (const char of code) hash = (hash * 31 + char.charCodeAt(0)) >>> 0;
+    return PALETTE[hash % PALETTE.length];
+  }
+
+  function cardColor(meeting, conflictSet) {
+    return conflictSet.has(meeting)
+      ? 'border-rose-600 bg-rose-100 text-rose-900'
+      : colorFor(meeting.code);
   }
 
   function grid(meetings, conflictSet) {
     const days = SWBOT.api.DAYS;
+    const columnWidth = 100 / days.length;
     const height = (LAST - FIRST) * HOUR_PX;
     const hourLabels = Array.from({ length: LAST - FIRST }, (_, i) => FIRST + i)
-      .map((h) => `<div class="absolute right-0 -translate-y-2 pr-2 text-xs text-slate-400" style="top:${(h - FIRST) * HOUR_PX}px">${h}:00</div>`)
+      .map((hour) => `<div class="absolute start-0 -translate-y-2 ps-2 text-xs text-slate-500" style="top:${(hour - FIRST) * HOUR_PX}px"><bdi dir="ltr">${clock(hour)}</bdi></div>`)
       .join('');
-    const blocks = meetings
-      .map((m) => {
-        const bad = conflictSet.has(m);
-        const top = (m.start - FIRST) * HOUR_PX + 2;
-        const h = (m.end - m.start) * HOUR_PX - 4;
-        return `<div class="absolute overflow-hidden rounded-md border-s-4 p-1 text-xs shadow-sm ${bad ? 'border-rose-600 bg-rose-100 text-rose-900' : colorFor(m.code)}"
-            style="top:${top}px;height:${h}px;right:${m.day * 20}%;width:20%" title="${esc(m.name)} · ${esc(m.type)}">
-          <div class="font-bold leading-tight">${esc(m.name)}</div>
-          <div>${esc(m.type)} · קבוצה ${esc(m.groupId)}</div>
-        </div>`;
-      })
-      .join('');
+    const blocks = meetings.map((meeting) => {
+      const top = (meeting.start - FIRST) * HOUR_PX + 2;
+      const blockHeight = (meeting.end - meeting.start) * HOUR_PX - 4;
+      const name = courseName(meeting);
+      const type = typeName(meeting);
+      return `<div class="absolute overflow-auto rounded-md border-s-4 p-1 text-xs shadow-sm ${cardColor(meeting, conflictSet)}"
+          style="top:${top}px;height:${blockHeight}px;inset-inline-start:${meeting.day * columnWidth}%;width:${columnWidth}%" title="${esc(name)} · ${esc(type)}">
+        <div class="font-bold leading-tight" dir="auto">${esc(name)}</div>
+        <div>${esc(type)} · ${esc(groupName(meeting.groupId))}</div>
+      </div>`;
+    }).join('');
     return `
-      <div class="overflow-x-auto">
+      <div class="hidden overflow-x-auto md:block print:hidden">
         <div class="min-w-[640px]">
-          <div class="mb-1 grid grid-cols-5 text-center text-sm font-bold text-slate-700" style="margin-right:${GUTTER_PX}px">
-            ${days.map((d) => `<div>יום ${d}</div>`).join('')}
+          <div class="mb-1 grid grid-cols-5 text-center text-sm font-bold text-slate-700" style="margin-inline-start:${GUTTER_PX}px">
+            ${days.map((_, index) => `<div>${esc(dayName(index))}</div>`).join('')}
           </div>
           <div class="relative rounded-lg border border-slate-200 bg-white" style="height:${height}px">
             ${hourLabels}
-            <div class="absolute bottom-0 top-0" style="right:${GUTTER_PX}px;left:0">
+            <div class="absolute bottom-0 top-0" style="inset-inline-start:${GUTTER_PX}px;inset-inline-end:0">
               ${Array.from({ length: LAST - FIRST }, (_, i) => `<div class="absolute inset-x-0 border-t border-slate-100" style="top:${i * HOUR_PX}px"></div>`).join('')}
               ${blocks}
             </div>
@@ -56,7 +91,23 @@ window.SWBOT = window.SWBOT || {};
       </div>`;
   }
 
-  SWBOT.schedule = SWBOT.schedule || {};
+  function agenda(meetings, conflictSet) {
+    return `<div class="space-y-3 md:hidden print:block">
+      ${SWBOT.api.DAYS.map((_, index) => {
+        const forDay = meetings.filter((meeting) => meeting.day === index).sort((a, b) => a.start - b.start);
+        if (!forDay.length) return '';
+        return `<section class="print:break-inside-avoid">
+          <h2 class="mb-1 text-sm font-bold">${esc(dayName(index))}</h2>
+          <ul class="space-y-1">
+            ${forDay.map((meeting) => `<li class="rounded-md border-s-4 p-2 text-sm ${cardColor(meeting, conflictSet)}">
+              <strong class="block" dir="auto">${esc(courseName(meeting))}</strong>
+              <span><bdi dir="ltr">${timeRange(meeting)}</bdi> · ${esc(typeName(meeting))} · ${esc(groupName(meeting.groupId))}</span>
+            </li>`).join('')}
+          </ul>
+        </section>`;
+      }).join('')}
+    </div>`;
+  }
 
   SWBOT.schedule.rules = {
     setPick(code, on) {
@@ -106,25 +157,34 @@ window.SWBOT = window.SWBOT || {};
       const pairs = SWBOT.schedule.rules.conflicts(meetings);
       const conflictSet = new Set(pairs.flat());
       const hours = SWBOT.schedule.rules.weeklyHours(meetings);
+      const credits = Object.keys(picks).reduce((sum, code) => sum + (SWBOT.api.course(code)?.credits || 0), 0);
 
       const banner = pairs.length
         ? `<div role="alert" class="rounded-lg border border-rose-300 bg-rose-50 p-3 text-sm text-rose-800">
-             נמצאו ${pairs.length} התנגשויות: ${pairs
-               .map(([a, b]) => `${esc(a.name)} ו-${esc(b.name)} (יום ${SWBOT.api.DAYS[a.day]} ${a.start}:00)`)
-               .join('; ')}
+             ${esc(t('schedule.conflicts', { count: number(pairs.length) }))}
+             <ul class="mt-1 list-inside list-disc">
+               ${pairs.map(([a, b]) => `<li>${esc(t('schedule.conflict', {
+                 first: courseName(a), second: courseName(b), day: dayName(a.day), time: clock(Math.max(a.start, b.start)),
+               }))}</li>`).join('')}
+             </ul>
            </div>`
-        : `<div class="rounded-lg border border-emerald-300 bg-emerald-50 p-3 text-sm text-emerald-800">אין התנגשויות במערכת</div>`;
+        : `<div class="rounded-lg border border-emerald-300 bg-emerald-50 p-3 text-sm text-emerald-800">${esc(t('schedule.noConflicts'))}</div>`;
 
       root.innerHTML = `
-        <h1 class="${cls.h1}">מערכת שעות שבועית</h1>
+        <h1 class="${cls.h1}">${esc(t('schedule.title'))}</h1>
         <div class="space-y-4">
           ${banner}
-          <div class="${cls.card}">
-            ${meetings.length ? grid(meetings, conflictSet) : `<p class="${cls.muted} py-16 text-center">בחר קורסים מדף הקורסים או מהצ׳אט כדי להציג את המערכת</p>`}
-            <p class="mt-3 text-sm text-slate-600">שעות שבועיות לפי יום: ${SWBOT.api.DAYS.map((d, i) => `${d} ${hours[i]}`).join(' · ')}</p>
+          <div class="${cls.card} min-w-0">
+            ${meetings.length
+              ? `<p class="${cls.muted} mb-3">${esc(t('academic.demoData'))}</p>${grid(meetings, conflictSet)}${agenda(meetings, conflictSet)}`
+              : `<p class="${cls.muted} py-16 text-center">${esc(t('schedule.empty'))}</p>`}
+            <p class="mt-3 text-sm text-slate-600">${esc(t('schedule.hoursByDay'))}: ${hours.map((value, index) =>
+              esc(t('schedule.dailyHours', { day: dayName(index), hours: number(value) })),
+            ).join(' · ')}</p>
+            <p class="mt-1 text-sm text-slate-600">${esc(t('schedule.selectedCredits', { credits: number(credits) }))}</p>
           </div>
-          <div class="grid gap-6 md:grid-cols-2">
-            <section id="sb-groups" class="${cls.card}"></section>
+          <div class="grid gap-6 md:grid-cols-2 print:hidden">
+            <section id="sb-groups" class="${cls.card} min-w-0"></section>
             <section id="sb-export" class="${cls.card}"></section>
           </div>
         </div>`;

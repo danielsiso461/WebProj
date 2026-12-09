@@ -1,7 +1,7 @@
 window.SWBOT = window.SWBOT || {};
 
 (function () {
-  const { cls } = SWBOT.ui;
+  const { cls, esc } = SWBOT.ui;
   SWBOT.admin = SWBOT.admin || {};
 
   SWBOT.admin.ReportsExport = {
@@ -18,10 +18,11 @@ window.SWBOT = window.SWBOT || {};
       URL.revokeObjectURL(url);
     },
     render(root) {
-      root.innerHTML = `<button id="csv-export" class="${cls.btnGhost}">ייצוא דוח שימוש ל-CSV</button>`;
+      const { t } = SWBOT.i18n;
+      root.innerHTML = `<button id="csv-export" type="button" class="${cls.btnGhost}">${esc(t('admin.exportCsv'))}</button>`;
       root.querySelector('#csv-export').onclick = () => {
-        const st = SWBOT.admin.UsageStatistics.stats();
-        const rows = [['מדד', 'ערך'], ...Object.entries(st)];
+        if (SWBOT.user.Auth.currentUser()?.role !== 'admin') return;
+        const rows = [[t('admin.metric'), t('admin.value')], ...SWBOT.admin.UsageStatistics.rows()];
         SWBOT.admin.ReportsExport.download('usage-report.csv', rows);
       };
     },
