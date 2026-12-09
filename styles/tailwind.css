@@ -1,0 +1,17 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html[lang="ar"] body {
+    font-family: system-ui, "Noto Sans Arabic", Arial, sans-serif;
+  }
+
+  main, section, nav {
+    min-inline-size: 0;
+  }
+
+  button, a {
+    overflow-wrap: anywhere;
+  }
+}

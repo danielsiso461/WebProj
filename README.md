@@ -1,219 +1,54 @@
-# צעד ראשון — העוזר האקדמי של בראודה
+# SW-BOT
 
-יישום עברי ב־RTL למתעניינים ולסטודנטים חדשים בכל תכניות התואר הראשון והשני שמופיעות בניווט הרשמי של המכללה. זהו כלי בלתי רשמי: הנוסח העדכני של המכללה קובע, ואין לראות בהצעה אישור רישום או זכאות לתואר.
+SW-BOT is a static academic assistant for Braude College of Engineering. The application on `feature/v2-localization-authentication` is based on the uploaded V2 archive, imported unchanged in commit `02743e5ee142acbabbacc3010eef4ea2b5ed1c88`. The approved Section H architecture is the reference for the feature directories and shared services.
 
-היישום הקיים הורחב, ולא נבנה מחדש. מתכנן הלימודים, הצ׳אט והממשק נשמרו ונוספו להם בחירת תואר ושנת כניסה, מאגרים נפרדים, FAQ היררכי ותיעוד מקורות.
+Baseline validation found that the Tailwind CDN was blocked in the Cloud environment, student and administrator sign-in accepted unverified input, the blocked admin route kept its hash, and students could open the announcement editor. The feature changes address these findings.
 
-## הפעלה ובדיקות
+## Run locally
 
-דרושים Node.js 22 ומעלה ו־Python 3 לחיפוש הציבורי בזמן השאלה. נבדק עם Node.js 24.22.1. אין תלויות npm להתקנה ואין צורך במפתח API.
+Serve this directory over HTTP with Python 3:
 
 ```sh
-cd /workspace/WebProj
 npm start
 ```
 
-ברירת המחדל היא האזנה מקומית בפורט 3000. אפשר להגדיר `PORT` ו־`HOST` בהתאם לסביבת הפיתוח.
+Open `http://127.0.0.1:4173/`. The equivalent command without npm is `python3 -m http.server 4173 --bind 127.0.0.1`. The browser loads the checked-in Tailwind stylesheet and needs no network access or runtime package installation.
+
+Use Node.js 22 or later for tests and development. After changing Tailwind classes, rebuild the checked-in stylesheet:
 
 ```sh
-npm run check
+npm ci
+npm run build:css
 npm test
-npm run test:browser
-npm run test:python
-npm run report
 ```
 
-בדיקת הדפדפן דורשת Chromium ב־PATH, או משתנה `CHROMIUM` עם נתיב לבינארי. היא מפעילה דפדפן headless עם `--no-sandbox` לצורך סביבת הענן המבודדת, ושרת מקומי זמני. בדיקות HTTP ודפדפן דורשות גישת loopback; אם כלי הרצה חוסם רשת מקומית, יש להריצן בהקשר המאושר לגישה זו. מידע מקומי ובדיקות אוטומטיות רגילות פועלים גם ללא גישה לאתר המכללה. החיפוש העדכני דורש חיבור מותר לאתר; בכשל הוא משאיר את התקציר המקומי זמין.
+## Demonstration accounts
 
-## שימוש
+| Role | Username | Password |
+| --- | --- | --- |
+| Administrator | `admin` | `SWBotAdmin123!` |
+| Student | `student` | `Student123!` |
 
-1. בכרטיסיית התכנון בוחרים תואר ראשון או שני, תכנית ושנת כניסה. לכל בחירה מוצג כיסוי הנתונים לפני ההמשך.
-2. לאחר הבחירה אפשר לסנן שנת לימוד וסמסטר, לסמן קורסים שהושלמו וימים מועדפים. קורס עם דרישות לא פתורות אינו מאושר אוטומטית לבחירה.
-3. אפשר לעבור ל״מאגר ידע ושאלות״, להרחיב נושאים ותתי־נושאים ולחפש לפי שאלה, מונח או קוד קורס.
-4. בצ׳אט אפשר לנסח שאלה חופשית. מנגנון החיפוש מציג מיד תקצירים מקומיים מהתכנית והשנתון שנבחרו, ובנפרד פונה לשרת לחיפוש במקורות ציבוריים לפי הנושא והתואר. ללא בחירת תואר החיפוש במידע הכללי בלבד.
-5. החלפת תואר מאפסת קורסים שהושלמו, בחירות, תוצאות ושיחה, ומסירה את הידע הייחודי לתואר הקודם. אין העתקת קורסים בין תכניות.
-6. ניתן לטעון JSON מקומי של תכנית ומערכת שעות לפי הסכמה להלן. קובץ של תואר או שנתון אחרים נדחה. הטעינה נשארת בדפדפן ומתאפסת ברענון.
+Use the same sign-in form for both accounts. To try registration, create a student account with a unique username and then sign in without refreshing. Usernames are compared after normalization. The administrator username is reserved. Academic year and semester options are demonstration selections, and registration does not fetch a department’s official study plan.
 
-היישום אינו מבקש סיסמאות, אינו נכנס לתחנות מידע פרטיות ואינו שומר שאלות, מידע אישי או קורסים שהושלמו בשרת/עוגיות/localStorage. אין להקליד פרטים אישיים או להעלות אבחונים רפואיים. קישורים רשמיים נפתחים בדפדפן לצורך עיון עצמאי; שירותים פרטיים נשארים מחוץ ליישום.
+Credentials, authentication, and route guards are implemented entirely in JavaScript for this demo. Anyone with browser developer tools can inspect the hardcoded demo credentials and bypass frontend authorization. Use fictitious registration details. Production use requires server-side authentication and authorization.
 
-## תכניות וכיסוי נוכחי
+Registration, active sessions, selected courses, grades, chat history, and feedback are stored in memory. Signing out removes access to the current account’s private state. Signing back into the same account before refreshing restores that state. Refreshing clears temporary registrations, sessions, and private data. The browser cache retains language and announcements. Legacy cached identities and private data had no reliable account binding, so the migration discards them and keeps the public cache fields. Student passwords never go into browser storage.
 
-זוהו באתר הרשמי **15 תכניות**: **11 לתואר ראשון**, לרבות שני מסלולים דו־חוגיים, ו־**4 לתואר שני**. הופעה באתר אינה אימות של הרשמה פתוחה או של מצב הסמכה. תעודות הוראה ומכינות אינן תארי B.Sc./M.Sc. ואינן כלולות ברשימה.
+## Localization
 
-- לכל 15 התכניות יש רשומת תכנית ומאגר נפרד לשנת הכניסה **2026–2027**. שנות כניסה אחרות אינן נחשבות מאומתות ולא ממוחזר אליהן שנתון אחר.
-- נבדקו **423 רשומות קורסים** ב־**12 תכניות**. הן כוללות שדות טבלה חלקיים, ולא קטלוג מלא או בדיקת זכאות לתואר. קורס משותף לשתי תכניות נספר בנפרד בכל מאגר.
-- לתוכנה B.Sc. יש 44 רשומות מטבלאות סמסטרים 1–8 וטיפול בדרישות קדם פשוטות ובצמודים ידועים. תנאים מורכבים כמו ציוני שפה, פטורים ומסלולים נשארים חסומים לבדיקה ידנית.
-- בתכניות האחרות שנפתחו אומתו מזהים, שמות ונ״ז כשהם ברורים. דרישות קדם לא הוסקו מהיעדרן; הן נשמרות כ־null. לתואר שני לא הומצאה המלצת סמסטר או סיווג חובה/בחירה/השלמה.
-- להנדסת חשמל ולשני המסלולים הדו־חוגיים עדיין אין רשומות קורסים טעונות. הממשק והמידע הכללי פועלים גם עבורם ומציגים את החסר.
-- מאגרי ה־FAQ כוללים **469 תשובות**, ובהן **15 תשובות משותפות**. רוב התשובות הנוספות הן תקצירי שדות קורסים, ולא מאות נהלים שנקראו במלואם.
+Hebrew is the default. Hebrew and Arabic use right-to-left layout, and English uses left-to-right layout. The language selector is available on every screen and stores the preference in the browser. Language changes keep the current route, session, and live application state.
 
-הפירוט המחייב של הכיסוי, הקישורים וקודי HTTP נמצא ב־[דוח המקורות](docs/SOURCE_REPORT.md). רשימת המסמכים והבדיקות החסרים נמצאת ב־[מסמכים חסרים](docs/MISSING_SOURCE_DOCUMENTS.md). שני הדוחות נוצרים מחדש באמצעות `npm run report`.
+`js/Localization/translation-service.js` exposes `SWBOT.i18n.t(key, params)`, `lang()`, `setLang(language)`, `date(value)`, `number(value, options)`, `searchText(value)`, and `courseName(course, language?)`. Templates are resolved at render time. Add a key to the applicable file in `js/Localization/` as an array of Hebrew, Arabic, and English strings, in that order. Parameters use `{name}` syntax. Pass translated strings through the existing HTML escaping utility when inserting them into markup.
 
-## שעות וקבוצות
+`course-names.js` maps stable catalog course codes to Arabic and English display names. Add a translation under the original code when introducing a course. The generated `catalog-data.js` stays the source for the Hebrew name and academic fields. The localized course names are application translations. V2 contains no course descriptions. The data-fetching script remains in `scripts/fetch-software-courses.mjs`.
 
-החיפוש הציבורי בידיעון נפתח ללא אימות משתמש. בחמישה חיפושי קורסים הקשורים לתוכנה נצפו **35 רכיבי הוראה עם שעות**; **26 מופעים ללא שעות** הושמטו. קוד הקורס, סוג הרכיב, מזהה הקבוצה, הסמסטר והשעות נשמרו עם מקור ותאריך.
+Built-in FAQ entries, forms, and announcements are demo content with translated versions. Announcements authored or edited in the app are shown as written. Simulated schedule groups and meeting times must be checked against the college before use.
 
-מכיוון שלא אומתו כל קשרי ההרצאה/תרגול/מעבדה והשיוך למחלקה, הרכיבים מוצגים לבדיקה ידנית של חפיפות בלבד. הם **אינם** מוצגים כאפשרויות רישום מלאות או כהבטחה למקום. גם קבוצה מלאה או עם רשימת המתנה מסומנת לפי תמונת המצב המקורית. יש לבדוק את המקור העדכני לפני החלטה.
+## Agent 2 handoff
 
-מנוע יצירת החלופות האמיתי פועל רק בחלון הכנה מאומת לפני הרישום ועל קובץ עם קבוצות רישום מלאות שכל קשריהן נבדקו, או על נתוני דוגמה שסופקו ומסומנים `demonstration`. אין נתוני שעות פיקטיביים ביישום. נתוני הבדיקות סינתטיים בלבד ואינם מוצגים במצב הרגיל.
+Create Agent 2’s branch from the completed `feature/v2-localization-authentication` branch. The department identifiers are `softwareEngineering`, `computerScience`, and `informationSystems`. `SWBOT.user.Auth.currentUser()` exposes the signed-in profile without credentials. Student profiles contain `role`, `username`, `name`, `studentId`, `department`, `year`, and `semester`. `Auth.studyOptions(department)` is the shared source for the registration and profile selections.
 
-## מבנה הנתונים והפרדה בין תכניות
+`SWBOT.api.courses()`, `course(code)`, and `groups(code)` expose catalog and group data. The catalog and course selection still use the original V2 identifiers. Meeting objects carry a stable `typeId` for translation. `SWBOT.cache.get()` and `update(callback)` expose the active account’s `picks`, `grades`, and `chat`. Existing course selection is shared by the schedule and grade calculator in this branch. Chat history preserves the text originally entered by the user and the structured data needed to render generated replies in the selected language. History items are `{ role: 'user', text }`, `{ role: 'bot', text, feedback }` for externally generated text, or `{ role: 'bot', reply, feedback }` for localized rule-based replies. A structured `reply` contains a translation `key` and may include `params`, `courseCode`, `average`, or a `sample` flag.
 
-```text
-data/programs.json                         רשימת התכניות ושנות הכניסה עם כיסוי ומקורות
-data/programs/<programId>/<entryYear>.json  מאגר נפרד לכל תכנית ושנה
-data/shared-knowledge.json                 FAQ משותף: טפסים, נהלים, בחינות, שירותים ומלגות
-data/sources.json                          כתובות, כותרות, שנתון, תאריך ורמת אימות
-data/source-report.json                    בדיקות HTTP, כיסוי וחוסרים
-```
-
-כל מאגר תכנית כולל:
-
-```text
-schemaVersion: 1
-programId: מזהה תכנית יציב מתוך programs.json
-entryYear: "YYYY-YYYY"
-coverage: תיאור רמת הכיסוי
-academic: תכנית לימודים לפי הסכמה שלהלן
-knowledge:
-  programId, entryYear
-  categories:
-    id, title, subcategories:
-      id, title, entries:
-        id, question, answer, keywords, sourceIds
-        academicYear, retrievedAt, verificationStatus
-observed: מפגשים שנצפו, שאינם בהכרח קבוצות רישום שלמות
-```
-
-`public/programs.js` בודק את זהות התואר והשנתון לפני מיזוג או טעינה. מסלולים עם אותו שם ברמות תואר שונות, למשל תוכנה B.Sc. ותוכנה M.Sc., מקבלים מזהים וקבצים שונים. השרת חושף רק תכניות ושנים שמופיעות במרשם; הוא אינו מאפשר לקרוא נתיב קובץ חופשי.
-
-`data/academic.json` ונתוני התוכנה המקוריים נשמרו לתאימות לבדיקות ולנתיבים הקיימים; הממשק משתמש כעת במאגרים התחומים לפי תכנית ושנה.
-
-## סכמה לייבוא תכנית ומערכת
-
-זהו תיאור טיפוסים, **לא** נתונים אקדמיים לדוגמה:
-
-```text
-schemaVersion: 1
-programId: מזהה התכנית שנבחרה
-curriculumYear: "YYYY-YYYY" — חייב להתאים לשנתון שנבחר
-status: "verified" | "unavailable"
-sourceUrl: מקור HTTPS לתכנית
-verifiedAt: "YYYY-MM-DD" | null
-notice: הערת כיסוי
- timetable:
-  status: "verified" | "demonstration" | "unavailable"
-  academicYear: "YYYY-YYYY"
-  semester: 1 | 2
-  sourceUrl: מקור HTTPS לשעות או לדוגמה שסופקה
-  validFrom, validUntil: "YYYY-MM-DD" | null
- courses:
-  id, name: מזהה ושם מדויקים מהמקור
-  year: 1..4
-  semester: 1 | 2
-  recommendedSemester: מספר הסמסטר בתכנית, אם ידוע
-  credits: מספר | null
-  prerequisites: מערך מזהי קורסי קדם, [] רק כשאומת שאין, null כשלא פתור
-  corequisites: מערך קורסים צמודים שזוהו; אין להסיק ממנו שכל התנאים פוענחו
-  requirementsText, requirementsStatus: תיעוד התנאים והכיסוי
-  sourceUrl, academicYear, retrievedAt, verificationStatus
-  groups:
-   id: מזהה אמיתי של אפשרות רישום מלאה
-   sourceUrl, verifiedAt
-   meetings:
-    day: 0..5 — ראשון עד שישי
-    start, end: "HH:MM" — שעון המכללה
-```
-
-אם המלצת הסמסטר אינה ידועה, `year` ו־`semester` חייבים להיות שניהם `null` יחד עם `recommendationStatus: "unknown"`; הרשומה תופיע בידע אך לא כהמלצה לסמסטר מסוים. דרישות מורכבות נשמרות כלא פתורות. יש לכלול ברשימה את מזהי קורסי הקדם הנדרשים.
-
-כל קבוצה ב־`groups` חייבת לכלול **ביחד** את כל ההרצאות, התרגולים והמעבדות המחייבים באותה אפשרות. אין להכניס הרצאה ותרגול כחלופות עצמאיות. המנוע דורש קורסי קדם שהושלמו, בודק שצמודים הושלמו או נבחרו ביחד, מסנן ימים ומזהה חפיפות. הוא מציע עד 12 חלופות ומגביל את החיפוש ל־20,000 ביקורים, ומציין אם נחתך.
-
-ייבוא בודק מבנה, תאריכים, מזהים וזהות תכנית ושנה. הוא **אינו מוכיח אמינות מקור** או זכאות לרישום. אין להשתמש בקובץ ממקור לא אמין. פטורים, OR, תנאי ציונים וכללים אחרים מחייבים בדיקה ידנית ולא המרה שרירותית למערך AND.
-
-## מידע כל השנה והרכבת מערכת לפני הרישום
-
-הצ׳אט, ה־FAQ, בחירת התואר, קורסים ומקורות זמינים כל השנה. רק **יצירת מערכת לרישום אמיתי** תלויה בחלון הכנה מתועד ובשעות מתאימות.
-
-`data/planning-windows.json` שומר חלון נפרד לכל תכנית, שנת כניסה, שנת לימודים וסמסטר. הרשימה ריקה כעת בכוונה: לא אומתו מועדי רישום מתאימים ואין המצאת תאריכים. כל חלון דורש:
-
-```text
-programId, entryYear, academicYear, semester
-status: verified
-planningOpensAt, planningClosesAt, registrationOpensAt, verifiedAt
-sourceUrl: מקור רשמי למועד הרישום
-```
-
-כל הזמנים הם ISO 8601 מלא עם Z או offset. התצוגה והבדיקה של תוקף שעות משתמשות באזור הזמן Asia/Jerusalem. שעת פתיחת ההכנה היא החלטת תפעול לאחר בדיקת הנתונים; היא אינה מוצגת כמועד שקבעה המכללה. חלון ההכנה מסתיים לכל המאוחר בפתיחת הרישום, בהתאם לדרישת המוצר. ללא חלון, לפני פתיחתו, לאחר סגירתו או בהיעדר שעות מתאימות — המערכת מסבירה מדוע ההרכבה סגורה, ושאר הכלים נשארים פעילים. בדיקת המנוע עצמה אוכפת זאת גם מעבר לכפתור בממשק.
-
-לקראת כל סמסטר:
-
-```sh
-npm run semester:check -- --program bsc-software --entry-year 2026-2027 --academic-year 2026-2027 --semester 1
-```
-
-קוד יציאה 0 מציין זמינות להרכבה; 2 מציין שנתונים/חלון הכנה עדיין חסרים, ולא שהיישום הפסיק לעבוד; 1 מציין פרמטרים לא תקינים. הפקודה מציגה את החוסרים והמקורות לעדכון, ואינה מאשרת נתונים או רושמת קורסים בעצמה. יש לבצע את תהליך רענון המקורות והבדיקה הידנית המתועד להלן לפני פתיחת חלון חדש. אין תהליך אוטומטי שמבטיח שהמכללה כבר פרסמה מידע עתידי.
-
-נתוני `demonstration` מיובאים נשארים תרגול נפרד ומסומן, גם מחוץ לחלון הרישום; הם לעולם אינם פותחים הרכבה אמיתית. המפגשים הישנים שנצפו בידיעון נשארים מוצגים כתמונת מצב לבדיקת חפיפות, ולא כנתוני רישום עדכניים.
-
-## איך הבוט מוצא מידע עדכני
-
-`POST /api/search` מקבל שאלה וזהות תכנית/שנה בלבד. השרת בוחר בעצמו מקורות לפי נושא — טפסים, נהלים ובחינות, מלגות, שירותים, ידיעון או שנתון התואר הנבחר — וקורא עד שני עמודים רשמיים. קישורים רלוונטיים מתוך אותם עמודים מוצגים לצד קטעי המקור, HTTP ומועד הבדיקה. נתוני תואר שני מוגבלים לעוגן התכנית המתאימה במסמך המשותף. שאלת קוד קורס לא מקבלת קטע על קוד אחר.
-
-`lib/live-search.js` מרכז ניתוב, תור ומטמון; `scripts/live-retrieve.py` קורא עמודים ציבוריים דרך ההגדרות המורשות של הסביבה. נשמרים robots.txt, TLS, בדיקות redirect ודומיינים רשמיים בלבד; אין חיפוש בנתיבים שנאסרו ב־robots, עקיפת CAPTCHA או כניסה לחשבונות. קישורי PDF/DOCX יכולים להימצא ברשימה, אך החיפוש אינו טוען שקרא או פירש אותם.
-
-תוכן בזיכרון נשמר עד 10 דקות, בדיקה שנכשלה עד דקה, עד 32 קבוצות מקורות ובקצב מוגבל עם תור קצר. תוצאות במטמון נושאות את זמן האחזור המקורי. לא נשמרות שאלות או מידע אישי, והשאלה עצמה אינה מועברת בשאילתת חיפוש לאתר המכללה. בכשל רשת או עומס מוצגת הודעה והמידע המקומי נשאר זמין. קטעים מוצגים כטקסט בלבד ולא כהוראות למודל שפה. אין כאן AI ואין הסקת זכאות אישית.
-
-תוצאת חיפוש אינה מעדכנת אוטומטית את נתוני הקורסים או מועדי הרישום: אלה דורשים בדיקה לפי התהליך המתועד. נוספה בדיקה אמיתית של איתור ״טופס בקשת פטור״ מתוך מאגר הטפסים הרשמי, בנוסף לבדיקות מבודדות של שגיאות, מטמון והפרדת תארים.
-
-## רענון ידני וחוזר של בסיס הידע
-
-Python 3 משמש גם לחיפוש הציבורי בזמן השאלה וגם לכלי המחקר, ללא חבילות צד שלישי. הרענון נעשה במפורש ומפיק ראיות/מועמדים מחוץ למאגר; הוא אינו מחליף אוטומטית ידע שנבדק.
-
-1. בדקו את מדיניות הגישה של הסביבה. נדרשים הדומיינים הרשמיים `w3.braude.ac.il`, `info.braude.ac.il` ולעיתים `braude.ac.il`. אין לשנות נתיבי רשת כדי לעקוף חסימה.
-2. הריצו מחקר מוגבל, למשל:
-
-```sh
-npm run sources:refresh -- --output /tmp/braude-review --limit 38
-```
-
-הסקריפט קורא robots.txt, מגביל קצב ללפחות 1.2 שניות בין בקשות, מגביל כל מסמך ל־4MB ועוקב רק אחר קישורים רלוונטיים בדומיינים הרשמיים. אפשר לבחור 1–100 עמודים ומסמכים. תשובות 401/403/429/503, בעיות robots וחריגות גודל נשמרות ולא נעקפות. יש לעצור ולבדוק תנאי שימוש נוספים אם יפורסמו, ולא להמשיך אם הם אוסרים זאת. לא נעשה שימוש בתוכן פרטי או פתרון CAPTCHA.
-
-3. מתוך קובץ ה־HTML של דף הבית שהורד, גלו את רשימת התארים מחדש:
-
-```sh
-npm run programs:discover -- --homepage /tmp/braude-review/HOMEPAGE_HASH.html --output /tmp/braude-program-review
-```
-
-ה־hash מופיע ב־manifest של המחקר. יש לבדוק ידנית שהרשימה כוללת את כל קישורי B.Sc./M.Sc. בניווט הרשמי וששינויי שמות/מזהים אינם יוצרים כפילות. שנתון כללי לתואר שני עשוי להכיל כמה תכניות בעוגנים שונים; אין לערבב ביניהם. תכניות חדשות ושנות כניסה חדשות מוסיפים למרשם רק לאחר אימות המקור.
-
-4. חלצו **מועמדים** מטבלאות מקור שנבדקו, לדוגמה:
-
-```sh
-python3 scripts/extract-curriculum.py --html /tmp/software-source.html --output /tmp/software-candidate.json
-python3 scripts/extract-program-courses.py --html /tmp/program-source.html --url 'OFFICIAL_VERIFIED_URL' --retrieved-at YYYY-MM-DD --output /tmp/course-candidates.json
-```
-
-הכלי הראשון ייעודי למבנה שנתון תוכנה 2026–2027. הכלי הכללי לוקח את רצף הסמסטרים הראשי הראשון בלבד; מסלולים חלופיים אינם מתמזגים אוטומטית. לתואר שני אפשר `--master` רק לאחר בידוד המקטע הנכון מהמקור; יש לסווג חובה/בחירה/השלמה ולבדוק סמסטרים בנפרד. תאריך האחזור חייב לבוא מה־manifest של המסמך, ולא מתאריך הרצת חילוץ מאוחר.
-
-5. השוו את המועמדים לטבלאות, למקרא, להדגשות ולהערות השוליים. בדקו שמספר מזהה אינו כולל ספרת הערת שוליים, שנ״ז לא נקראו מעמודת שעות ושלא אוחדו מסלולים שונים. שדות לא ברורים נשארים null. שמרו תקציר קצר בלבד והשתמשו ב־sourceIds/URLs; אין צורך להכניס עמודים מוגנים שלמים למאגר.
-6. לשעות: השתמשו רק בחיפוש הציבורי הרגיל ובקודים מאומתים. כלי `extract-timetable.py` מפיק רכיבים למועמד לבדיקה ואינו מאשר קשרי רישום. יש לתעד גם את פרמטרי החיפוש ושנת המערכת, ולהשמיט רכיב ללא שעות. במקרה של חסימה אפשר להשתמש במסמך ציבורי מ־docs עם שיוך תכנית ושנה. נתוני דוגמה יסומנו demonstration.
-7. עדכנו ידנית את `data/programs/<programId>/<year>.json`, את רשומות המקור, רמת הכיסוי במרשם ורישומי HTTP ב־source-report.json. תוכן כללי שייך ל־shared-knowledge.json, לא לעותק נפרד לכל תואר. מאגר של שנה חדשה חייב להיות קובץ נפרד.
-8. הריצו `npm run report`, `npm run check`, `npm test` ו־`npm run test:browser`. בדקו גם את הודעות החוסר וההפרדה בין תארים, לא רק דוגמה שבה יש נתונים.
-
-במהלך המחקר נקראה גם מדיניות הפרטיות הציבורית. נשמרו מגבלות robots, לא נעשה ניסיון לקבל אישור שימוש רחב להעתקת האתר, ונשמרו במאגר רק מטא־נתונים ותקצירי עובדות. אין לסרוק את כל האתר או להניח ש־robots.txt הוא רישיון לתוכן.
-
-## AI ו־Gemini
-
-לא נמצא `GEMINI_API_KEY` בסביבה. מסלול Gemini האופציונלי לא הופעל ולא נשלחות שאלות לשירות חיצוני. ה־FAQ המקומי והחיפוש העדכני במקורות ציבוריים פועלים ללא מודל; אין כאן התחזות למודל שפה. שילוב עתידי צריך להשתמש במפתח בצד שרת בלבד, לאחזר רק את הידע המתאים לתואר ולשנה, לטפל בהגבלות קצב ובשגיאות ולא לאפשר השלמת עובדות שאינן במקורות.
-
-## מגבלות שנותרו
-
-- אימות מלא של דרישות קדם, צמודים, מסלולים וקורסי בחירה לכל התכניות.
-- נתוני תכנית להנדסת חשמל ולדו־חוגיים, ושנות כניסה נוספות.
-- סיווג ומיפוי סמסטרים מלא לתארים שניים, כולל השלמות ותזה/ללא תזה.
-- אפשרויות רישום מלאות ועדכניות לכל התכניות, ולא רק רכיבים שנצפו.
-- אין בדיקת יתרת מקומות בזמן אמת, אירועים חד־פעמיים, חגים, קורסים מתחלפים או הרשמה למכללה.
-- אין תשובה אישית על זכאות לפטור, מלגה, התאמות או ערעור. מסמכים שקושרו בלבד אינם מוצגים כתוכן שנקרא.
-
-אין פריסה אוטומטית או פרסום סביבת ענן. שמירת הקוד ב־GitHub אינה פריסה של היישום.
+Authentication and profile handling stay in `UserManagement`, localization in `Localization`, and cache and catalog access in `DataAccess`. The feature modules use those interfaces and retain their own calculations, rendering, and workflows. This keeps closely related operations together and limits the dependencies across feature directories.

@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SW-BOT · עוזר אקדמי</title>
+  <link rel="stylesheet" href="styles/swbot.css" />
+</head>
+<body class="min-h-screen bg-slate-50 font-sans text-slate-900 antialiased">
+  <header class="sticky top-0 z-10 border-b border-slate-200 bg-white/90 backdrop-blur">
+    <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-3">
+      <a href="#/home" class="text-lg font-bold text-indigo-700">SW-BOT</a>
+      <nav id="nav" class="flex flex-wrap gap-1" data-i18n-aria-label="app.nav" aria-label="ניווט ראשי"></nav>
+      <div id="lang-slot"></div>
+    </div>
+  </header>
+
+  <main id="view" class="mx-auto max-w-6xl px-4 py-6"></main>
+
+  <footer data-i18n="app.footer" class="mx-auto max-w-6xl px-4 pb-8 text-xs text-slate-400">
+    הקטלוג הוא נתוני הנדסת תוכנה אמיתיים. קבוצות, מרצים, הודעות, שאלות נפוצות וטפסים הם נתוני הדגמה.
+  </footer>
+
+  <script src="js/core/events.js"></script>
+  <script src="js/core/ui.js"></script>
+
+  <script src="js/DataAccess/catalog-data.js"></script>
+  <script src="js/DataAccess/offlineCache.js"></script>
+  <script src="js/DataAccess/apiClient.js"></script>
+
+  <script src="js/Localization/app-messages.js"></script>
+  <script src="js/Localization/auth-messages.js"></script>
+  <script src="js/Localization/academic-messages.js"></script>
+  <script src="js/Localization/content-messages.js"></script>
+  <script src="js/Localization/chat-messages.js"></script>
+  <script src="js/Localization/course-names.js"></script>
+  <script src="js/Localization/translation-service.js"></script>
+  <script src="js/Localization/language-selector.js"></script>
+
+  <script src="js/UserManagement/auth-service.js"></script>
+  <script src="js/UserManagement/login.js"></script>
+  <script src="js/UserManagement/register.js"></script>
+  <script src="js/UserManagement/user-profile.js"></script>
+
+  <script src="js/Courses/course-search.js"></script>
+  <script src="js/Courses/course-list.js"></script>
+  <script src="js/Courses/course-details.js"></script>
+
+  <script src="js/Schedule/course-group-selector.js"></script>
+  <script src="js/Schedule/schedule-pdf-export.js"></script>
+  <script src="js/Schedule/schedule-builder.js"></script>
+
+  <script src="js/Grades/grade-input.js"></script>
+  <script src="js/Grades/average-calculator.js"></script>
+
+  <script src="js/AcademicResources/faq-item.js"></script>
+  <script src="js/AcademicResources/faq-list.js"></script>
+  <script src="js/AcademicResources/forms-list.js"></script>
+  <script src="js/AcademicResources/resources-page.js"></script>
+
+  <script src="js/Announcements/announcement-item.js"></script>
+  <script src="js/Announcements/announcement-editor.js"></script>
+  <script src="js/Announcements/announcement-list.js"></script>
+
+  <script src="js/ChatBot/answer-feedback.js"></script>
+  <script src="js/ChatBot/chat-history.js"></script>
+  <script src="js/ChatBot/chat-bot.js"></script>
+
+  <script src="js/Home/home-page.js"></script>
+
+  <script src="js/Administration/usage-statistics.js"></script>
+  <script src="js/Administration/reports-export.js"></script>
+  <script src="js/Administration/data-management.js"></script>
+  <script src="js/Administration/admin-dashboard.js"></script>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
