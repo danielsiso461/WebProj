@@ -300,7 +300,7 @@ textarea.ui-input { resize: vertical; }
 }
 
 .app-sidebar .app-nav-link:hover { background: #285146; }
-.app-sidebar .app-nav-link[aria-current="page"] {
+.app-sidebar .app-nav-link[aria-current] {
   border-inline-start-color: #bddebf;
   background: #315c50;
   color: #fff;

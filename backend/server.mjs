@@ -4,6 +4,7 @@ import { fileURLToPath } from 'node:url';
 import { resolve } from 'node:path';
 import { runInNewContext } from 'node:vm';
 import { createGeminiProvider } from './gemini.mjs';
+import { createCatalogRefreshHandler } from './catalog-refresh.mjs';
 
 const projectRoot = fileURLToPath(new URL('../', import.meta.url));
 const MAX_BODY = 2048;
@@ -67,8 +68,15 @@ async function readJson(req) {
   }
 }
 
-export async function createApplication({ provider = null, catalog, now = Date.now } = {}) {
+export async function createApplication({
+  provider = null, responseProvider, catalog, now = Date.now, catalogRefreshToken, refreshCatalog,
+} = {}) {
   catalog ??= await academicRecords();
+  const handleCatalogRefresh = createCatalogRefreshHandler({
+    token: catalogRefreshToken,
+    refresh: refreshCatalog,
+    onSuccess: (snapshot) => { catalog = snapshot.catalog; },
+  });
   const timestamps = [];
   let active = 0;
   let pausedUntil = 0;
@@ -78,6 +86,7 @@ export async function createApplication({ provider = null, catalog, now = Date.n
     res.setHeader('Content-Security-Policy', "default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; frame-ancestors 'none'; form-action 'self'");
     res.setHeader('Referrer-Policy', 'no-referrer');
     const path = req.url.split('?', 1)[0];
+    if (path === '/api/admin/catalog-refresh') return handleCatalogRefresh(req, res);
     if (path === '/api/ai') {
       if (req.method !== 'POST') return json(res, 405, { error: 'method' }, { Allow: 'POST' });
       const origin = req.headers.origin;
@@ -113,7 +122,7 @@ export async function createApplication({ provider = null, catalog, now = Date.n
       try {
         const result = await provider({ language: body.language, intent: body.intent, records });
         const sources = records.filter(({ code }) => result.courseCodes.includes(code)).map(({ code, sourceUrl }) => ({ code, sourceUrl }));
-        return json(res, 200, { answer: result.answer, sources });
+        return json(res, 200, { answer: result.answer, sources, ...(responseProvider && { provider: responseProvider }) });
       } catch (error) {
         if (error.code === 'quota') {
           pausedUntil = now() + 60_000;
@@ -147,6 +156,8 @@ export async function createApplication({ provider = null, catalog, now = Date.n
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const { GEMINI_API_KEY, GEMINI_MODEL, HOST = '127.0.0.1', PORT = '4173' } = process.env;
   const provider = createGeminiProvider({ key: GEMINI_API_KEY, model: GEMINI_MODEL || undefined });
-  const app = await createApplication({ provider });
+  const app = await createApplication({
+    provider, responseProvider: 'gemini', catalogRefreshToken: process.env.SWBOT_CATALOG_REFRESH_TOKEN,
+  });
   app.listen(Number(PORT), HOST, () => console.log(`SW-BOT listening on ${HOST}:${app.address().port}`));
 }

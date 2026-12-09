@@ -7,6 +7,7 @@ window.SWBOT = window.SWBOT || {};
   function messageText(message) {
     const reply = message.role === 'bot' ? message.reply : null;
     if (!reply) return message.text ?? '';
+    if (reply.faqAnswer) return SWBOT.api.resourceText(reply.faqAnswer);
 
     const { key, params, courseCode, average } = reply;
     const values = { ...params };
@@ -57,6 +58,7 @@ window.SWBOT = window.SWBOT || {};
           return `<div class="chat-turn chat-turn--assistant">
               ${primary}
               ${sample}
+              ${message.reply?.faqAnswer ? `<p class="chat-message-note">${esc(t('resources.adminAnswer'))}</p>` : ''}
               ${message.reply?.recommendations?.length ? `<div id="recommendations-${index}" class="chat-recommendations"></div>` : ''}
               ${ai}
               ${status ? `<p class="chat-response-status" role="status">${esc(t(status))}</p>` : ''}

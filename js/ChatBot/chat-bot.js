@@ -9,7 +9,10 @@ window.SWBOT = window.SWBOT || {};
   let activeMessage = null;
   SWBOT.bus.on('auth:changed', () => {
     useAi = false;
-    if (activeMessage) activeMessage.pending = false;
+    if (activeMessage) {
+      activeMessage.pending = false;
+      SWBOT.cache.recordChatOutcome(activeMessage);
+    }
     activeMessage = null;
   });
 
@@ -61,18 +64,23 @@ window.SWBOT = window.SWBOT || {};
       return average === null ? { key: 'chat.answer.noGrades' } : { key: 'chat.answer.average', average };
     }
 
+    const questions = SWBOT.api.faq();
+    const normalizeQuestion = (value) => searchText(value).replace(/[?؟]+$/, '').trim();
+    const withoutQuestionMark = normalizeQuestion(query);
+    const managed = questions.find((item) => item.sample === false &&
+      Object.values(item.question).some((value) => normalizeQuestion(value) === withoutQuestionMark));
+    if (managed) return { faqAnswer: managed.answer, topic: managed.category, mode: 'local' };
+
     const recommendation = SWBOT.courses.Recommendations.answer(text);
     if (recommendation) return recommendation;
 
-    const withoutQuestionMark = query.replace(/[?؟]+$/, '');
-    const faq = SWBOT.api.faq().find((item) => {
-      const key = `resources.${item.id}.question`;
-      return FAQ_TOPICS[item.id]?.test(query)
-        || ['he', 'ar', 'en'].some((lang) => (
-          searchText(t(key, {}, lang)).replace(/[?؟]+$/, '') === withoutQuestionMark
-        ))
-        || query.includes(searchText(item.q.slice(0, 6)));
-    });
+    const faq = questions.find((item) => item.sample !== false && (
+      FAQ_TOPICS[item.id]?.test(query)
+      || (item.question
+        ? Object.values(item.question).some((value) => normalizeQuestion(value) === withoutQuestionMark)
+        : ['he', 'ar', 'en'].some((lang) => normalizeQuestion(t(`resources.${item.id}.question`, {}, lang)) === withoutQuestionMark))
+      || query.includes(searchText(item.q.slice(0, 6)))
+    ));
     if (faq) return { key: `resources.${faq.id}.answer`, sample: true };
     return { key: 'chat.answer.help' };
   }
@@ -101,6 +109,7 @@ window.SWBOT = window.SWBOT || {};
       SWBOT.cache.update((state) => {
         state.chat.push({ role: 'user', text: trimmed });
         state.chat.push(message);
+        SWBOT.cache.recordChatQuestion(message);
       });
 
       if (!message.pending) return;
@@ -121,6 +130,7 @@ window.SWBOT = window.SWBOT || {};
         } else {
           message.aiUnavailable = true;
         }
+        SWBOT.cache.recordChatOutcome(message);
       });
     },
     render(root) {

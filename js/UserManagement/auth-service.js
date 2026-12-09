@@ -79,7 +79,8 @@ window.SWBOT = window.SWBOT || {};
     canAccess(route) {
       const publicRoute = route === 'login' || route === 'register';
       if (!currentProfile) return publicRoute;
-      return !publicRoute && (route !== 'admin' || currentProfile.role === 'admin');
+      const adminRoute = route === 'admin' || route.startsWith('admin/');
+      return !publicRoute && (!adminRoute || currentProfile.role === 'admin');
     },
     register(input = {}) {
       const username = normalizeUsername(input.username);

@@ -11,7 +11,7 @@ window.SWBOT = window.SWBOT || {};
         <div class="information-page">
           <header class="information-heading">
             <h1 class="${cls.h1}">${esc(t('resources.title'))}</h1>
-            <p class="${cls.muted}">${esc(t('resources.sample'))}</p>
+            <p class="${cls.muted}">${esc(t('resources.provenance'))}</p>
           </header>
           <div class="resource-layout">
             <section id="res-faq" class="resource-section" aria-labelledby="faq-title"></section>

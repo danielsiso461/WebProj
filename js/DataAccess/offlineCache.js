@@ -5,6 +5,7 @@ window.SWBOT = window.SWBOT || {};
   const LANGUAGES = ['he', 'ar', 'en'];
   const TOPICS = new Map([
     ['course-recommendations', 'recommendations'],
+    ['timetable', 'schedule'],
     ['resources.faq1.answer', 'registration'],
     ['resources.faq2.answer', 'credits'],
     ['resources.faq3.answer', 'courseTypes'],
@@ -15,9 +16,10 @@ window.SWBOT = window.SWBOT || {};
     ['chat.answer.courseAdded', 'schedule'],
     ['chat.answer.courseRemoved', 'schedule'],
   ]);
-  const MODES = ['ai', 'local', 'rule'];
   const UNANSWERED = new Set(['chat.answer.help', 'chat.answer.error', 'chat.answer.courseNotFound']);
   const users = new Map();
+  const startedConversations = new WeakSet();
+  const chatRequests = new WeakMap();
   let activeUsername = null;
   let persisted = null;
 
@@ -75,7 +77,17 @@ window.SWBOT = window.SWBOT || {};
   });
 
   function topicOf(message) {
-    return TOPICS.get(message.topic || message.reply?.topic || message.reply?.key) || 'general';
+    const key = message.topic || message.reply?.topic || message.reply?.key;
+    if (message.reply?.intent === 'prerequisites') return 'prerequisites';
+    return TOPICS.get(key) || (SWBOT.activity.TOPICS.includes(key) ? key : 'general');
+  }
+
+  function responseMode(message) {
+    if (message.mode === 'ai') {
+      if (message.ai?.provider === 'gemini') return 'ai';
+      return message.reply?.mode === 'local' ? 'local' : 'rule';
+    }
+    return SWBOT.activity.MODES.includes(message.mode) ? message.mode : null;
   }
 
   function answerReaction(message) {
@@ -112,6 +124,26 @@ window.SWBOT = window.SWBOT || {};
       rememberActive();
       SWBOT.bus.emit('data:changed', state);
     },
+    recordChatQuestion(message) {
+      if (!state.user || message?.role !== 'bot' || chatRequests.has(message)) return;
+      const { chat, user } = state;
+      const first = !startedConversations.has(chat);
+      startedConversations.add(chat);
+      chatRequests.set(message, SWBOT.activity.begin(user.department, first));
+      if (!message.pending) SWBOT.cache.recordChatOutcome(message);
+    },
+    recordChatOutcome(message) {
+      const request = chatRequests.get(message);
+      if (!request || !isAnswer(message)) return;
+      chatRequests.set(message, null);
+      const mode = responseMode(message);
+      SWBOT.activity.complete(request, {
+        topic: topicOf(message),
+        mode,
+        unanswered: message.unanswered || (mode !== 'ai' && UNANSWERED.has(message.reply?.key)),
+        aiUnavailable: message.aiUnavailable,
+      });
+    },
     activeFeedbackTopic,
     closeFeedbackTopic(topic, rating = null, comment = '') {
       const { chat, topicFeedback, user } = state;
@@ -125,8 +157,8 @@ window.SWBOT = window.SWBOT || {};
         if (rating === null) return;
         const answers = chat.slice(topic.start, topic.end).filter(isAnswer);
         const specificTopic = answers.findLast((answer) => topicOf(answer) !== 'general');
-        const responseModes = [...new Set(answers.map((answer) => answer.mode).filter((mode) => MODES.includes(mode)))];
-        topicFeedback.ratings.push({
+        const responseModes = [...new Set(answers.map(responseMode).filter(Boolean))];
+        const record = {
           topicId: `${topic.start}-${topic.end}`,
           topic: specificTopic ? topicOf(specificTopic) : 'general',
           rating,
@@ -134,7 +166,9 @@ window.SWBOT = window.SWBOT || {};
           department: user.department,
           createdAt: new Date().toISOString(),
           responseModes,
-        });
+        };
+        topicFeedback.ratings.push(record);
+        SWBOT.activity.submit({ ...record, kind: 'topic' }, user.studentId);
       });
       return true;
     },
@@ -149,39 +183,49 @@ window.SWBOT = window.SWBOT || {};
       SWBOT.cache.update(() => {
         message.feedback = reaction;
         if (comment.trim()) message.feedbackComment = comment.trim();
+        SWBOT.activity.submit({
+          kind: 'answer', reaction, comment: SWBOT.cache.answerFeedbackComment(message),
+          topic: topicOf(message), createdAt: new Date().toISOString(),
+          department: state.user.department, responseModes: [responseMode(message)].filter(Boolean),
+        }, state.user.studentId);
       });
       return true;
     },
-    usageStats() {
+    feedbackRecords(filters) {
+      return state.user?.role === 'admin' ? SWBOT.activity.records(filters) : [];
+    },
+    usageStats(filters = {}) {
       const stats = {
-        coursesSelected: 0, gradesEntered: 0, chatMessages: 0, helpful: 0, unhelpful: 0, unanswered: 0,
+        coursesSelected: 0, gradesEntered: 0, chatMessages: 0, conversations: 0, helpful: 0, unhelpful: 0, unanswered: 0,
         modes: { ai: 0, local: 0, rule: 0 }, aiFallbacks: 0, topics: {}, ratingsCount: 0, averageRating: null,
-        ratingDistribution: [0, 0, 0, 0, 0], feedbackComments: [],
+        ratingDistribution: [0, 0, 0, 0, 0], feedbackComments: [], questionsByDate: {}, questionsByDepartment: {},
       };
+      if (state.user?.role !== 'admin') return stats;
       let ratingsTotal = 0;
-      for (const { scheduleCourses, gradeCourses, chat, topicFeedback } of users.values()) {
+      for (const { scheduleCourses, gradeCourses } of users.values()) {
         stats.coursesSelected += Object.keys(scheduleCourses).length;
         stats.gradesEntered += Object.values(gradeCourses).filter(({ grade }) => Number.isFinite(grade)).length;
-        for (const message of chat) {
-          if (message.role === 'user') stats.chatMessages += 1;
-          if (!isAnswer(message)) continue;
-          const reaction = answerReaction(message);
-          if (reaction === 'up') stats.helpful += 1;
-          if (reaction === 'down') stats.unhelpful += 1;
-          if (message.unanswered || (message.mode !== 'ai' && UNANSWERED.has(message.reply?.key))) stats.unanswered += 1;
-          if (MODES.includes(message.mode)) stats.modes[message.mode] += 1;
-          if (message.aiUnavailable) stats.aiFallbacks += 1;
-          const topic = topicOf(message);
-          stats.topics[topic] = (stats.topics[topic] || 0) + 1;
-          const comment = SWBOT.cache.answerFeedbackComment(message);
-          if (comment) stats.feedbackComments.push({ kind: 'answer', topic, reaction, comment });
-        }
-        for (const { topic, rating, comment } of topicFeedback.ratings) {
+      }
+      for (const day of SWBOT.activity.usage(filters)) {
+        stats.chatMessages += day.questions;
+        stats.conversations += day.conversations;
+        stats.unanswered += day.unanswered;
+        stats.aiFallbacks += day.aiFallbacks;
+        stats.questionsByDate[day.day] = (stats.questionsByDate[day.day] || 0) + day.questions;
+        stats.questionsByDepartment[day.department] = (stats.questionsByDepartment[day.department] || 0) + day.questions;
+        for (const [topic, total] of Object.entries(day.topics)) if (total) stats.topics[topic] = (stats.topics[topic] || 0) + total;
+        for (const [mode, total] of Object.entries(day.modes)) stats.modes[mode] += total;
+      }
+      for (const record of SWBOT.cache.feedbackRecords(filters)) {
+        const { kind, rating, reaction, comment } = record;
+        if (reaction === 'up') stats.helpful += 1;
+        if (reaction === 'down') stats.unhelpful += 1;
+        if (kind === 'topic') {
           stats.ratingsCount += 1;
           ratingsTotal += rating;
           stats.ratingDistribution[rating - 1] += 1;
-          if (comment) stats.feedbackComments.push({ kind: 'topic', topic, rating, comment });
         }
+        if (comment) stats.feedbackComments.push(record);
       }
       if (stats.ratingsCount) stats.averageRating = ratingsTotal / stats.ratingsCount;
       return stats;

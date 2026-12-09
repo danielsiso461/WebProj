@@ -7,8 +7,13 @@ const vm = require('node:vm');
 const js = join(__dirname, '..', 'js');
 
 function app() {
+  const storage = new Map();
   const context = vm.createContext({
     console: { warn: (message) => warnings.push(message) },
+    localStorage: {
+      getItem: (key) => storage.get(key) ?? null,
+      setItem: (key, value) => storage.set(key, value),
+    },
     document: {
       documentElement: {},
       querySelectorAll: () => [],
@@ -26,12 +31,14 @@ function app() {
   context.SWBOT = {
     cache: { get: () => cache, setLang: (language) => { cache.lang = language; } },
     bus: { on() {}, emit: (...args) => events.push(args) },
+    user: { Auth: { currentUser: () => ({ role: 'admin' }) } },
   };
   const dictionaries = readdirSync(join(js, 'Localization')).filter((file) => file.endsWith('-messages.js'));
   for (const file of [
     'core/ui.js',
     'DataAccess/catalog-data.js',
     'DataAccess/apiClient.js',
+    'DataAccess/announcement-store.js',
     'Localization/app-messages.js',
     ...dictionaries.filter((file) => file !== 'app-messages.js').map((file) => `Localization/${file}`),
     'Localization/course-names.js',
@@ -120,7 +127,7 @@ test('every FAQ entry, form, and sample announcement has Arabic content', () => 
     assert.match(i18n.t(`resources.${form.id}.title`), arabic);
     assert.match(i18n.t(`resources.${form.id}.description`), arabic);
   }
-  for (const entry of announcements.AnnouncementList.all()) {
+  for (const entry of api.managedAnnouncements()) {
     const { title, body, category } = announcements.AnnouncementItem.display(entry);
     for (const value of [title, body, category]) assert.match(value, arabic);
   }
@@ -131,7 +138,7 @@ test('an edited announcement replaces a sample and keeps its authored content ac
   const { api, i18n, announcements, cache } = app();
   const sample = api.announcements()[0];
   cache.announcements.push({ ...sample, category: 'general', title: 'עדכון אישי', body: 'Original <text>' });
-  const list = announcements.AnnouncementList.all();
+  const list = api.managedAnnouncements();
   assert.equal(list.length, api.announcements().length);
   const edited = list.find((entry) => entry.id === sample.id);
   for (const language of ['he', 'ar', 'en']) {

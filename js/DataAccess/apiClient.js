@@ -75,6 +75,24 @@ window.SWBOT = window.SWBOT || {};
     academicPrograms() {
       return SWBOT.ACADEMIC_PROGRAMS;
     },
+    catalogCoverage() {
+      const courses = SWBOT.api.courses();
+      return SWBOT.api.academicPrograms().map((program) => {
+        const records = courses.flatMap(({ curricula }) => curricula.filter((record) =>
+          record.department === program.department && record.academicYear === program.academicYear));
+        const verified = records.filter(({ verificationStatus }) => verificationStatus === 'verified-official').length;
+        const cached = records.filter(({ verificationStatus }) => verificationStatus === 'cached-official').length;
+        return {
+          ...program,
+          count: records.length,
+          verified,
+          cached,
+          unverified: records.length - verified - cached,
+          missingCredits: records.filter(({ credits }) => !Number.isFinite(credits)).length,
+          unverifiedAvailability: records.filter(({ availability }) => availability === 'unverified' || !availability).length,
+        };
+      });
+    },
     curriculum(code, department, academicYear) {
       return SWBOT.api.course(code)?.curricula.find((record) =>
         (!department || record.department === department) &&
@@ -90,6 +108,33 @@ window.SWBOT = window.SWBOT || {};
       const course = SWBOT.api.course(code);
       const curriculum = SWBOT.api.curriculum(code, department, academicYear);
       return course && curriculum ? makeGroups({ ...course, ...curriculum }) : [];
+    },
+    async catalogRefreshAvailable() {
+      try {
+        const response = await fetch('/api/admin/catalog-refresh', { signal: AbortSignal.timeout(5000) });
+        return response.ok && (await response.json()).available === true;
+      } catch {
+        return false;
+      }
+    },
+    async refreshCatalog(department, token) {
+      try {
+        const response = await fetch('/api/admin/catalog-refresh', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + token },
+          body: JSON.stringify({ department }),
+          signal: AbortSignal.timeout(55_000),
+        });
+        const snapshot = await response.json();
+        if (!response.ok) return { error: snapshot.error };
+        if (!snapshot.catalog?.length || !snapshot.programs?.length ||
+            snapshot.department !== department || !snapshot.retrievedAt) return { error: 'refresh' };
+        SWBOT.CATALOG = snapshot.catalog;
+        SWBOT.ACADEMIC_PROGRAMS = snapshot.programs;
+        return { count: snapshot.count, retrievedAt: snapshot.retrievedAt };
+      } catch {
+        return { error: 'refresh' };
+      }
     },
     async aiExplanation({ language, intent, department, courseCodes }) {
       try {

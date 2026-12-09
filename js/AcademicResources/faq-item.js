@@ -8,8 +8,9 @@ window.SWBOT = window.SWBOT || {};
     render(item) {
       return `
         <details class="faq-row">
-          <summary><span>${esc(item.q)}</span><span class="faq-mark" aria-hidden="true"></span></summary>
-          <p>${esc(item.a)}</p>
+          <summary><bdi>${esc(item.q)}</bdi><span class="faq-mark" aria-hidden="true"></span></summary>
+          <p class="whitespace-pre-wrap" dir="auto">${esc(item.a)}</p>
+          <p class="text-xs text-slate-500">${esc(SWBOT.i18n.t(item.sample ? 'resources.sampleEntry' : 'resources.adminEntry'))}</p>
         </details>`;
     },
   };

@@ -11,9 +11,7 @@ window.SWBOT = window.SWBOT || {};
       const profile = state.user;
       const name = profile?.name || t('home.guest');
       const count = number(Object.keys(state.scheduleCourses).length);
-      const latest = SWBOT.announcements.AnnouncementList.all()
-        .toSorted((a, b) => (b.date || '').localeCompare(a.date || ''))
-        .slice(0, 3);
+      const latest = SWBOT.api.visibleAnnouncements().slice(0, 3);
       const shortcuts = [
         ['courses', 'home.findCourses'],
         ['grades', 'home.average'],
@@ -62,14 +60,16 @@ window.SWBOT = window.SWBOT || {};
       slot.innerHTML = latest.length
         ? `<ul class="student-home__updates">${latest.map((announcement) => {
             const item = SWBOT.announcements.AnnouncementItem.display(announcement);
+            const langAttr = item.language ? `lang="${esc(item.language)}"` : '';
             return `<li>
               <div class="student-home__update-meta">
                 <span dir="auto">${esc(item.category)}</span>
                 ${announcement.date ? `<time datetime="${esc(announcement.date)}">${esc(date(announcement.date))}</time>` : ''}
-                <span>${esc(item.source)}</span>
+                ${announcement.priority === 'high' ? `<span>${esc(t('announcement.priority.high'))}</span>` : ''}
+                ${item.source ? `<span>${esc(item.source)}</span>` : ''}
               </div>
-              <h3 dir="auto">${esc(item.title)}</h3>
-              <p dir="auto">${esc(item.body)}</p>
+              <h3 dir="auto" ${langAttr}>${esc(item.title)}</h3>
+              <p dir="auto" ${langAttr}>${esc(item.body)}</p>
             </li>`;
           }).join('')}</ul>`
         : `<p class="${cls.muted}">${esc(t('announcement.empty'))}</p>`;

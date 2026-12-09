@@ -4,8 +4,7 @@ const { join } = require('node:path');
 const { test } = require('node:test');
 const vm = require('node:vm');
 
-function runtime() {
-  const storage = new Map();
+function runtime(storage = new Map()) {
   const context = vm.createContext({
     clearTimeout,
     document: { documentElement: {}, getElementById: () => null, querySelectorAll: () => [] },
@@ -19,10 +18,12 @@ function runtime() {
     'core/events.js',
     'core/ui.js',
     'DataAccess/offlineCache.js',
+    'DataAccess/anonymous-activity.js',
     'UserManagement/auth-service.js',
     'Localization/chat-messages.js',
     'Localization/content-messages.js',
     'Localization/feedback-messages.js',
+    'Localization/admin-activity-messages.js',
     'Localization/translation-service.js',
     'Administration/usage-statistics.js',
     'Administration/reports-export.js',
@@ -37,7 +38,12 @@ function runtime() {
 }
 
 function exchange(cache, answer) {
-  cache.update(({ chat }) => chat.push({ role: 'user', text: 'Question' }, { role: 'bot', ...answer }));
+  const message = { role: 'bot', ...answer };
+  cache.update(({ chat }) => {
+    chat.push({ role: 'user', text: 'Private transcript' }, message);
+    cache.recordChatQuestion(message);
+  });
+  return message;
 }
 
 test('topic feedback is optional, validates the rating, and completes one segment of the continuing conversation', () => {
@@ -66,7 +72,10 @@ test('an unfinished reply does not open a rating, and a new reply can begin the 
   const { cache } = runtime();
   exchange(cache, { pending: true });
   assert.equal(cache.activeFeedbackTopic(), null);
-  cache.update(({ chat }) => { chat[1].pending = false; });
+  cache.update(({ chat }) => {
+    chat[1].pending = false;
+    cache.recordChatOutcome(chat[1]);
+  });
   const firstTopic = cache.activeFeedbackTopic();
   exchange(cache, { mode: 'ai' });
   assert.equal(cache.closeFeedbackTopic(firstTopic, 4), true);
@@ -79,19 +88,20 @@ test('administrator statistics aggregate real modes, reactions, ratings and comm
   exchange(cache, {
     mode: 'local',
     topic: 'course-recommendations',
-    feedback: 'up',
-    feedbackComment: 'Existing helpful comment',
   });
+  assert.equal(cache.recordAnswerFeedback(1, 'up', 'Existing helpful comment'), true);
   const topic = cache.activeFeedbackTopic();
   assert.equal(cache.closeFeedbackTopic(topic, 5, ' =1+1'), true);
-  exchange(cache, { mode: 'ai' });
+  exchange(cache, { mode: 'ai', ai: { provider: 'gemini', answer: 'Private model output' } });
   assert.equal(cache.recordAnswerFeedback(3, 'down', 'Needs sources'), true);
   assert.equal(cache.recordAnswerFeedback(3, 'up', 'Duplicate'), false);
   assert.equal(cache.closeFeedbackTopic(cache.activeFeedbackTopic(), 2), true);
   exchange(cache, { mode: 'rule', reply: { key: 'chat.answer.help' }, aiUnavailable: true });
+  exchange(cache, { mode: 'ai', reply: { mode: 'local' }, ai: { answer: 'Mocked model output' } });
 
   i18n.setLang('ar');
   assert.equal(cache.get().topicFeedback.ratings.length, 2);
+  assert.equal(cache.feedbackRecords().length, 0);
   auth.logout();
   auth.login('admin', 'SWBotAdmin123!');
   assert.equal(cache.get().topicFeedback.ratings.length, 0);
@@ -102,15 +112,48 @@ test('administrator statistics aggregate real modes, reactions, ratings and comm
   assert.equal(stats.unanswered, 1);
   assert.equal(stats.aiFallbacks, 1);
   assert.equal(stats.ratingsCount, 2);
+  assert.equal(stats.chatMessages, 4);
+  assert.equal(stats.conversations, 1);
   assert.equal(stats.averageRating, 3.5);
   assert.deepEqual(Array.from(stats.ratingDistribution), [0, 1, 0, 0, 1]);
-  assert.deepEqual({ ...stats.modes }, { ai: 1, local: 1, rule: 1 });
+  assert.deepEqual({ ...stats.modes }, { ai: 1, local: 2, rule: 1 });
   assert.equal(stats.topics.recommendations, 1);
-  assert.deepEqual(Array.from(stats.feedbackComments, (record) => record.comment), ['Existing helpful comment', 'Needs sources', '=1+1']);
+  assert.deepEqual(Array.from(stats.feedbackComments, (record) => record.comment).sort(), ['=1+1', 'Existing helpful comment', 'Needs sources']);
 
   const report = admin.ReportsExport.toCsv(admin.UsageStatistics.reportRows());
   assert.match(report, /متوسط تقييم المواضيع","3\.5"/u);
-  assert.match(report, /"'=1\+1"/u);
-  assert.match(report, /Needs sources/u);
+  assert.doesNotMatch(report, /Needs sources/u);
   assert.doesNotMatch(storage.get('swbot-v2'), /Great references|Needs sources|topicFeedback/);
+  const activity = storage.get('swbot-activity-v1');
+  assert.doesNotMatch(activity, /Private transcript|Private model output|Mocked model output|Student123|SWBotAdmin123|username|studentId/);
+});
+
+test('anonymous reports survive reload, support combined filters, and redact identifiers from free-form comments', () => {
+  const { cache, auth, storage } = runtime();
+  auth.logout();
+  auth.register({
+    username: 'sample_user', name: 'Sample Person', studentId: '782345', department: 'informationSystems', year: 1, semester: 1,
+    password: 'SampleTest123!', confirmPassword: 'SampleTest123!',
+  });
+  auth.login('sample_user', 'SampleTest123!');
+  exchange(cache, { mode: 'local', topic: 'forms' });
+  assert.equal(cache.recordAnswerFeedback(1, 'down', 'Email test@example.com and IDs 782345 ٧٨٢٣٤٥ ۷۸۲۳۴۵'), true);
+  assert.equal(cache.closeFeedbackTopic(cache.activeFeedbackTopic(), 3, 'אحتاج מקור'), true);
+  const reloaded = runtime(storage);
+  assert.equal(reloaded.cache.get().chat.length, 0);
+  assert.equal(reloaded.cache.feedbackRecords().length, 0);
+  reloaded.auth.logout();
+  reloaded.auth.login('admin', 'SWBotAdmin123!');
+  const date = Object.keys(reloaded.cache.usageStats().questionsByDate)[0];
+  const [feedback] = reloaded.cache.feedbackRecords({ start: date, end: date, department: 'informationSystems', kind: 'answer', reaction: 'down', topic: 'forms', mode: 'local' });
+  assert.equal(feedback.comment, 'Email […] and IDs […] […] […]');
+  assert.equal(reloaded.cache.feedbackRecords({ rating: 3 }).length, 1);
+  assert.equal(reloaded.cache.feedbackRecords({ rating: 5 }).length, 0);
+  assert.equal(reloaded.cache.usageStats({ start: '9999-01-01' }).chatMessages, 0);
+  assert.equal(reloaded.cache.usageStats({ department: 'informationSystems' }).chatMessages, 1);
+  assert.equal(reloaded.cache.usageStats({ department: 'computerScience' }).chatMessages, 0);
+  assert.doesNotMatch(storage.get('swbot-activity-v1'), /782345|٧٨٢٣٤٥|۷۸۲۳۴۵|test@example\.com|Sample Person|sample_user|SampleTest123/);
+  const contents = reloaded.admin.UsageStatistics.charts(reloaded.admin.UsageStatistics.stats({ start: '9999-01-01' }));
+  assert.match(contents, /data-chart="questions"/);
+  assert.match(contents, /No data for the selected period|אין נתונים לתקופה שנבחרה/u);
 });

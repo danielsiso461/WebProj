@@ -40,6 +40,7 @@ test('legacy cached admin and unrelated private state grant no access', () => {
   const { auth, cache } = runtime(storage);
   assert.equal(auth.currentUser(), null);
   assert.equal(auth.canAccess('admin'), false);
+  assert.equal(auth.canAccess('admin/reports'), false);
   assert.equal(auth.canAccess('courses'), false);
   assert.equal(auth.canAccess('register'), true);
   assert.equal(cache.get().chat.length, 0);
@@ -58,8 +59,11 @@ test('unified login rejects arbitrary credentials and requires the admin passwor
   assert.equal(auth.currentUser(), null);
   assert.equal(auth.login('ADMIN', 'SWBotAdmin123!').profile.role, 'admin');
   assert.equal(auth.canAccess('admin'), true);
+  assert.equal(auth.canAccess('admin/academic'), true);
+  assert.equal(auth.canAccess('admin/feedback'), true);
   auth.logout();
   assert.equal(auth.canAccess('admin'), false);
+  assert.equal(auth.canAccess('admin/reports'), false);
 });
 
 test('registration detects invalid and normalized duplicate identities', () => {
@@ -81,6 +85,7 @@ test('registration detects invalid and normalized duplicate identities', () => {
   assert.equal(profile.year, 2);
   assert.equal(profile.semester, 3);
   assert.equal(auth.canAccess('admin'), false);
+  assert.equal(auth.canAccess('admin/reports'), false);
   assert.equal(auth.canAccess('schedule'), true);
   assert.equal(Object.hasOwn(profile, 'password'), false);
 

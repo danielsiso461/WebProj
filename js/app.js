@@ -15,7 +15,7 @@ window.SWBOT = window.SWBOT || {};
     announcements: (root) => SWBOT.announcements.AnnouncementList.renderPage(root),
     resources: (root) => SWBOT.resources.ResourcesPage.render(root),
     profile: (root) => SWBOT.user.UserProfile.render(root),
-    admin: (root) => SWBOT.admin.AdminDashboard.render(root),
+    ...SWBOT.admin.routes,
   };
 
   function currentRoute() {
@@ -31,7 +31,8 @@ window.SWBOT = window.SWBOT || {};
   const SUPPORT_ROUTES = ['chat', 'resources', 'announcements'];
 
   function navLink(route, active, label) {
-    return `<a class="app-nav-link" href="#/${route}" ${route === active ? 'aria-current="page"' : ''}>${esc(label)}</a>`;
+    const current = route === active ? 'page' : route === 'admin' && active.startsWith('admin/') ? 'location' : '';
+    return `<a class="app-nav-link" href="#/${route}" ${current ? `aria-current="${current}"` : ''}>${esc(label)}</a>`;
   }
 
   function renderNav(active) {

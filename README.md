@@ -43,7 +43,32 @@ Use the same sign-in form for both accounts. To try registration, create a stude
 
 Credentials, authentication, and route guards are implemented entirely in JavaScript for this demo. Anyone with browser developer tools can inspect the hardcoded demo credentials and bypass frontend authorization. Use fictitious registration details. Production use requires server-side authentication and authorization.
 
-Registration, active sessions, selected courses, grades, chat history, and feedback are stored in memory. Signing out removes access to the current account’s private state. Signing back into the same account before refreshing restores that state. Refreshing clears temporary registrations, sessions, and private data. The browser cache retains language and announcements. Legacy cached identities and private data had no reliable account binding, so the migration discards them and keeps the public cache fields. Student passwords never go into browser storage.
+Registration, active sessions, selected courses, grades, academic progress, and chat transcripts are stored in memory. Signing out removes access to an account’s private state. Signing back in before a reload restores it. Refreshing clears temporary registrations and private state. Legacy cached identities and private data had no reliable account binding, so the migration discards them and keeps the public cache fields. Student passwords never go into browser storage.
+
+## Administration portal
+
+Sign in with the demo administrator account to open the overview. The dedicated navigation opens eight views:
+
+| Page | Tools |
+| --- | --- |
+| Overview | Actual activity and content counts, partial catalog coverage, and the last recorded yearbook retrieval. |
+| Announcements | Add, edit, publish, unpublish, search, filter, and delete individual records. Target all departments or one department and set publication and expiry dates. Students see only active announcements for their department, including on Home. |
+| FAQ management | Add, edit, publish, unpublish, filter, and delete individual entries. New records append to the existing list. Resources and the ChatBot read the published collection. |
+| Forms management | Manage categories, departments, Hebrew and Arabic display text, safe HTTPS links, and publication. Form files are hosted separately. This app stores links and metadata. |
+| Academic data | Inspect yearbook records, available and missing fields, sources, and retrieval dates. Filter by program, semester, year, or verification status. |
+| Student feedback | Filter actual answer reactions and topic ratings by date, department, topic, rating, and response mode. |
+| Analytics | Review question activity by date, popular topics, rating distribution, answer reactions, department activity, response sources and catalog coverage. |
+| Reports export | Download UTF-8 CSV reports for usage, feedback, ratings, topics, announcements, FAQ, and catalog summaries. Use the browser print dialog for a summary PDF. |
+
+Hebrew and Arabic have dedicated announcement fields. When a translation is missing, the student view labels the original text. The built-in samples and administrator-authored content carry their own provenance. They do not become official yearbook data when published.
+
+Management content, language, submitted feedback and anonymous activity totals are stored in LocalStorage for the current browser profile and origin. Reloading restores published content and activity, including a deliberately empty collection. Another browser, profile, hostname, or port has independent storage. Clearing site data removes these records. Private transcripts and account details remain temporary, while feedback comments are visible to the demo administrator. Use fictitious data and keep personal information out of comments.
+
+### Refresh from the portal
+
+For local development, generate a random operator token and set `SWBOT_CATALOG_REFRESH_TOKEN` in the ignored `.env` file. Use 32–128 URL-safe characters. Restart the supplied Node server, open **Administration → Academic data**, select the program, and enter the token in the refresh form. The token lives on the operator’s server and is not kept by the browser.
+
+The endpoint accepts a fixed set of program identifiers and invokes the existing importer for one program at a time. It checks loopback and same-origin access plus the separate operator token. A successful retrieval replaces the validated catalog snapshot and updates the running app, while a failed retrieval leaves the prior snapshot available. The environment must allow HTTPS to `w3.braude.ac.il`. The demo sign-in alone does not authorize this filesystem operation. The forms remain URL-based because shared document storage is outside this demonstration.
 
 ## Localization
 
@@ -51,7 +76,7 @@ Hebrew is the default. Hebrew and Arabic use right-to-left layout, and English u
 
 `js/Localization/translation-service.js` exposes `SWBOT.i18n.t(key, params)`, `lang()`, `setLang(language)`, `date(value)`, `number(value, options)`, `searchText(value)`, and `courseName(course, language?)`. Templates are resolved at render time. Add a key to the applicable file in `js/Localization/` as an array of Hebrew, Arabic, and English strings, in that order. Parameters use `{name}` syntax. Pass translated strings through the existing HTML escaping utility when inserting them into markup.
 
-`course-names.js` maps stable catalog course codes to Arabic and English display names. Add a translation under the original code when introducing a course. The generated `catalog-data.js` stays the source for the Hebrew name and academic fields. The localized course names are application translations. Descriptions are included only when verified. The data-fetching script remains in `scripts/fetch-software-courses.mjs`.
+`course-names.js` maps stable catalog course codes to Arabic and English display names. Add a translation under the original code when introducing a course. The generated `catalog-data.js` stays the source for the Hebrew name and academic fields. The localized course names are application translations. Descriptions are included only when verified. The three-program importer lives in `scripts/fetch-academic-courses.mjs`.
 
 Built-in FAQ entries, forms, and announcements are demo content with translated versions. Announcements authored or edited in the app are shown as written. Simulated schedule groups and meeting times must be checked against the college before use.
 
@@ -83,7 +108,7 @@ The script honors robots rules, checks the expected semester sections and table 
 - **Grades** uses its own course list and displays credits included in the estimate. Empty grades and invalid or unavailable credits are excluded. Zero and failed grades are valid. The estimate uses credit-weighted arithmetic. Institutional rules for repeats or exemptions can differ.
 - **Timetable** uses a separate list. Adding a course leaves it pending until a group or manual meeting is selected. The weekly grid checks overlaps across all selected meetings and keeps adjacent slots compatible. Export opens the localized print view for saving as PDF. Both selections are per-account and temporary. Agent 1 stored selections and grades in memory, so there is no account-owned history to migrate across a page reload. The existing browser-cache migration discards unowned pre-Agent-1 private values.
 - **Profile and recommendations** track passed, failed, and completed-without-result status separately from planning and grade practice. Set a curriculum year, desired credits, and interests in the profile. Chat can rank catalog courses by program, semester, missing requirements, declared results, and planned workload. It flags known missing requirements and unresolved eligibility. A suggested course has a source and explicit actions for opening details or adding it to either list. A place in the yearbook does not verify a current offering.
-- **Feedback** preserves answer-level thumbs and optional comments. Finish a topic to skip or add one optional rating from 1 to 5 while continuing the conversation. Administration shows actual feedback from the temporary accounts in that browser tab, with rating counts, averages, distributions, topics, response modes, and comments in the CSV report.
+- **Feedback** preserves answer-level thumbs and optional comments. Finish a topic to skip or add one optional rating from 1 to 5 while continuing the conversation. Administration shows actual feedback collected in this browser profile and origin, with rating counts, averages, distributions, topics, response modes, and comments in CSV reports.
 
 Feature modules continue to own their views and rules. `DataAccess` shares the catalog, session cache, and AI request. `UserManagement` exposes academic progress through the existing session. A recommendation view reads structured results and calls the existing Grades and Schedule interfaces when the user selects an action. Central localization supplies all application-generated labels.
 

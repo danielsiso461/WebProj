@@ -129,17 +129,17 @@ function robotsAllows(robots, uri) {
   return match?.allow ?? true;
 }
 
-async function readPublicPage(uri, { robots = null, maxBytes, redirects = 3 } = {}) {
+async function readPublicPage(uri, { robots = null, maxBytes, signal, redirects = 3 } = {}) {
   const url = new URL(uri);
   if (url.origin !== officialOrigin || url.username || url.password || url.search ||
       (robots !== null && !robotsAllows(robots, url))) throw new Error('Source destination or robots policy denied the request');
   const response = await fetch(url, {
     headers: { 'User-Agent': agent + '/1.0' },
-    signal: AbortSignal.timeout(20000), redirect: 'manual',
+    signal: AbortSignal.any([signal, AbortSignal.timeout(20_000)].filter(Boolean)), redirect: 'manual',
   });
   if ([301, 302, 303, 307, 308].includes(response.status) && redirects > 0 && response.headers.has('location')) {
     await response.body?.cancel();
-    return readPublicPage(new URL(response.headers.get('location'), url), { robots, maxBytes, redirects: redirects - 1 });
+    return readPublicPage(new URL(response.headers.get('location'), url), { robots, maxBytes, signal, redirects: redirects - 1 });
   }
   if (url.pathname === '/robots.txt' && response.status === 404) {
     await response.body?.cancel();
@@ -207,22 +207,24 @@ async function readCatalog() {
   return sandbox.SWBOT;
 }
 
-export async function refresh(department, apply = false) {
+export async function refresh(department, apply = false, { signal } = {}) {
   const { ACADEMIC_PROGRAMS: programs, CATALOG: catalog } = await readCatalog();
   const program = programs.find((item) => item.department === department);
   if (!program) throw new Error(`Specify one of ${programs.map((item) => item.department).join(', ')}`);
-  const robots = await readPublicPage(officialOrigin + '/robots.txt', { maxBytes: 200_000 });
+  const robots = await readPublicPage(officialOrigin + '/robots.txt', { maxBytes: 200_000, signal });
   if (/<!doctype html|<html/i.test(robots)) throw new Error('robots.txt did not return a rules file');
-  const html = await readPublicPage(program.sourceUrl, { robots, maxBytes: 2_000_000 });
+  const html = await readPublicPage(program.sourceUrl, { robots, maxBytes: 2_000_000, signal });
   const record = { ...program, retrievedAt: new Date().toISOString() };
   const candidate = parseCurriculum(html, record);
   updateCatalog(catalog, record, candidate);
   console.log(`Validated ${candidate.size} course records for ${department} (${record.academicYear}).`);
   if (!apply) return;
 
+  signal?.throwIfAborted();
   const lockPath = catalogPath + '.lock';
   const lock = await open(lockPath, 'wx');
   const temporary = catalogPath + '.' + process.pid + '.tmp';
+  let snapshot;
   try {
     const { ACADEMIC_PROGRAMS: currentPrograms, CATALOG: currentCatalog, TIMETABLE_OBSERVATION: observation } = await readCatalog();
     const current = currentPrograms.find((item) => item.department === department);
@@ -230,18 +232,25 @@ export async function refresh(department, apply = false) {
       throw new Error('This curriculum changed during the refresh. Start again from the updated snapshot.');
     }
     const updated = updateCatalog(currentCatalog, record, candidate);
+    const updatedPrograms = currentPrograms.map((item) => item === current ? record : item);
     const entries = (items) => items.map((value) => '  ' + JSON.stringify(value) + ',').join('\n');
     const { sections, ...observationMeta } = observation;
     const observations = `\n// Historical timetable observations are for reference and are excluded from group selection.\nSWBOT.TIMETABLE_OBSERVATION = {\n  ...${JSON.stringify(observationMeta)},\n  sections: [\n${entries(sections).replace(/^/gm, '  ')}\n  ],\n};\n`;
-    const output = `window.SWBOT = window.SWBOT || {};\n\n// Cached official Braude curriculum tables. Refresh with scripts/fetch-academic-courses.mjs.\nSWBOT.ACADEMIC_PROGRAMS = [\n${entries(currentPrograms.map((item) => item === current ? record : item))}\n];\n\nSWBOT.CATALOG = [\n${entries(updated)}\n];\n${observations}`;
+    const output = `window.SWBOT = window.SWBOT || {};\n\n// Cached official Braude curriculum tables. Refresh with scripts/fetch-academic-courses.mjs.\nSWBOT.ACADEMIC_PROGRAMS = [\n${entries(updatedPrograms)}\n];\n\nSWBOT.CATALOG = [\n${entries(updated)}\n];\n${observations}`;
     await writeFile(temporary, output, { flag: 'wx' });
+    signal?.throwIfAborted();
     await rename(temporary, catalogPath);
+    snapshot = { department, count: candidate.size, retrievedAt: record.retrievedAt, catalog: updated, programs: updatedPrograms };
   } finally {
-    await lock.close();
-    await rm(temporary, { force: true });
-    await rm(lockPath, { force: true });
+    const operations = await Promise.allSettled([
+      lock.close(), rm(temporary, { force: true }), rm(lockPath, { force: true }),
+    ]);
+    if (operations.some((outcome) => outcome.status === 'rejected')) {
+      console.error('Refresh cleanup failed. Check the catalog lock and temporary file before retrying.');
+    }
   }
   console.log('Updated the cached curriculum.');
+  return snapshot;
 }
 
 export async function runRefresh(department, options) {
