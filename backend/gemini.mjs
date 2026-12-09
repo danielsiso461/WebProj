@@ -1,6 +1,5 @@
 import { INTENT_SCHEMA, validateInterpretation } from './academic-intent.mjs';
-
-export const DEFAULT_MODEL = 'gemini-4-hydrogen';
+import { ProviderError, requestGemini } from './gemini-transport.mjs';
 
 const LANGUAGES = { he: 'Hebrew', ar: 'Arabic', en: 'English' };
 const INTENTS = {
@@ -10,49 +9,19 @@ const INTENTS = {
   recommendations: 'Explain how the selected curriculum entries may inform planning. Eligibility and current availability are decided outside this explanation.',
 };
 
-export class ProviderError extends Error {
-  constructor(code) {
-    super(code);
-    this.code = code;
-  }
-}
-
-function createGenerator({ key, model = DEFAULT_MODEL, fetchImpl = fetch, timeoutMs = 8000 } = {}) {
-  if (!key) return null;
-  if (!/^gemini-[a-z0-9.-]{1,70}$/.test(model)) throw new Error('Invalid GEMINI_MODEL');
-
-  const timeout = (error) => error?.name === 'TimeoutError' || error?.name === 'AbortError';
-  return async (system, input, schema, maxOutputTokens) => {
-    let response;
+function createGenerator(options = {}) {
+  if (!options.key) return null;
+  return async (system, input, schema) => {
+    const { text, httpStatus } = await requestGemini(options, {
+      systemInstruction: { parts: [{ text: system }] },
+      contents: [{ role: 'user', parts: [{ text: JSON.stringify(input) }] }],
+      generationConfig: { responseMimeType: 'application/json', responseSchema: schema },
+    });
+    const fenced = text.match(/^```(?:json)?[\t ]*\r?\n([\s\S]+)\r?\n```$/i);
     try {
-      response = await fetchImpl(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
-        method: 'POST',
-        redirect: 'error',
-        headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
-        signal: AbortSignal.timeout(timeoutMs),
-        body: JSON.stringify({
-          systemInstruction: { parts: [{ text: system }] },
-          contents: [{ role: 'user', parts: [{ text: JSON.stringify(input) }] }],
-          generationConfig: {
-            ...(model.startsWith('gemini-4-') ? { thinkingConfig: { thinkingLevel: 'low' } } : {}),
-            maxOutputTokens, responseMimeType: 'application/json', responseSchema: schema,
-          },
-        }),
-      });
-    } catch (error) {
-      throw new ProviderError(timeout(error) ? 'timeout' : 'network');
-    }
-    if (response.status === 429) throw new ProviderError('quota');
-    if (!response.ok) throw new ProviderError('unavailable');
-
-    try {
-      const payload = await response.json();
-      const candidate = payload.candidates?.[0];
-      if (candidate?.finishReason !== 'STOP') throw new Error('Incomplete response');
-      const text = candidate.content.parts.filter((part) => !part.thought).map((part) => part.text ?? '').join('');
-      return JSON.parse(text);
-    } catch (error) {
-      throw new ProviderError(timeout(error) ? 'timeout' : 'invalid-response');
+      return { output: JSON.parse(fenced?.[1] ?? text), httpStatus };
+    } catch {
+      throw new ProviderError('invalid-response', { httpStatus });
     }
   };
 }
@@ -73,7 +42,7 @@ export function createGeminiProvider(options) {
       properties: { answer: { type: 'STRING' }, courseCodes: { type: 'ARRAY', items: { type: 'STRING' } } },
       required: ['answer', 'courseCodes'],
     };
-    const output = await generate(system, { task: INTENTS[intent], records }, schema, 400);
+    const { output, httpStatus } = await generate(system, { task: INTENTS[intent], records }, schema);
     const codes = new Set(records.map((record) => record.code));
     const knownRequirements = records.flatMap(({ prerequisites, corequisites }) => [
       ...(Array.isArray(prerequisites) ? prerequisites : []), ...(Array.isArray(corequisites) ? corequisites : []),
@@ -84,7 +53,7 @@ export function createGeminiProvider(options) {
         || [...output.answer.matchAll(/\b\d{5,7}\b/g)].some(([code]) => !allowedMentions.has(code))
         || !Array.isArray(output.courseCodes) || output.courseCodes.length === 0
         || output.courseCodes.some((code) => !codes.has(code))) {
-      throw new ProviderError('invalid-response');
+      throw new ProviderError('invalid-response', { httpStatus });
     }
     return { answer: output.answer.trim(), courseCodes: [...new Set(output.courseCodes)] };
   };
@@ -104,12 +73,12 @@ export function createGeminiInterpreter(options) {
       'Reuse the previous structured fields only when the question is clearly a follow-up. Prefer new explicit requirements over earlier context. Omit uncertain fields.',
       'Extract credit limits as credits, semester numbers or next/current as semester, and a reported pass/fail as a hypothetical scenario.',
     ].join(' ');
-    let output = await generate(system, { question, context, courses }, INTENT_SCHEMA, 280);
+    let { output, httpStatus } = await generate(system, { question, context, courses }, INTENT_SCHEMA);
     if (typeof output?.semester === 'string' && /^(?:[1-9]|1[0-2])$/.test(output.semester)) {
       output = { ...output, semester: Number(output.semester) };
     }
     const interpretation = validateInterpretation(output, new Set(courses.map(({ code }) => code)));
-    if (!interpretation) throw new ProviderError('invalid-response');
+    if (!interpretation) throw new ProviderError('invalid-response', { httpStatus });
     return interpretation;
   };
 }

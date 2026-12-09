@@ -56,7 +56,7 @@ window.SWBOT = window.SWBOT || {};
               <p class="chat-turn-label">${esc(t(localMode))}</p>
               ${paragraphs(text)}`;
           const ai = message.ai ? `<div class="chat-ai-answer">
-              <p class="chat-turn-label">${esc(t('chat.aiMode'))}</p>
+              <p class="chat-turn-label">${esc(t(message.ai.provider === 'gemini' ? 'chat.aiMode' : 'chat.aiAdapterMode'))}</p>
               ${paragraphs(message.ai.answer)}
               <p class="chat-citations">${esc(t('chat.aiSources'))} ${sourceLinks(message.ai.sources)}</p>
             </div>` : '';

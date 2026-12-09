@@ -3,7 +3,8 @@ import { readFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { resolve } from 'node:path';
 import { runInNewContext } from 'node:vm';
-import { createGeminiInterpreter, createGeminiProvider, ProviderError } from './gemini.mjs';
+import { createGeminiInterpreter, createGeminiProvider } from './gemini.mjs';
+import { DEFAULT_MODEL, ProviderError, describeProviderError, geminiSettings } from './gemini-transport.mjs';
 import { MAX_QUESTION_LENGTH, isIntentCode, redactQuestion, validateInterpretation } from './academic-intent.mjs';
 import { createCatalogRefreshHandler } from './catalog-refresh.mjs';
 
@@ -134,7 +135,8 @@ async function readJson(req) {
 }
 
 export async function createApplication({
-  provider = null, interpreter = null, responseProvider, catalog, courseNames, now = Date.now, catalogRefreshToken, refreshCatalog,
+  provider = null, interpreter = null, responseProvider, providerModel = DEFAULT_MODEL, configurationError = null,
+  catalog, courseNames, now = Date.now, catalogRefreshToken, refreshCatalog,
 } = {}) {
   catalog ??= (await readApplicationData('../js/DataAccess/catalog-data.js')).CATALOG;
   courseNames ??= interpreter ? (await readApplicationData('../js/Localization/course-names.js')).courseNames : {};
@@ -148,14 +150,29 @@ export async function createApplication({
   let pausedUntil = 0;
 
   let connection = null;
-  function status() {
-    if (!provider && !interpreter) return 'unconfigured';
-    if (!connection || now() - connection.at >= 5 * 60_000) return 'untested';
-    return connection.state;
+  let lastSuccess = null;
+  let lastError = configurationError ? errorMetadata(configurationError) : null;
+
+  function errorMetadata(error) {
+    const { code, httpStatus, proxyStatus } = describeProviderError(error);
+    return { code, httpStatus, ...(proxyStatus && { proxyStatus }) };
   }
 
-  function recordConnection(state) {
-    if (responseProvider === 'gemini') connection = { state, at: now() };
+  function status() {
+    let state;
+    if (configurationError?.code === 'invalid-model') state = 'unavailable';
+    else if (!provider && !interpreter) state = 'unconfigured';
+    else if (!connection || now() - connection.at >= 5 * 60_000) state = 'untested';
+    else state = connection.state;
+    return { state, provider: 'gemini', model: providerModel, lastSuccess, lastError, fallback: state !== 'connected' };
+  }
+
+  function recordConnection(error = null) {
+    if (responseProvider !== 'gemini') return;
+    const at = now();
+    connection = { state: error ? 'unavailable' : 'connected', at };
+    lastError = error ? errorMetadata(error) : null;
+    if (!error) lastSuccess = new Date(at).toISOString();
   }
 
   async function runProvider(res, task) {
@@ -169,15 +186,15 @@ export async function createApplication({
     active += 1;
     try {
       const result = await task();
-      recordConnection('connected');
+      recordConnection();
       return json(res, 200, { ...result, ...(responseProvider && { provider: responseProvider }) });
     } catch (error) {
-      recordConnection('unavailable');
+      recordConnection(error ?? new ProviderError('unavailable'));
       if (error?.code === 'quota') {
         pausedUntil = now() + 60_000;
         return json(res, 429, { error: 'quota' }, { 'Retry-After': '60' });
       }
-      if (error?.code === 'timeout') return json(res, 504, { error: 'timeout' });
+      if (error?.code === 'timeout' || error?.code === 'provider-timeout') return json(res, 504, { error: 'timeout' });
       return json(res, 502, { error: 'unavailable' });
     } finally {
       active -= 1;
@@ -193,7 +210,7 @@ export async function createApplication({
     if (path === '/api/ai/status') {
       if (req.method !== 'GET') return json(res, 405, { error: 'method' }, { Allow: 'GET' });
       if (!localOrigin(req)) return json(res, 403, { error: 'origin' });
-      return json(res, 200, { state: status() });
+      return json(res, 200, status());
     }
     if (path === '/api/ai' || path === '/api/ai/intent') {
       if (req.method !== 'POST') return json(res, 405, { error: 'method' }, { Allow: 'POST' });
@@ -248,12 +265,15 @@ export async function createApplication({
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  const { GEMINI_API_KEY, GEMINI_MODEL, HOST = '127.0.0.1', PORT = '4173' } = process.env;
-  const options = { key: GEMINI_API_KEY, model: GEMINI_MODEL || undefined };
+  const { HOST = '127.0.0.1', PORT = '4173' } = process.env;
+  const { key, model, error } = geminiSettings();
+  const options = error ? undefined : { key, model };
   const app = await createApplication({
     provider: createGeminiProvider(options),
     interpreter: createGeminiInterpreter(options),
     responseProvider: 'gemini',
+    providerModel: model,
+    configurationError: error,
     catalogRefreshToken: process.env.SWBOT_CATALOG_REFRESH_TOKEN,
   });
   app.listen(Number(PORT), HOST, () => console.log(`SW-BOT listening on ${HOST}:${app.address().port}`));

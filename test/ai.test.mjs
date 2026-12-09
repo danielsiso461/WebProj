@@ -2,6 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { createApplication } from '../backend/server.mjs';
 import { createGeminiInterpreter, createGeminiProvider } from '../backend/gemini.mjs';
+import { DEFAULT_MODEL, describeProviderError, geminiSettings, requestGemini } from '../backend/gemini-transport.mjs';
 
 const sourceUrl = 'https://w3.braude.ac.il/shnaton-26-27/bsc/software/';
 const department = 'softwareEngineering';
@@ -71,7 +72,7 @@ test('passes only canonical public fields to Gemini and returns Hebrew and Arabi
         code: '61741', name: 'מבוא למדעי המחשב', credits: 4, semester: 1, academicYear: '2026-2027',
         prerequisites: null, corequisites: null, sourceUrl,
       }]);
-      assert.equal(body.generationConfig.maxOutputTokens, 400);
+      assert.equal(body.generationConfig.maxOutputTokens, 1024);
       captured.push(body.systemInstruction.parts[0].text);
       return gemini(answers[captured.length - 1]);
     },
@@ -179,20 +180,22 @@ const intentRequest = {
 
 test('intent and connection status work without a key and status never probes the provider', async (t) => {
   const disabled = await start(t);
-  assert.deepEqual(await (await disabled.get(statusPath)).json(), { state: 'unconfigured' });
+  assert.deepEqual(await (await disabled.get(statusPath)).json(), {
+    state: 'unconfigured', provider: 'gemini', model: DEFAULT_MODEL, lastError: null, lastSuccess: null, fallback: true,
+  });
   assert.deepEqual(await (await disabled.post(intentRequest, {}, intentPath)).json(), { error: 'disabled' });
   let contacted = false;
   const configured = await start(t, {
     interpreter: async () => { contacted = true; return { intent: 'recommendations' }; },
     responseProvider: 'mock',
   });
-  assert.deepEqual(await (await configured.get(statusPath)).json(), { state: 'untested' });
+  assert.equal((await (await configured.get(statusPath)).json()).state, 'untested');
   assert.equal(contacted, false);
   const response = await configured.post(intentRequest, {}, intentPath);
   assert.equal(response.status, 200);
   assert.deepEqual(await response.json(), { interpretation: { intent: 'recommendations' }, provider: 'mock' });
   assert.equal(contacted, true);
-  assert.deepEqual(await (await configured.get(statusPath)).json(), { state: 'untested' });
+  assert.equal((await (await configured.get(statusPath)).json()).state, 'untested');
 });
 
 test('interprets Hebrew and Arabic using a redacted current request, structured context and official catalog names', async (t) => {
@@ -280,17 +283,110 @@ test('mocked upstream exercises Gemini availability transitions and shares coold
       return { answer: 'Catalog context.', courseCodes: ['61741'] };
     },
   });
-  const state = async () => (await (await get(statusPath)).json()).state;
-  assert.equal(await state(), 'untested');
+  const status = async () => (await (await get(statusPath)).json());
+  assert.equal((await status()).state, 'untested');
   assert.equal((await post(intentRequest, {}, intentPath)).status, 429);
-  assert.equal(await state(), 'unavailable');
+  assert.deepEqual(await status(), {
+    state: 'unavailable', provider: 'gemini', model: DEFAULT_MODEL, lastSuccess: null,
+    lastError: { code: 'quota', httpStatus: 429 }, fallback: true,
+  });
   assert.equal((await post()).status, 429);
   assert.equal(explanationCalls, 0);
   time += 60_000;
   const result = await post(intentRequest, {}, intentPath);
   assert.equal(result.status, 200);
   assert.deepEqual(await result.json(), { interpretation: { intent: 'recommendations' }, provider: 'gemini' });
-  assert.equal(await state(), 'connected');
+  const lastSuccess = new Date(time).toISOString();
+  assert.deepEqual(await status(), {
+    state: 'connected', provider: 'gemini', model: DEFAULT_MODEL, lastSuccess, lastError: null, fallback: false,
+  });
   time += 5 * 60_000;
-  assert.equal(await state(), 'untested');
+  assert.deepEqual(await status(), {
+    state: 'untested', provider: 'gemini', model: DEFAULT_MODEL, lastSuccess, lastError: null, fallback: true,
+  });
+});
+
+test('uses the GenerateContent thinking enum and accepts split or fenced JSON without thought text', async (t) => {
+  const fence = '```';
+  const interpreter = createGeminiInterpreter({
+    key: 'test-placeholder',
+    fetchImpl: async (_, options) => {
+      const config = JSON.parse(options.body).generationConfig;
+      assert.deepEqual(config.thinkingConfig, { thinkingLevel: 'LOW' });
+      assert.equal(config.maxOutputTokens, 1024);
+      return Response.json({ candidates: [{
+        finishReason: 'STOP',
+        content: {
+          role: 'model',
+          parts: [
+            { thought: true, text: 'Internal reasoning should never be parsed.' },
+            { text: fence + 'json\n{"intent":' },
+            { text: '"recommendations","semester":"2"}\n' + fence },
+          ],
+        },
+      }] });
+    },
+  });
+  const { post } = await start(t, { interpreter });
+  const response = await post(intentRequest, {}, intentPath);
+  assert.equal(response.status, 200);
+  assert.deepEqual(await response.json(), { interpretation: { intent: 'recommendations', semester: 2 } });
+});
+
+test('diagnostic transport distinguishes provider HTTP errors, proxy refusal and invalid output safely', async () => {
+  const diagnosticSecret = 'test-secret-used-only-by-fixtures';
+  const cases = [
+    ['key-invalid', 400, null, async () => Response.json({
+      error: {
+        status: 'INVALID_ARGUMENT', message: diagnosticSecret,
+        details: [{ '@type': 'type.googleapis.com/google.rpc.ErrorInfo', reason: 'API_KEY_INVALID' }],
+      },
+    }, { status: 400 })],
+    ['model-not-found', 404, null, async () => new Response(diagnosticSecret, { status: 404 })],
+    ['output-truncated', 200, null, async () => Response.json({
+      candidates: [{ finishReason: 'MAX_TOKENS', content: { parts: [{ text: diagnosticSecret }] } }],
+    })],
+    ['output-blocked', 200, null, async () => Response.json({
+      promptFeedback: { blockReason: 'SAFETY' }, candidates: [],
+    })],
+    ['proxy-denied', null, 403, async () => {
+      const proxy = Object.assign(new Error('Proxy tunnel response (403) instead of 200; ' + diagnosticSecret), {
+        name: 'AbortError', code: 'UND_ERR_ABORTED',
+      });
+      throw new TypeError('fetch failed', { cause: new Error('proxy', { cause: proxy }) });
+    }],
+  ];
+  for (const [code, httpStatus, proxyStatus, fetchImpl] of cases) {
+    await assert.rejects(() => requestGemini({ key: diagnosticSecret, fetchImpl }, { contents: [] }), (failure) => {
+      const issue = describeProviderError(failure);
+      assert.equal(issue.code, code);
+      assert.equal(issue.httpStatus, httpStatus);
+      assert.equal(issue.proxyStatus ?? null, proxyStatus);
+      assert.doesNotMatch(JSON.stringify(issue), /test-secret-used-only-by-fixtures/);
+      return true;
+    });
+  }
+
+  let outbound = false;
+  await assert.rejects(() => requestGemini({
+    key: '', fetchImpl: async () => { outbound = true; },
+  }, { contents: [] }), { code: 'key-missing' });
+  assert.equal(outbound, false);
+});
+
+test('invalid dotenv model leaves local app available and status never exposes configuration input', async (t) => {
+  const env = { GEMINI_API_KEY: 'test-key-not-a-secret', GEMINI_MODEL: 'private;not-an-identifier' };
+  const { model, error } = geminiSettings(env);
+  assert.equal(model, null);
+  assert.equal(error.code, 'invalid-model');
+  const { get } = await start(t, { providerModel: model, configurationError: error, responseProvider: 'gemini' });
+  assert.equal((await get('/')).status, 200);
+  const response = await get(statusPath);
+  const status = await response.text();
+  assert.doesNotMatch(status, /private;not-an-identifier|test-key-not-a-secret/u);
+  assert.deepEqual(JSON.parse(status), {
+    state: 'unavailable', provider: 'gemini', model: null, lastSuccess: null,
+    lastError: { code: 'invalid-model', httpStatus: null }, fallback: true,
+  });
+  assert.equal(geminiSettings({ ...env, GEMINI_MODEL: 'models/' + DEFAULT_MODEL }).model, DEFAULT_MODEL);
 });

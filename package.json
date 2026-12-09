@@ -4,7 +4,8 @@
   "scripts": {
     "start": "node --use-env-proxy --use-system-ca --env-file-if-exists=.env backend/server.mjs",
     "build:css": "tailwindcss -i styles/tailwind.css -o styles/swbot.css --content './index.html,./js/**/*.js' --minify",
-    "test": "node --test"
+    "test": "node --test",
+    "test:gemini": "node --use-env-proxy --use-system-ca --env-file-if-exists=.env scripts/gemini-diagnostic.mjs"
   },
   "devDependencies": {
     "tailwindcss": "3.4.19"

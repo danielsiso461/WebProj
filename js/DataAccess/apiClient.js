@@ -136,15 +136,17 @@ window.SWBOT = window.SWBOT || {};
         return { error: 'refresh' };
       }
     },
-    async aiStatus() {
+    async aiStatus({ details = false } = {}) {
       try {
         const response = await fetch('/api/ai/status', { signal: AbortSignal.timeout(3000) });
         if (response.ok) {
-          const { state } = await response.json();
-          if (['unconfigured', 'untested', 'connected', 'unavailable'].includes(state)) return state;
+          const status = await response.json();
+          if (['unconfigured', 'untested', 'connected', 'unavailable'].includes(status.state)) {
+            return details ? status : status.state;
+          }
         }
       } catch { /* The local assistant remains available. */ }
-      return 'offline';
+      return details ? { state: 'offline', fallback: true } : 'offline';
     },
     async aiInterpretation({ language, department, question, context }) {
       try {

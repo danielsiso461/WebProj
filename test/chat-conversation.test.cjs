@@ -15,6 +15,7 @@ function runtime(fetch) {
     'core/events.js', 'core/ui.js', 'DataAccess/catalog-data.js', 'DataAccess/offlineCache.js',
     'DataAccess/anonymous-activity.js', 'DataAccess/apiClient.js', 'Localization/app-messages.js',
     'Localization/chat-messages.js', 'Localization/course-names.js', 'Localization/recommendation-messages.js',
+    'Localization/auth-messages.js', 'Localization/academic-messages.js',
     'Localization/translation-service.js', 'UserManagement/auth-service.js', 'Courses/recommendations.js',
     'ChatBot/chat-bot.js',
   ]) {
@@ -27,7 +28,7 @@ function runtime(fetch) {
     '#chat-log': { classList: { add() {} } }, '#chat-form': {}, '#chat-ai': {},
     '#chat-ai-status': { isConnected: true, dataset: {} }, '#conversation-feedback': {},
   };
-  const root = { querySelector: (id) => fields[id] };
+  const root = { contains: () => false, querySelectorAll: () => [], querySelector: (id) => fields[id] };
   assert.equal(app.user.Auth.login('student', 'Student123!').profile.role, 'student');
   return { app, root, fields, lastReply: () => app.cache.get().chat.at(-1) };
 }
@@ -76,7 +77,7 @@ test('the first opted-in turn omits context until there is academic history', as
   assert.equal(chat.lastReply().reply.params.semester, 2);
 });
 
-test('opt-in lets Gemini interpret unsupported phrasing, but the app selects and cites courses', async () => {
+test('opt-in retains the conversation semester even if the interpreter suggests another', async () => {
   const requests = [];
   const chat = runtime(async (path, options) => {
     if (path === '/api/ai/status') return Response.json({ state: 'untested' });
@@ -97,9 +98,9 @@ test('opt-in lets Gemini interpret unsupported phrasing, but the app selects and
   assert.equal(intent.consent, true);
   assert.equal(intent.context.semester, 2);
   assert.doesNotMatch(JSON.stringify(requests), /١٠٠٠٠٠|me@example\.org|\bstudent\b|אשמח להמלצה/);
-  assert.equal(chat.lastReply().reply.params.semester, 3);
+  assert.equal(chat.lastReply().reply.params.semester, 2);
   assert.ok(explanation.courseCodes.length > 0);
-  assert.ok(explanation.courseCodes.every((code) => chat.app.api.curriculum(code, 'softwareEngineering').semester === 3));
+  assert.ok(explanation.courseCodes.every((code) => chat.app.api.curriculum(code, 'softwareEngineering').semester === 2));
   assert.equal(chat.lastReply().aiInterpreted, undefined);
 });
 
@@ -127,4 +128,45 @@ test('a missing local status endpoint leaves Gemini disabled and the academic an
   await chat.app.chat.Chat.send('אילו קורסים יש בסמסטר 3?');
   assert.ok(chat.lastReply().reply.recommendations.length > 0);
   assert.deepEqual(calls, ['/api/ai/status']);
+});
+
+
+test('administrator manually chooses academic scope and shares the Gemini API without a student profile', async () => {
+  const requests = [];
+  const chat = runtime(async (path, options) => {
+    if (path === '/api/ai/status') return Response.json({
+      state: 'untested', provider: 'gemini', model: 'gemini-example',
+      lastSuccess: null, lastError: { code: 'rate-limited', httpStatus: 429 }, fallback: true,
+    });
+    requests.push({ path, body: JSON.parse(options.body) });
+    if (path === '/api/ai/intent') {
+      return Response.json({ interpretation: { intent: 'recommendations', semester: 1 } });
+    }
+    return Response.json({ answer: 'Mocked explanation', sources: [] });
+  });
+  assert.equal(await status(chat), 'untested');
+  assert.doesNotMatch(chat.root.innerHTML, /chat-ai-diagnostics/);
+
+  const auth = chat.app.user.Auth;
+  auth.logout();
+  assert.equal(auth.login('admin', 'SWBotAdmin123!').profile.role, 'admin');
+  chat.fields['#chat-scope-department'] = { value: 'softwareEngineering' };
+  chat.fields['#chat-scope-semester'] = { value: '1' };
+  chat.fields['#chat-ai-diagnostic-values'] = {};
+  assert.equal(await status(chat), 'untested');
+  assert.match(chat.root.innerHTML, /chat-ai-diagnostics/);
+  assert.match(chat.fields['#chat-ai-diagnostic-values'].innerHTML, /gemini-example/);
+  assert.match(chat.fields['#chat-ai-diagnostic-values'].innerHTML, /HTTP 429/);
+  chat.fields['#chat-scope-department'].onchange();
+  chat.fields['#chat-scope-semester'].onchange();
+  chat.fields['#chat-ai'].onchange({ target: { checked: true } });
+
+  await chat.app.chat.Chat.send('אשמח להמלצה על קורסים לסמסטר 2');
+  assert.deepEqual(requests.map(({ path }) => path), ['/api/ai/intent', '/api/ai']);
+  assert.ok(requests.every(({ body }) => body.department === 'softwareEngineering'));
+  assert.equal(chat.lastReply().reply.params.semester, 2);
+  assert.ok(chat.lastReply().reply.recommendations.every(({ semester, eligibility }) =>
+    semester === 2 && eligibility === 'unknown'));
+  assert.equal(auth.currentUser().department, undefined);
+  assert.equal(auth.currentUser().semester, undefined);
 });

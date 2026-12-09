@@ -74,9 +74,8 @@ test('uses semester, credit budget and explicit progress independently of other 
     gradeOnly: new Set(['10006']),
     credits: 8,
   });
-  assert.equal(results.map(({ code }) => code).join(','), '10003,10006,10007');
+  assert.equal(results.map(({ code }) => code).join(','), '10003,10006');
   assert.equal(results[1].gradeOnly, true);
-  assert.equal(results[2].workloadUnknown, true);
 });
 
 test('matches Hebrew and Arabic requests against the appropriate verified curriculum without changing selections', () => {
@@ -234,4 +233,103 @@ test('asks for missing or out-of-range constraints and rechecks interpreted requ
   assert.equal(canonical.key, 'recommend.plan');
   assert.ok(canonical.recommendations.every(({ sourceUrl }) => sourceUrl === verifiedSource));
   assert.equal(service.answerInterpreted({ intent: 'overview', courseCodes: ['61739'], answer: 'Invented' }).recommendations[0].code, '61739');
+});
+
+test('keeps explicitly requested semesters ahead of retakes, and the active plan ahead of the student profile', () => {
+  const { app, auth, service } = runtime();
+  auth.login('student', 'Student123!');
+  auth.updateCourseProgress('61741', 'failed');
+  app.cache.update((state) => { state.scheduleCourses['61740'] = {}; });
+  const scheduledCredits = app.api.curriculum('61740', 'softwareEngineering').credits;
+  const threads = [
+    ['אשמח להמלצה על קורסים לסמסטר 2', 'אני רוצה עד 20 נקודות זכות', 'ומה לגבי סמסטר 3?', 'תמליץ לי על קורסים'],
+    ['أرغب في توصية بمساقات للفصل الدراسي الثاني', 'أريد حتى ٢٠ ساعة معتمدة', 'وماذا عن الفصل الثالث؟', 'اقترح علي مساقات'],
+  ];
+  for (const prompts of threads) {
+    const history = [];
+    for (const [index, text] of prompts.entries()) {
+      const reply = service.answer(text, history);
+      const semester = index < 2 ? 2 : 3;
+      assert.equal(reply.params.semester, semester, text);
+      assert.ok(reply.recommendations.length, text);
+      assert.ok(reply.recommendations.every((course) => course.semester === semester), text);
+      if (index > 0) {
+        assert.equal(reply.conversation.credits, 20);
+        assert.ok(reply.recommendations.every(({ credits }) => Number.isFinite(credits)));
+        assert.ok(reply.recommendations.reduce((sum, course) => sum + course.credits, scheduledCredits) <= 20);
+      }
+      history.push({ role: 'user', text }, { role: 'bot', reply });
+    }
+
+    const afterFaq = [...history, { role: 'bot', reply: { key: 'resources.faq1.answer' } }];
+    assert.equal(service.answer(prompts[3], afterFaq).params.semester, 3);
+    assert.equal(service.answer('סמסטר 4', history).params.semester, 4);
+    assert.equal(service.answer(prompts[3], history, { topicStart: history.length }).params.semester, 1);
+  }
+  assert.equal(service.answer('אני בסמסטר 1 ומבקש המלצות לקורסים לסמסטר 2').params.semester, 2);
+  assert.equal(service.answer('המלצות לסמסטר 2 או לסמסטר 3').key, 'recommend.askSemester');
+});
+
+test('credit caps count every displayed course and reject unverified or already over-budget plans', () => {
+  const { service } = runtime();
+  const rows = [
+    row('10001', { credits: 11 }),
+    row('10002', { credits: 12, prerequisites: ['54321'] }),
+    row('10003', { credits: 7, prerequisites: null }),
+    row('10004', { credits: null }),
+    row('10005', { credits: 1 }),
+  ];
+  const combined = service.evaluate(rows, { semester: 2, credits: 20, scheduledCredits: [2] });
+  assert.equal(combined.map(({ code }) => code).join(','), '10001,10005');
+  assert.ok(combined.reduce((sum, course) => sum + course.credits, 2) <= 20);
+  assert.equal(service.evaluate(rows, { semester: 2, credits: 20, scheduledCredits: [null] }).length, 0);
+  assert.equal(service.evaluate(rows, { semester: 2, credits: 20, scheduledCredits: [21] }).length, 0);
+});
+
+test('Gemini interpretation cannot replace an explicit or established term and budget', () => {
+  const { app, auth, service } = runtime();
+  auth.login('student', 'Student123!');
+  const prior = service.answer('אשמח להמלצה על קורסים לסמסטר 2');
+  const withBudget = service.answer('אני רוצה עד 20 נקודות זכות', [{ role: 'bot', reply: prior }]);
+  const history = [{ role: 'bot', reply: prior }, { role: 'bot', reply: withBudget }];
+  const mock = { intent: 'recommendations', semester: 1, credits: 60 };
+  const explicit = service.answerInterpreted(mock, history, { text: 'ומה לגבי סמסטר 3?' });
+  assert.equal(explicit.params.semester, 3);
+  assert.equal(explicit.conversation.credits, 20);
+  assert.ok(explicit.recommendations.every(({ semester }) => semester === 3));
+  const implicit = service.answerInterpreted(mock, history, { text: 'תמליץ לי על קורסים' });
+  assert.equal(implicit.params.semester, 2);
+  assert.equal(implicit.conversation.credits, 20);
+  for (const course of app.api.courses()) {
+    if (app.api.curriculum(course.code, 'softwareEngineering')?.semester === 2) {
+      auth.updateCourseProgress(course.code, 'passed');
+    }
+  }
+  auth.updateCourseProgress('61741', 'failed');
+  const noMatch = service.answerInterpreted(mock, history, { text: 'אשמח להמלצה על קורסים לסמסטר 2' });
+  assert.equal(noMatch.key, 'recommend.noWithinWorkload');
+  assert.equal(noMatch.conversation.semester, 2);
+  assert.equal(noMatch.recommendations, undefined);
+  assert.equal(service.answerInterpreted(mock, history, { text: 'קורסים לסמסטר 30' }).key, 'recommend.askSemester');
+});
+
+test('administrator uses a manually chosen curriculum without fabricated academic progress', () => {
+  const { app, auth, service } = runtime();
+  auth.login('admin', 'SWBotAdmin123!');
+  const question = 'תמליץ לי על קורסים';
+  assert.equal(service.answer(question).key, 'recommend.askDepartment');
+  assert.equal(service.answer(question, [], { scope: { department: 'invalid', semester: 1 } }).key, 'recommend.askDepartment');
+  const noTerm = { scope: { department: 'softwareEngineering', semester: null } };
+  assert.equal(service.answer(question, [], noTerm).key, 'recommend.askSemester');
+  assert.equal(service.answer('אילו קורסים בסמסטר הבא?', [], noTerm).key, 'recommend.askSemester');
+  app.cache.update((state) => { state.scheduleCourses['61743'] = {}; });
+  const manual = { scope: { department: 'softwareEngineering', semester: 1 } };
+  const reply = service.answer('אשמח להמלצה על קורסים לסמסטר 2', [], manual);
+  assert.equal(reply.params.semester, 2);
+  assert.ok(reply.recommendations.every(({ semester, department, planned, unmet }) =>
+    semester === 2 && department === 'softwareEngineering' && !planned && !unmet.length));
+  assert.ok(reply.recommendations.some(({ code }) => code === '61743'));
+  assert.equal(service.answer(question, [{ role: 'bot', reply }], noTerm).params.semester, 2);
+  assert.equal(service.answer(question, [], manual).params.semester, 1);
+  assert.equal(auth.currentUser().department, undefined);
 });

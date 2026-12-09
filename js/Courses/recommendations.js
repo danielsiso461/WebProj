@@ -58,16 +58,23 @@ window.SWBOT = window.SWBOT || {};
   }
 
   function semesterIn(query) {
+    const all = new Set();
+    const requested = new Set();
     for (const match of query.matchAll(semesterTerm)) {
       const after = query.slice(match.index + match[0].length)
         .replace(/^[\s:()]+/, '').replace(/^(?:(?:الدراسي|מספר|رقم|number)\s+)+/i, '');
-      const value = semesterValue(after.match(/^-?[\p{L}\d]+/u)?.[0] || '');
-      if (value !== undefined) return value;
-      const previousWord = query.slice(0, match.index).trim().match(/[\p{L}\d]+$/u)?.[0] || '';
+      const before = query.slice(0, match.index).trim();
+      const previousWord = before.match(/[\p{L}\d]+$/u)?.[0] || '';
       const preceding = semesterValue(previousWord);
-      if (preceding !== undefined && (preceding === 'next' || preceding === 'current' || /\p{L}/u.test(previousWord))) return preceding;
+      const value = semesterValue(after.match(/^-?[\p{L}\d]+/u)?.[0] || '') ??
+        (/\p{L}/u.test(previousWord) ? preceding : undefined);
+      if (value === undefined) continue;
+      all.add(value);
+      if (/(?:^|\s)(?:ל|for)$/i.test(before) || match[0].startsWith('لل')) requested.add(value);
     }
-    return undefined;
+    const terms = requested.size ? requested : all;
+    // Multiple incompatible terms need an explicit choice.
+    return terms.size > 1 ? NaN : terms.values().next().value;
   }
 
   function isSemester(value) {
@@ -97,9 +104,20 @@ window.SWBOT = window.SWBOT || {};
     return contract;
   }
 
-  function conversationContext(history) {
-    const recent = Array.isArray(history) ? history.findLast((message) => message?.role === 'bot') : null;
-    return semanticFields(recent?.reply?.conversation);
+  function conversationContext(history, { topicStart = 0 } = {}) {
+    const context = {};
+    if (!Array.isArray(history)) return context;
+    for (let i = history.length - 1; i >= Math.max(0, topicStart); i--) {
+      const message = history[i];
+      if (message?.role !== 'bot' || message.pending) continue;
+      const fields = semanticFields(message.reply?.conversation);
+      if (!fields.intent) continue;
+      if (!context.intent) Object.assign(context, fields);
+      context.semester ??= fields.semester;
+      context.credits ??= fields.credits;
+      if (context.semester !== undefined && context.credits !== undefined) break;
+    }
+    return semanticFields(context);
   }
 
   function sourceUrl(value) {
@@ -161,24 +179,26 @@ window.SWBOT = window.SWBOT || {};
     return Array.isArray(codes) && codes.every((code) => /^\d{4,8}$/.test(String(code))) ? codes.map(String) : null;
   }
 
-  function checks(record, progress, planned) {
+  function checks(record, progress, planned, hasStudentProgress) {
     const prerequisites = requirements(record.prerequisites);
     const corequisites = requirements(record.corequisites);
     const needsEvidence = [...(prerequisites || []), ...(corequisites || []).filter((code) => !planned.has(code))];
-    const unmet = needsEvidence.filter((code) => progress[code] !== 'passed' && progress[code] !== 'completed');
+    const unmet = needsEvidence.filter((code) => progress[code] === 'failed' ||
+      (hasStudentProgress && progress[code] === undefined));
     const incomplete = prerequisites === null || corequisites === null ||
-      needsEvidence.some((code) => progress[code] === 'completed');
+      needsEvidence.some((code) => progress[code] === 'completed' || (!hasStudentProgress && progress[code] === undefined));
     return {
       prerequisites,
       corequisites,
       unmet: [...new Set(unmet)],
-      eligibility: unmet.length ? 'blocked' : incomplete ? 'unknown' : 'eligible',
+      eligibility: unmet.length ? 'blocked' : !hasStudentProgress || incomplete ? 'unknown' : 'eligible',
     };
   }
 
   function evaluate(rows, {
     progress = {}, planned = new Set(), gradeOnly = new Set(), semester,
-    required = false, elective = false, interest = '', credits = null, scheduledCredits, target,
+    required = false, elective = false, includeEarlier = false, includeUndated = false, hasStudentProgress = true,
+    interest = '', credits = null, scheduledCredits, target,
   }) {
     const results = [];
     for (const { course, record } of rows) {
@@ -186,8 +206,8 @@ window.SWBOT = window.SWBOT || {};
       const status = progress[code];
       const failed = status === 'failed';
       const inSemester = record.semester === semester ||
-        ((required || failed) && Number.isInteger(record.semester) && record.semester < semester) ||
-        (elective && record.semester === null);
+        (includeEarlier && required && Number.isInteger(record.semester) && record.semester < semester) ||
+        (includeUndated && elective && record.semester === null);
       if (target && target !== code) continue;
       if (!target && (!inSemester || status === 'passed' || status === 'completed' ||
         (!required && planned.has(code)) || (required && record.elective !== false) ||
@@ -205,9 +225,10 @@ window.SWBOT = window.SWBOT || {};
         verificationStatus: record.verificationStatus,
         originalRequirements: typeof record.requirementsText === 'string' && record.requirementsText.trim()
           ? record.requirementsText.trim() : null,
-        ...checks(record, progress, planned),
+        ...checks(record, progress, planned, hasStudentProgress),
         availability: 'unverified',
-        reason: target ? 'course' : failed ? 'failed' : relevant ? 'interest' : record.elective === false ? 'required' : 'semester',
+        reason: target ? 'course' : failed ? 'failed' : relevant ? 'interest' : record.elective === false
+          ? (hasStudentProgress ? 'required' : 'requiredCatalog') : 'semester',
         planned: planned.has(code),
         gradeOnly: gradeOnly.has(code) && !planned.has(code) && !status,
       });
@@ -220,34 +241,35 @@ window.SWBOT = window.SWBOT || {};
     if (credits === null || target) return results.slice(0, 6);
 
     const plannedCredits = scheduledCredits ?? [...planned].map((code) => rows.find(({ course }) => course.code === code)?.record.credits);
-    const knowPlanned = plannedCredits.every((value) => Number.isFinite(value) && value >= 0);
-    let remaining = knowPlanned ? credits - plannedCredits.reduce((sum, value) => sum + value, 0) : null;
+    if (plannedCredits.some((value) => !Number.isFinite(value) || value < 0)) return [];
+    let remaining = credits - plannedCredits.reduce((sum, value) => sum + value, 0);
     const fitted = [];
-    const unverified = [];
     for (const result of results) {
-      if (remaining !== null && result.credits !== null && result.eligibility === 'eligible' && !result.planned) {
-        if (result.credits <= remaining) {
-          fitted.push(result);
-          remaining -= result.credits;
-        }
-      } else {
-        unverified.push({ ...result, workloadUnknown: true });
-      }
+      if (result.credits === null || result.credits > remaining || result.planned) continue;
+      fitted.push(result);
+      remaining -= result.credits;
+      if (fitted.length === 6) break;
     }
-    return [...fitted, ...unverified].slice(0, 6);
+    return fitted;
   }
 
   function localReply(key, extra = {}) {
     return { key: 'recommend.' + key, mode: 'local', topic: 'course-recommendations', ...extra };
   }
 
-  function currentRows() {
+  function currentRows(scope) {
     const profile = SWBOT.user.Auth.currentUser();
-    const academics = SWBOT.user.Auth.academics();
-    const scope = profile?.role === 'student'
-      ? scopedRecords(SWBOT.api.courses(), profile.department, academics.preferences.curriculumYear)
+    const student = profile?.role === 'student';
+    const admin = profile?.role === 'admin';
+    const department = student ? profile.department
+      : admin && SWBOT.user.Auth.departments.includes(scope?.department) ? scope.department : null;
+    const defaultSemester = student ? profile.semester : scope?.semester;
+    const academics = student ? SWBOT.user.Auth.academics()
+      : { progress: {}, preferences: { curriculumYear: '', credits: null, interest: '' } };
+    const catalog = department
+      ? scopedRecords(SWBOT.api.courses(), department, academics.preferences.curriculumYear)
       : { rows: [], year: null };
-    return { profile, academics, ...scope };
+    return { student, admin, department, defaultSemester, academics, ...catalog };
   }
 
   function courseMentions(rows, query) {
@@ -271,7 +293,9 @@ window.SWBOT = window.SWBOT || {};
     const creditFollowUp = waitingCredits || (context.intent === 'recommendations' && (workload || (continuation && /^(?:עד|حتى|up to|at most)\s+/i.test(bare))));
     const shortSemester = !creditFollowUp && (context.awaiting === 'semester' || context.intent === 'recommendations' || continuation)
       ? semesterValue(bare) : undefined;
-    const semester = semesterIn(query) ?? shortSemester;
+    const namedSemester = semesterIn(query);
+    const semester = namedSemester ?? shortSemester;
+    const shortTermFollowUp = context.semester !== undefined && namedSemester !== undefined && statement.split(/\s+/).length <= 3;
 
     const requirement = intents.requirements.test(query);
     const comparison = intents.comparison.test(query);
@@ -287,7 +311,7 @@ window.SWBOT = window.SWBOT || {};
       /חובה|الزامي|اجباري|required|compulsory/i.test(query) && /בחירה|اختياري|elective/i.test(query)) return null;
     const wantsPlan = workload || Boolean(scenario) || required || intents.recommendation.test(query) ||
       (semester !== undefined && (intents.courses.test(query) || intents.semesterQuestion.test(query) || continuation ||
-        /^-?\d+$/.test(bare) || semesterValue(bare) !== undefined)) ||
+        /^-?\d+$/.test(bare) || semesterValue(bare) !== undefined || shortTermFollowUp)) ||
       intents.courseQuestion.test(query) ||
       (planFollowUp && (creditFollowUp || elective || semester !== undefined));
     const detail = intents.details.test(query) || (validCode(statement) && !context.awaiting) ||
@@ -295,7 +319,7 @@ window.SWBOT = window.SWBOT || {};
     const pendingAnswer = Boolean(context.awaiting) && !requirement && !comparison &&
       (creditFollowUp || shortSemester !== undefined || semester !== undefined ||
         ((context.awaiting === 'course' || context.awaiting === 'comparison') && courseSignals.length));
-    const sameTopic = continuation || pendingAnswer || creditFollowUp ||
+    const sameTopic = continuation || pendingAnswer || creditFollowUp || shortTermFollowUp ||
       (shortSemester !== undefined && context.intent === 'recommendations') ||
       (!courseSignals.length && (requirement || detail) &&
         (intents.courseReference.test(query) || context.courseCodes?.length === 1));
@@ -312,7 +336,14 @@ window.SWBOT = window.SWBOT || {};
     const previous = sameTopic ? context : {};
     const request = { ...previous, intent };
     delete request.awaiting;
-    if (semester !== undefined) request.semester = semester;
+    if (intent === 'recommendations') {
+      request.semester = semester ?? context.semester;
+      request.referenceSemester = continuation ? context.semester : undefined;
+      request.credits = context.credits;
+      request.missingRequirements = required && intents.missing.test(query);
+    } else if (semester !== undefined) {
+      request.semester = semester;
+    }
     if (rawCredits && (workload || creditFollowUp)) request.credits = Number(rawCredits[1]);
     else if (bounded && creditFollowUp) request.credits = Number(bounded[1]);
     else if (workload) request.creditsMissing = true;
@@ -339,24 +370,26 @@ window.SWBOT = window.SWBOT || {};
     return request;
   }
 
-  function resolveRequest(request, { profile, academics, rows, year }) {
+  function resolveRequest(request, { student, admin, department, defaultSemester, academics, rows, year }) {
     const base = semanticFields(request);
     const reply = (key, extra = {}, awaiting) => localReply(key, {
       conversation: { ...base, ...(awaiting ? { awaiting } : {}) },
       ...extra,
     });
-    if (!profile?.department || !Number.isInteger(profile.semester)) return reply('scope');
+    if (!department) return admin ? reply('askDepartment') : reply('scope');
     if (!rows.length) return reply('noCatalog');
     const requested = new Set(request.courseCodes || []);
     const knownCodes = [...requested].filter((code) => rows.some(({ course }) => course.code === code));
     const state = SWBOT.cache.get();
-    const schedule = Object.entries(state.scheduleCourses);
+    const schedule = student ? Object.entries(state.scheduleCourses) : [];
     const planned = new Set(schedule.map(([code]) => code));
     const progress = { ...academics.progress };
 
     if (request.intent === 'comparison') {
       if (knownCodes.length < 2) return reply('askComparison', {}, 'comparison');
-      const recommendations = knownCodes.slice(0, 6).flatMap((code) => evaluate(rows, { progress, planned, target: code }));
+      const recommendations = knownCodes.slice(0, 6).flatMap((code) => evaluate(rows, {
+        progress, planned, hasStudentProgress: student, target: code,
+      }));
       base.courseCodes = recommendations.map(({ code }) => code);
       return reply('comparison', { params: { year }, intent: 'comparison', recommendations });
     }
@@ -371,12 +404,14 @@ window.SWBOT = window.SWBOT || {};
       progress[courseCode] = result;
     }
 
-    const semester = request.semester === 'next' ? profile.semester + 1
-      : request.semester === 'current' || request.semester === undefined ? profile.semester
+    const referenceSemester = request.referenceSemester ?? defaultSemester;
+    const semester = request.semester === 'next' ? (Number.isInteger(referenceSemester) ? referenceSemester + 1 : undefined)
+      : request.semester === 'current' || request.semester === undefined ? defaultSemester
         : request.semester;
-    const program = SWBOT.api.academicPrograms?.().find((item) => item.department === profile.department && item.academicYear === year);
-    const study = SWBOT.user.Auth.studyOptions(profile.department);
+    const program = SWBOT.api.academicPrograms?.().find((item) => item.department === department && item.academicYear === year);
+    const study = SWBOT.user.Auth.studyOptions(department);
     if (!detail && (!study.semesters.includes(semester) || (program?.semesters && semester > program.semesters))) {
+      delete base.semester;
       return reply('askSemester', {}, 'semester');
     }
     if (!detail) base.semester = semester;
@@ -388,23 +423,30 @@ window.SWBOT = window.SWBOT || {};
     if (credits !== null) base.credits = credits;
 
     const required = request.courseType === 'required';
+    const includeEarlier = student && required && request.missingRequirements && request.semester === undefined;
+    const scheduledCredits = credits === null ? undefined : schedule.map(([code, { curriculumScope }]) => SWBOT.api.curriculum(
+      code, curriculumScope?.department ?? department, curriculumScope?.academicYear ?? year,
+    )?.credits);
+    if (scheduledCredits?.some((value) => !Number.isFinite(value) || value < 0)) return reply('unknownScheduledCredits');
     const recommendations = evaluate(rows, {
       semester,
       required,
       elective: request.courseType === 'elective',
+      includeEarlier,
+      includeUndated: student && request.semester === undefined,
+      hasStudentProgress: student,
       progress,
       planned,
-      scheduledCredits: schedule.map(([code, { curriculumScope }]) => SWBOT.api.curriculum(
-        code, curriculumScope?.department ?? profile.department, curriculumScope?.academicYear ?? year,
-      )?.credits),
-      gradeOnly: new Set(Object.keys(state.gradeCourses)),
+      scheduledCredits,
+      gradeOnly: new Set(student ? Object.keys(state.gradeCourses) : []),
       interest: request.interest || normalized(academics.preferences.interest),
       credits,
       target: detail ? knownCodes[0] : null,
     });
     if (!recommendations.length) return reply(credits === null ? 'noMatches' : 'noWithinWorkload');
     base.courseCodes = recommendations.map(({ code }) => code);
-    return reply(detail ? 'course' : required ? 'requiredPlan' : 'plan', {
+    const planKey = required ? (includeEarlier ? 'requiredPlan' : 'requiredForSemester') : 'plan';
+    return reply(detail ? 'course' : planKey, {
       params: { year, semester },
       intent: request.intent,
       recommendations,
@@ -418,23 +460,39 @@ window.SWBOT = window.SWBOT || {};
   SWBOT.courses.Recommendations = {
     evaluate,
     conversationContext,
-    answer(text, history = []) {
-      const scope = currentRows();
-      const request = localRequest(text, conversationContext(history), scope.rows);
-      return request ? resolveRequest(request, scope) : null;
+    answer(text, history = [], options = {}) {
+      const catalog = currentRows(options.scope);
+      const request = localRequest(text, conversationContext(history, options), catalog.rows);
+      return request ? resolveRequest(request, catalog) : null;
     },
-    answerInterpreted(interpretation, history = []) {
+    answerInterpreted(interpretation, history = [], options = {}) {
       const fields = semanticFields(interpretation);
       if (!fields.intent) return null;
-      const context = conversationContext(history);
-      const previous = context.intent === fields.intent ? context : {};
-      const request = { ...previous, ...fields };
+      const context = conversationContext(history, options);
+      const catalog = currentRows(options.scope);
+      const local = options.text ? localRequest(options.text, context, catalog.rows) : null;
+      const intent = local?.intent ?? fields.intent;
+      const previous = context.intent === intent ? context : {};
+      const request = {
+        ...previous,
+        ...local,
+        intent,
+        semester: local?.semester ?? context.semester ?? fields.semester,
+        credits: local?.credits ?? context.credits ?? fields.credits,
+        courseType: local?.courseType ?? fields.courseType ?? previous.courseType,
+        courseCodes: local?.courseCodes?.length ? local.courseCodes : fields.courseCodes ?? previous.courseCodes,
+      };
+      if (local?.scenario || fields.scenario) request.scenario = {
+        result: local?.scenario?.result ?? fields.scenario?.result,
+        courseCode: local?.scenario?.courseCode ?? fields.scenario?.courseCode,
+      };
+      if (isCredits(request.credits)) request.creditsMissing = false;
       delete request.awaiting;
-      return resolveRequest(request, currentRows());
+      return resolveRequest(request, catalog);
     },
-    contextCodes(text, reply) {
+    contextCodes(text, reply, { scope } = {}) {
       if (reply?.recommendations?.length) return reply.recommendations.slice(0, 6).map(({ code }) => code);
-      const { rows } = currentRows();
+      const { rows } = currentRows(scope);
       return courseMentions(rows, normalized(text));
     },
   };
