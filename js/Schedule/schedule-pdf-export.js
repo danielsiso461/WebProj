@@ -8,9 +8,8 @@ window.SWBOT = window.SWBOT || {};
   SWBOT.schedule.SchedulePDFExport = {
     render(root) {
       root.innerHTML = `
-        <h2 class="${cls.h2}">${esc(t('schedule.exportTitle'))}</h2>
-        <p class="mb-3 ${cls.muted}">${esc(t('schedule.exportHelp'))}</p>
-        <button id="pdf-export" class="${cls.btn}">${esc(t('schedule.exportButton'))}</button>`;
+        <button type="button" id="pdf-export" class="${cls.btnGhost}" aria-describedby="schedule-export-help">${esc(t('schedule.exportButton'))}</button>
+        <p id="schedule-export-help" class="${cls.muted}">${esc(t('schedule.exportHelp'))}</p>`;
       root.querySelector('#pdf-export').onclick = () => window.print();
     },
   };

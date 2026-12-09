@@ -3,23 +3,45 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SW-BOT · עוזר אקדמי</title>
+  <title>SW-BOT</title>
+  <link rel="icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAIAAAD8GO2jAAAAPUlEQVR4nGMQtzWhKWIYtWDUgmFlwZare+Fo1IJBZMGH6yvgaERZgNWsUQtGLRi1gA45mTw0asGoBUPAAgDZwym2g/CpPgAAAABJRU5ErkJggg==" />
   <link rel="stylesheet" href="styles/swbot.css" />
+  <link rel="stylesheet" href="styles/student.css" />
+  <link rel="stylesheet" href="styles/academic.css" />
+  <link rel="stylesheet" href="styles/chat.css" />
+  <link rel="stylesheet" href="styles/information.css" />
 </head>
-<body class="min-h-screen bg-slate-50 font-sans text-slate-900 antialiased">
-  <header class="sticky top-0 z-10 border-b border-slate-200 bg-white/90 backdrop-blur">
-    <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-3">
-      <a href="#/home" class="text-lg font-bold text-indigo-700">SW-BOT</a>
-      <nav id="nav" class="flex flex-wrap gap-1" data-i18n-aria-label="app.nav" aria-label="ניווט ראשי"></nav>
-      <div id="lang-slot"></div>
+<body>
+  <a class="skip-link" href="#view" data-i18n="app.skip"></a>
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a href="#/home" class="site-brand">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="brand-lockup">
+          <strong lang="en" dir="ltr">SW-BOT</strong>
+          <span data-i18n="app.brand"></span>
+        </span>
+      </a>
+      <div class="header-actions">
+        <div id="guest-nav"></div>
+        <div id="account-slot"></div>
+        <div id="lang-slot"></div>
+        <button id="nav-toggle" class="nav-toggle" type="button" aria-controls="sidebar" aria-expanded="false" data-i18n-aria-label="app.nav">
+          <span aria-hidden="true"></span>
+        </button>
+      </div>
     </div>
   </header>
 
-  <main id="view" class="mx-auto max-w-6xl px-4 py-6"></main>
-
-  <footer data-i18n="app.footer" class="mx-auto max-w-6xl px-4 pb-8 text-xs text-slate-400">
-    הקטלוג מבוסס על שנתוני בראודה שנשמרו.
-  </footer>
+  <div class="app-shell">
+    <aside id="sidebar" class="app-sidebar">
+      <nav id="nav" data-i18n-aria-label="app.nav"></nav>
+    </aside>
+    <div class="app-workspace">
+      <main id="view" tabindex="-1"></main>
+      <footer class="site-footer" data-i18n="app.footer"></footer>
+    </div>
+  </div>
 
   <script src="js/core/events.js"></script>
   <script src="js/core/ui.js"></script>

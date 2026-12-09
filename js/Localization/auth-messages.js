@@ -4,6 +4,13 @@ window.SWBOT = window.SWBOT || {};
   SWBOT.messages = SWBOT.messages || {};
   Object.assign(SWBOT.messages, {
     'auth.loginTitle': ['כניסה ל-SW-BOT', 'تسجيل الدخول إلى SW-BOT', 'Sign in to SW-BOT'],
+    'auth.college': ['המכללה האקדמית להנדסה בראודה', 'كلية براوده الأكاديمية للهندسة', 'Braude College of Engineering'],
+    'auth.workspace': ['מרחב הלימודים שלך', 'مساحتك الدراسية', 'Your study workspace'],
+    'auth.workspaceDescription': [
+      'חיפוש קורסים, תכנון מערכת שעות וחישוב ממוצע משוקלל במקום אחד.',
+      'ابحث عن المساقات، وخطّط لجدولك الدراسي، واحسب معدّلك المرجّح في مكان واحد.',
+      'Find courses, plan your timetable, and calculate your weighted average in one place.',
+    ],
     'auth.username': ['שם משתמש', 'اسم المستخدم', 'Username'],
     'auth.password': ['סיסמה', 'كلمة المرور', 'Password'],
     'auth.showPassword': ['הצגת סיסמה', 'إظهار كلمة المرور', 'Show password'],
@@ -29,6 +36,7 @@ window.SWBOT = window.SWBOT || {};
     'auth.temporaryNotice': ['החשבון והנתונים האישיים זמינים עד לרענון הדף.', 'الحساب والبيانات الشخصية متاحان حتى تحديث الصفحة.', 'The account and its personal data are available until the page is refreshed.'],
     'auth.registered': ['החשבון נוצר. ניתן להיכנס כעת.', 'تم إنشاء الحساب. يمكنك تسجيل الدخول الآن.', 'Account created. You can sign in now.'],
     'auth.profileTitle': ['הפרופיל שלי', 'ملفي الشخصي', 'My profile'],
+    'auth.personalDetails': ['פרטים אישיים', 'البيانات الشخصية', 'Personal details'],
     'auth.academicDetails': ['פרטים אקדמיים', 'البيانات الأكاديمية', 'Academic details'],
     'auth.account': ['חשבון', 'الحساب', 'Account'],
     'auth.role': ['תפקיד', 'الدور', 'Role'],

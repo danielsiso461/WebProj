@@ -69,11 +69,15 @@ window.SWBOT = window.SWBOT || {};
   function drawSummary(root) {
     const { average, credits, count } = SWBOT.grades.rules.summary();
     root.innerHTML = `
-      <h2 class="${cls.h2}">${esc(t('grades.average'))}</h2>
-      <p class="my-4 text-5xl font-bold text-indigo-700">${average === null ? '—' : esc(number(average, { maximumFractionDigits: 2 }))}</p>
-      <p class="${cls.muted}">${esc(t('grades.count', { count: number(count) }))}</p>
-      <p class="${cls.muted}">${esc(t('grades.includedCredits', { credits: number(credits) }))}</p>
-      <p class="${cls.muted} mt-3">${esc(t('grades.estimate'))}</p>`;
+      <div class="academic-grade-average">
+        <h2 class="${cls.h2}">${esc(t('grades.average'))}</h2>
+        <output class="academic-grade-value"><bdi>${average === null ? '—' : esc(number(average, { maximumFractionDigits: 2 }))}</bdi></output>
+      </div>
+      <ul class="academic-grade-totals">
+        <li>${esc(t('grades.count', { count: number(count) }))}</li>
+        <li>${esc(t('grades.includedCredits', { credits: number(credits) }))}</li>
+      </ul>
+      <p class="${cls.muted}">${esc(t('grades.estimate'))}</p>`;
   }
 
   // Update the summary in place so committing a grade on blur preserves the next focused control.
@@ -85,14 +89,16 @@ window.SWBOT = window.SWBOT || {};
   SWBOT.grades.AverageCalculator = {
     render(root) {
       root.innerHTML = `
-        <h1 class="${cls.h1}">${esc(t('grades.title'))}</h1>
-        <div class="grid gap-6 md:grid-cols-3">
-          <section class="${cls.card} md:col-span-2">
-            <h2 class="${cls.h2}">${esc(t('grades.entries'))}</h2>
-            <div id="ac-picker" class="mb-4"></div>
-            <div id="ac-input"></div>
-          </section>
-          <section id="ac-summary" class="${cls.card} text-center" aria-live="polite"></section>
+        <div class="academic-grades">
+          <h1 class="${cls.h1}">${esc(t('grades.title'))}</h1>
+          <div class="academic-grades-layout">
+            <section class="academic-grade-entry" aria-labelledby="academic-grades-title">
+              <h2 id="academic-grades-title" class="${cls.h2}">${esc(t('grades.entries'))}</h2>
+              <div id="ac-picker"></div>
+              <div id="ac-input"></div>
+            </section>
+            <section id="ac-summary" class="academic-grade-summary" aria-live="polite"></section>
+          </div>
         </div>`;
       drawSummary(root.querySelector('#ac-summary'));
       SWBOT.courses.CourseList.renderPicker(root.querySelector('#ac-picker'), 'grades');

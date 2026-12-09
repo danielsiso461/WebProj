@@ -50,10 +50,10 @@ window.SWBOT = window.SWBOT || {};
         (state.year === 'all' || program.academicYear === state.year));
       root.innerHTML = programs.length ? `
         <p class="${cls.muted}">${esc(t('courses.cachedCatalog'))}</p>
-        <ul class="space-y-1 text-sm">
+        <ul class="academic-catalog-source-list">
           ${programs.map((program) => `<li>
-            <a class="underline" href="${esc(program.sourceUrl)}" target="_blank" rel="noopener noreferrer">${esc(t('department.' + program.department))} · <bdi>${esc(program.academicYear)}</bdi></a>
-            <span class="text-slate-500"> · ${esc(t('courses.lastChecked', { date: date(program.retrievedAt) }))}</span>
+            <a href="${esc(program.sourceUrl)}" target="_blank" rel="noopener noreferrer">${esc(t('department.' + program.department))} · <bdi>${esc(program.academicYear)}</bdi></a>
+            <span> · ${esc(t('courses.lastChecked', { date: date(program.retrievedAt) }))}</span>
           </li>`).join('')}
         </ul>` : '';
     },
@@ -64,25 +64,35 @@ window.SWBOT = window.SWBOT || {};
       const semesters = [...new Set(SWBOT.api.courses().flatMap((course) =>
         course.curricula.map((record) => record.semester)).filter(Number.isFinite))].sort((a, b) => a - b);
       root.innerHTML = `
-        <div class="grid gap-2 sm:grid-cols-2">
-          <input id="cs-q" dir="auto" type="search" placeholder="${esc(t('courses.searchPlaceholder'))}" value="${esc(state.q)}" aria-label="${esc(t('courses.searchLabel'))}" class="${cls.input} min-w-0 sm:col-span-2" />
-          <select id="cs-dept" aria-label="${esc(t('courses.filterDepartment'))}" class="${cls.input}">
+        <div class="academic-catalog-filters">
+          <label class="academic-filter-search">${esc(t('courses.searchLabel'))}
+            <input id="cs-q" dir="auto" type="search" placeholder="${esc(t('courses.searchPlaceholder'))}" value="${esc(state.q)}" class="${cls.input}" />
+          </label>
+          <label>${esc(t('courses.filterDepartment'))}
+            <select id="cs-dept" class="${cls.input}">
             ${option('all', t('courses.allDepartments'), department())}
             ${SWBOT.user.Auth.departments.map((id) => option(id, t('department.' + id), department())).join('')}
-          </select>
-          <select id="cs-year" aria-label="${esc(t('courses.curriculumYear'))}" class="${cls.input}">
+            </select>
+          </label>
+          <label>${esc(t('courses.curriculumYear'))}
+            <select id="cs-year" class="${cls.input}">
             ${option('all', t('courses.allCurriculumYears'), state.year)}
             ${years.map((year) => option(year, year, state.year)).join('')}
-          </select>
-          <select id="cs-sem" aria-label="${esc(t('courses.filterSemester'))}" class="${cls.input}">
+            </select>
+          </label>
+          <label>${esc(t('courses.filterSemester'))}
+            <select id="cs-sem" class="${cls.input}">
             ${option('all', t('courses.allSemesters'), state.semester)}
             ${semesters.map((semester) => option(semester, t('academic.semester', { semester: number(semester) }), state.semester)).join('')}
-          </select>
-          <select id="cs-type" aria-label="${esc(t('courses.filterType'))}" class="${cls.input}">
+            </select>
+          </label>
+          <label>${esc(t('courses.filterType'))}
+            <select id="cs-type" class="${cls.input}">
             ${option('all', t('courses.allTypes'), state.type)}
             ${option('required', t('courses.requiredOnly'), state.type)}
             ${option('elective', t('courses.electiveOnly'), state.type)}
-          </select>
+            </select>
+          </label>
         </div>`;
       const fields = {
         q: root.querySelector('#cs-q'),

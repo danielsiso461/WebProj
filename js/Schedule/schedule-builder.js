@@ -6,15 +6,7 @@ window.SWBOT = window.SWBOT || {};
   const DAYS = [0, 1, 2, 3, 4, 5, 6];
   const TYPES = ['lecture', 'tutorial', 'lab'];
   const HOUR_PX = 48;
-  const GUTTER_PX = 56;
-  const PALETTE = [
-    'bg-indigo-100 border-indigo-500 text-indigo-900',
-    'bg-emerald-100 border-emerald-500 text-emerald-900',
-    'bg-amber-100 border-amber-500 text-amber-900',
-    'bg-sky-100 border-sky-500 text-sky-900',
-    'bg-violet-100 border-violet-500 text-violet-900',
-    'bg-teal-100 border-teal-500 text-teal-900',
-  ];
+  const PALETTE = ['sage', 'blue', 'sand', 'lilac', 'aqua', 'clay'];
   const legacyTypes = { הרצאה: 'lecture', תרגול: 'tutorial', מעבדה: 'lab' };
   const dayName = (index) => t('academic.day.' + index);
   const groupName = (id) => t('academic.group', { group: /^\d+$/.test(id) ? number(id) : id });
@@ -52,67 +44,96 @@ window.SWBOT = window.SWBOT || {};
     return groupName(meeting.groupId);
   }
 
-  function colorFor(code) {
-    let hash = 0;
-    for (const char of code) hash = (hash * 31 + char.charCodeAt(0)) >>> 0;
-    return PALETTE[hash % PALETTE.length];
+  function sessionClass(meeting, conflictSet, colors) {
+    const type = meeting.typeId || legacyTypes[meeting.type];
+    return `schedule-session schedule-session--${colors.get(meeting.code)}${TYPES.includes(type) ? ` schedule-session--${type}` : ''}${conflictSet.has(meeting) ? ' is-conflicting' : ''}`;
   }
 
-  function cardColor(meeting, conflictSet) {
-    return conflictSet.has(meeting)
-      ? 'border-rose-600 bg-rose-100 text-rose-900'
-      : colorFor(meeting.code);
+  // Assign adjacent display lanes to overlapping entries without changing the timetable.
+  function dayLanes(meetings) {
+    const lanes = [];
+    const ends = [];
+    const segments = [];
+    for (const meeting of meetings.toSorted((a, b) => a.start - b.start || a.end - b.end)) {
+      if (ends.every((end) => end <= meeting.start)) {
+        if (lanes.length) segments.push({ entries: lanes.splice(0), width: ends.length });
+        ends.length = 0;
+      }
+      const available = ends.findIndex((end) => end <= meeting.start);
+      const lane = available === -1 ? ends.length : available;
+      ends[lane] = meeting.end;
+      lanes.push({ meeting, lane });
+    }
+    if (lanes.length) segments.push({ entries: lanes, width: ends.length });
+    return segments;
   }
 
-  function grid(meetings, conflictSet) {
+  function sessionDetails(meeting, conflictSet) {
+    return `
+      <strong class="schedule-session-name"><bdi>${esc(courseName(meeting))}</bdi></strong>
+      <p class="schedule-session-time"><bdi dir="ltr">${timeRange(meeting)}</bdi>${conflictSet.has(meeting) ? `
+        <span class="schedule-conflict-label">${esc(t('schedule.conflictLabel'))}</span>` : ''}</p>
+      <p class="schedule-session-meta">${esc(typeName(meeting))} · ${esc(meetingLabel(meeting))}</p>`;
+  }
+
+  function grid(meetings, conflictSet, colors) {
     const days = DAYS.filter((day) => day < 5 || meetings.some((meeting) => meeting.day === day));
-    const columnWidth = 100 / days.length;
     const first = Math.min(8, ...meetings.map(({ start }) => Math.floor(start)));
     const last = Math.max(20, ...meetings.map(({ end }) => Math.ceil(end)));
     const height = (last - first) * HOUR_PX;
     const hourLabels = Array.from({ length: last - first }, (_, i) => first + i)
-      .map((hour) => `<div class="absolute start-0 -translate-y-2 ps-2 text-xs text-slate-500" style="top:${(hour - first) * HOUR_PX}px"><bdi dir="ltr">${clock(hour)}</bdi></div>`)
+      .map((hour) => `<div class="schedule-hour" style="top:${(hour - first) * HOUR_PX}px"><bdi dir="ltr">${clock(hour)}</bdi></div>`)
       .join('');
-    const blocks = meetings.map((meeting) => {
-      const top = (meeting.start - first) * HOUR_PX + 2;
-      const blockHeight = Math.max(12, (meeting.end - meeting.start) * HOUR_PX - 4);
-      const name = courseName(meeting);
-      const type = typeName(meeting);
-      return `<div class="absolute overflow-auto rounded-md border-s-4 p-1 text-xs shadow-sm ${cardColor(meeting, conflictSet)}"
-          style="top:${top}px;height:${blockHeight}px;inset-inline-start:${days.indexOf(meeting.day) * columnWidth}%;width:${columnWidth}%" title="${esc(name)} · ${esc(type)}">
-        <div class="font-bold leading-tight" dir="auto">${esc(name)}</div>
-        <div>${esc(type)} · ${esc(meetingLabel(meeting))}</div>
-      </div>`;
-    }).join('');
+
     return `
-      <div class="hidden overflow-x-auto md:block print:hidden">
-        <div class="min-w-[640px]">
-          <div class="mb-1 grid text-center text-sm font-bold text-slate-700" style="grid-template-columns:repeat(${days.length}, minmax(0, 1fr));margin-inline-start:${GUTTER_PX}px">
+      <div class="schedule-grid-scroll" tabindex="0" role="region" aria-label="${esc(t('schedule.title'))}">
+        <div class="schedule-grid" style="--schedule-days:${days.length};--schedule-hour:${HOUR_PX}px">
+          <div class="schedule-grid-heading">
             ${days.map((day) => `<div>${esc(dayName(day))}</div>`).join('')}
           </div>
-          <div class="relative rounded-lg border border-slate-200 bg-white" style="height:${height}px">
-            ${hourLabels}
-            <div class="absolute bottom-0 top-0" style="inset-inline-start:${GUTTER_PX}px;inset-inline-end:0">
-              ${Array.from({ length: last - first }, (_, i) => `<div class="absolute inset-x-0 border-t border-slate-100" style="top:${i * HOUR_PX}px"></div>`).join('')}
-              ${blocks}
-            </div>
+          <div class="schedule-grid-body" style="height:${height}px">
+            <div class="schedule-hour-axis">${hourLabels}</div>
+            ${days.map((day) => `<div class="schedule-grid-day" aria-label="${esc(dayName(day))}">
+              ${dayLanes(meetings.filter((meeting) => meeting.day === day)).flatMap(({ entries, width }) => entries.map(({ meeting, lane }) => {
+                const top = (meeting.start - first) * HOUR_PX + 2;
+                const blockHeight = Math.max(12, (meeting.end - meeting.start) * HOUR_PX - 4);
+                const name = esc(courseName(meeting));
+                const type = esc(typeName(meeting));
+                const time = timeRange(meeting);
+                const conflict = conflictSet.has(meeting) ? esc(t('schedule.conflictLabel')) : '';
+                const label = [name, time, type, esc(meetingLabel(meeting)), conflict].filter(Boolean).join(' · ');
+                return `<details class="${sessionClass(meeting, conflictSet, colors)}"
+                    style="top:${top}px;--session-height:${blockHeight}px;inset-inline-start:calc(${lane * 100 / width}% + 2px);width:calc(${100 / width}% - 4px)">
+                  <summary title="${label}">
+                    <span class="schedule-grid-session-name">
+                      ${conflict ? '<span class="schedule-conflict-mark" aria-hidden="true">!</span>' : ''}
+                      <strong><bdi>${name}</bdi></strong>
+                    </span>
+                    <span class="schedule-grid-session-time"><bdi dir="ltr">${time}</bdi></span>
+                    <span class="schedule-grid-session-type">${type}</span>
+                  </summary>
+                  <div class="schedule-grid-session-details">
+                    <p class="schedule-session-name"><bdi>${name}</bdi></p>
+                    <p>${type} · ${esc(meetingLabel(meeting))}</p>
+                    ${conflict ? `<p class="schedule-conflict-label">${conflict}</p>` : ''}
+                  </div>
+                </details>`;
+              })).join('')}
+            </div>`).join('')}
           </div>
         </div>
       </div>`;
   }
 
-  function agenda(meetings, conflictSet) {
-    return `<div class="space-y-3 md:hidden print:block">
+  function agenda(meetings, conflictSet, colors) {
+    return `<div class="schedule-agenda">
       ${DAYS.map((index) => {
         const forDay = meetings.filter((meeting) => meeting.day === index).sort((a, b) => a.start - b.start);
         if (!forDay.length) return '';
-        return `<section class="print:break-inside-avoid">
-          <h2 class="mb-1 text-sm font-bold">${esc(dayName(index))}</h2>
-          <ul class="space-y-1">
-            ${forDay.map((meeting) => `<li class="rounded-md border-s-4 p-2 text-sm ${cardColor(meeting, conflictSet)}">
-              <strong class="block" dir="auto">${esc(courseName(meeting))}</strong>
-              <span><bdi dir="ltr">${timeRange(meeting)}</bdi> · ${esc(typeName(meeting))} · ${esc(meetingLabel(meeting))}</span>
-            </li>`).join('')}
+        return `<section>
+          <h2>${esc(dayName(index))}</h2>
+          <ul>
+            ${forDay.map((meeting) => `<li class="${sessionClass(meeting, conflictSet, colors)}">${sessionDetails(meeting, conflictSet)}</li>`).join('')}
           </ul>
         </section>`;
       }).join('')}
@@ -231,6 +252,8 @@ window.SWBOT = window.SWBOT || {};
       const meetings = SWBOT.schedule.rules.meetings(picks);
       const pairs = SWBOT.schedule.rules.conflicts(meetings);
       const conflictSet = new Set(pairs.flat());
+      const codes = [...new Set(meetings.map(({ code }) => code))];
+      const colors = new Map(codes.map((code, index) => [code, PALETTE[index % PALETTE.length]]));
       const hours = SWBOT.schedule.rules.weeklyHours(meetings);
       const availableCredits = Object.entries(picks).map(([code, selection]) => {
         const curriculum = SWBOT.api.curriculum?.(code, ...groupScope(selection));
@@ -240,36 +263,42 @@ window.SWBOT = window.SWBOT || {};
       const credits = availableCredits.filter(Number.isFinite).reduce((sum, value) => sum + value, 0);
 
       const banner = !meetings.length ? '' : pairs.length
-        ? `<div role="alert" class="rounded-lg border border-rose-300 bg-rose-50 p-3 text-sm text-rose-800">
-             ${esc(t('schedule.conflicts', { count: number(pairs.length) }))}
-             <ul class="mt-1 list-inside list-disc">
+        ? `<div role="alert" class="schedule-status is-warning">
+             <strong>${esc(t('schedule.conflicts', { count: number(pairs.length) }))}</strong>
+             <ul>
                ${pairs.map(([a, b]) => `<li>${esc(t('schedule.conflict', {
                  first: courseName(a), second: courseName(b), day: dayName(a.day), time: clock(Math.max(a.start, b.start)),
                }))}</li>`).join('')}
              </ul>
            </div>`
-        : `<div class="rounded-lg border border-emerald-300 bg-emerald-50 p-3 text-sm text-emerald-800">${esc(t('schedule.noConflicts'))}</div>`;
+        : `<div class="schedule-status">${esc(t('schedule.noConflicts'))}</div>`;
 
       root.innerHTML = `
-        <h1 class="${cls.h1}">${esc(t('schedule.title'))}</h1>
-        <div class="space-y-4">
-          ${banner}
-          <div class="${cls.card} min-w-0">
-            ${meetings.length
-              ? `${grid(meetings, conflictSet)}${agenda(meetings, conflictSet)}`
-              : `<p class="${cls.muted} py-16 text-center">${esc(t('schedule.empty'))}</p>`}
-            <p class="mt-3 text-sm text-slate-600">${esc(t('schedule.hoursByDay'))}: ${hours.flatMap((value, index) =>
-              value || index < 5 ? [esc(t('schedule.dailyHours', { day: dayName(index), hours: number(value, { maximumFractionDigits: 2 }) }))] : [],
-            ).join(' · ')}</p>
-            <p class="mt-1 text-sm text-slate-600">${esc(t('schedule.selectedCredits', { credits: number(credits) }))}</p>
-            ${availableCredits.some((value) => !Number.isFinite(value)) ? `<p class="${cls.muted}">${esc(t('schedule.unknownCredits'))}</p>` : ''}
+        <div class="academic-schedule">
+          <div class="schedule-page-heading">
+            <h1 class="${cls.h1}">${esc(t('schedule.title'))}</h1>
+            <div id="sb-export" class="schedule-export"></div>
           </div>
-          <div class="grid gap-6 md:grid-cols-2 print:hidden">
-            <section class="${cls.card} min-w-0 space-y-4">
+          ${banner}
+          <div class="schedule-calendar">
+            ${meetings.length
+              ? `${grid(meetings, conflictSet, colors)}${agenda(meetings, conflictSet, colors)}`
+              : `<p class="academic-empty">${esc(t('schedule.empty'))}</p>`}
+            <div class="schedule-totals">
+              <p class="schedule-totals-credits">${esc(t('schedule.selectedCredits', { credits: number(credits) }))}</p>
+              ${availableCredits.some((value) => !Number.isFinite(value)) ? `<p class="${cls.muted}">${esc(t('schedule.unknownCredits'))}</p>` : ''}
+              ${meetings.length ? `<p class="${cls.muted}">${esc(t('schedule.hoursByDay'))}</p>
+                <ul class="schedule-day-hours">${hours.flatMap((value, index) =>
+                  value || index < 5 ? [`<li>${esc(t('schedule.dailyHours', { day: dayName(index), hours: number(value, { maximumFractionDigits: 2 }) }))}</li>`] : [],
+                ).join('')}</ul>` : ''}
+            </div>
+          </div>
+          <div class="schedule-controls">
+            <section class="schedule-pick" aria-labelledby="schedule-pick-title">
+              <h2 id="schedule-pick-title" class="${cls.h2}">${esc(t('courses.pickCourse'))}</h2>
               <div id="sb-picker"></div>
-              <div id="sb-groups"></div>
             </section>
-            <section id="sb-export" class="${cls.card}"></section>
+            <section id="sb-groups" class="schedule-groups"></section>
           </div>
         </div>`;
       SWBOT.courses.CourseList.renderPicker(root.querySelector('#sb-picker'), 'schedule');

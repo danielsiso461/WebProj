@@ -6,49 +6,72 @@ window.SWBOT = window.SWBOT || {};
 
   SWBOT.home.HomePage = {
     render(root) {
-      const { t, number } = SWBOT.i18n;
+      const { t, number, date } = SWBOT.i18n;
       const state = SWBOT.cache.get();
-      const name = state.user?.name || t('home.guest');
+      const profile = state.user;
+      const name = profile?.name || t('home.guest');
       const count = number(Object.keys(state.scheduleCourses).length);
       const latest = SWBOT.announcements.AnnouncementList.all()
-        .slice(0, 3)
-        .map((announcement) => SWBOT.announcements.AnnouncementItem.display(announcement));
+        .toSorted((a, b) => (b.date || '').localeCompare(a.date || ''))
+        .slice(0, 3);
+      const shortcuts = [
+        ['courses', 'home.findCourses'],
+        ['grades', 'home.average'],
+        ['chat', 'chat'],
+        ['resources', 'home.resources'],
+        ['profile', 'home.profile'],
+      ];
 
       const greeting = t('home.greeting', { name: '\u2068' + name + '\u2069' });
       root.innerHTML = `
-        <section class="${cls.card} bg-gradient-to-l from-indigo-600 to-indigo-800 text-white">
-          <h1 class="text-2xl font-bold">${esc(greeting)}</h1>
-          <p class="mt-1 text-indigo-100">${esc(t('home.scheduleCount', { count }))}</p>
-          <div class="mt-4 flex flex-wrap gap-2">
-            <a href="#/schedule" class="rounded-lg bg-white px-4 py-2 text-sm font-medium text-indigo-700">${esc(t('home.openSchedule'))}</a>
-            <a href="#/courses" class="rounded-lg bg-indigo-500 px-4 py-2 text-sm font-medium">${esc(t('home.findCourses'))}</a>
+        <div class="student-home">
+          <div class="student-home__intro">
+            <header class="student-home__greeting">
+              <h1>${esc(greeting)}</h1>
+              ${profile?.role === 'student' ? `<ul class="student-home__context">
+                <li>${esc(t('department.' + profile.department))}</li>
+                <li>${esc(t('auth.yearValue', { number: number(profile.year) }))}</li>
+                <li>${esc(t('auth.semesterValue', { number: number(profile.semester) }))}</li>
+              </ul>` : ''}
+            </header>
+            <section class="student-home__timetable" aria-labelledby="home-timetable-title">
+              <h2 id="home-timetable-title">${esc(t('schedule'))}</h2>
+              <p>${esc(t('home.scheduleCount', { count }))}</p>
+              <a href="#/schedule" class="student-text-link student-forward">${esc(t('home.openSchedule'))}</a>
+            </section>
           </div>
-        </section>
-        <section class="mt-6 grid gap-6 md:grid-cols-2">
-          <div class="${cls.card}">
-            <h2 class="${cls.h2}">${esc(t('home.latest'))}</h2>
-            <div id="home-ann"></div>
+          <div class="student-home__body">
+            <section class="student-home__bulletin" aria-labelledby="home-bulletin-title">
+              <header class="student-section-heading">
+                <h2 id="home-bulletin-title">${esc(t('home.latest'))}</h2>
+                <a href="#/announcements" class="student-text-link student-forward">${esc(t('home.allAnnouncements'))}</a>
+              </header>
+              <div id="home-ann"></div>
+            </section>
+            <section class="student-home__shortcuts" aria-labelledby="home-shortcuts-title">
+              <header class="student-section-heading">
+                <h2 id="home-shortcuts-title">${esc(t('home.shortcuts'))}</h2>
+              </header>
+              <ul>
+                ${shortcuts.map(([route, key]) => `<li><a class="student-forward" href="#/${route}">${esc(t(key))}</a></li>`).join('')}
+              </ul>
+            </section>
           </div>
-          <div class="${cls.card}">
-            <h2 class="${cls.h2}">${esc(t('home.shortcuts'))}</h2>
-            <ul class="grid grid-cols-2 gap-2 text-sm">
-              <li><a class="block rounded-lg bg-slate-50 p-3 hover:bg-slate-100" href="#/grades">${esc(t('home.average'))}</a></li>
-              <li><a class="block rounded-lg bg-slate-50 p-3 hover:bg-slate-100" href="#/chat">${esc(t('chat'))}</a></li>
-              <li><a class="block rounded-lg bg-slate-50 p-3 hover:bg-slate-100" href="#/resources">${esc(t('home.resources'))}</a></li>
-              <li><a class="block rounded-lg bg-slate-50 p-3 hover:bg-slate-100" href="#/profile">${esc(t('home.profile'))}</a></li>
-            </ul>
-          </div>
-        </section>`;
+        </div>`;
       const slot = root.querySelector('#home-ann');
       slot.innerHTML = latest.length
-        ? `<ul class="space-y-2">${latest
-            .map((item) => `
-              <li class="rounded-lg bg-slate-50 p-3 text-sm">
-                <strong dir="auto">${esc(item.title)}</strong>
-                <p class="text-slate-700" dir="auto">${esc(item.body)}</p>
-                <p class="mt-1 ${cls.muted}">${esc(item.source)}</p>
-              </li>`)
-            .join('')}</ul>`
+        ? `<ul class="student-home__updates">${latest.map((announcement) => {
+            const item = SWBOT.announcements.AnnouncementItem.display(announcement);
+            return `<li>
+              <div class="student-home__update-meta">
+                <span dir="auto">${esc(item.category)}</span>
+                ${announcement.date ? `<time datetime="${esc(announcement.date)}">${esc(date(announcement.date))}</time>` : ''}
+                <span>${esc(item.source)}</span>
+              </div>
+              <h3 dir="auto">${esc(item.title)}</h3>
+              <p dir="auto">${esc(item.body)}</p>
+            </li>`;
+          }).join('')}</ul>`
         : `<p class="${cls.muted}">${esc(t('announcement.empty'))}</p>`;
     },
   };

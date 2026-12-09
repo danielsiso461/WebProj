@@ -8,11 +8,9 @@ window.SWBOT = window.SWBOT || {};
     render(root) {
       const { t } = SWBOT.i18n;
       root.innerHTML = `
-        <h2 class="${cls.h2}">${esc(t('admin.data'))}</h2>
-        <p class="mb-3 ${cls.muted}">${esc(t('admin.storage'))}</p>
-        <div class="flex flex-wrap gap-2">
-          <button id="data-reset" type="button" class="${cls.btnGhost}">${esc(t('admin.reset'))}</button>
-        </div>`;
+        <h2 id="adm-data-title" class="${cls.h2}">${esc(t('admin.data'))}</h2>
+        <p class="${cls.muted}">${esc(t('admin.storage'))}</p>
+        <button id="data-reset" type="button" class="${cls.btnGhost}">${esc(t('admin.reset'))}</button>`;
       root.querySelector('#data-reset').onclick = () => {
         if (SWBOT.user.Auth.currentUser()?.role !== 'admin' || !confirm(t('admin.confirmReset'))) return;
         SWBOT.cache.reset();

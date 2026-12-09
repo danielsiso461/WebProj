@@ -18,10 +18,12 @@ window.SWBOT = window.SWBOT || {};
       const admin = SWBOT.user.Auth.currentUser()?.role === 'admin';
       const announcements = SWBOT.announcements.AnnouncementList.all();
       root.innerHTML = `
-        <h1 class="${cls.h1}">${esc(t('announcements'))}</h1>
-        <div class="grid gap-6 ${admin ? 'lg:grid-cols-3' : ''}">
-          <div id="ann-list" class="space-y-4 ${admin ? 'lg:col-span-2' : ''}"></div>
-          ${admin ? '<div id="ann-editor"></div>' : ''}
+        <div class="information-page">
+          <header class="information-heading"><h1 class="${cls.h1}">${esc(t('announcements'))}</h1></header>
+          <div class="bulletin-layout ${admin ? 'bulletin-layout--editor' : ''}">
+            <div id="ann-list" class="bulletin-list"></div>
+            ${admin ? '<div id="ann-editor"></div>' : ''}
+          </div>
         </div>`;
 
       const list = root.querySelector('#ann-list');

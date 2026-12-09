@@ -1,7 +1,7 @@
 window.SWBOT = window.SWBOT || {};
 
 (function () {
-  const { cls } = SWBOT.ui;
+  const { cls, esc } = SWBOT.ui;
   const auth = SWBOT.user.Auth;
 
   const ROUTES = {
@@ -27,22 +27,53 @@ window.SWBOT = window.SWBOT || {};
     return route;
   }
 
+  const STUDY_ROUTES = ['home', 'courses', 'schedule', 'grades'];
+  const SUPPORT_ROUTES = ['chat', 'resources', 'announcements'];
+
+  function navLink(route, active, label) {
+    return `<a class="app-nav-link" href="#/${route}" ${route === active ? 'aria-current="page"' : ''}>${esc(label)}</a>`;
+  }
+
   function renderNav(active) {
     const nav = document.getElementById('nav');
+    const sidebar = document.getElementById('sidebar');
+    const guest = document.getElementById('guest-nav');
+    const account = document.getElementById('account-slot');
     const t = SWBOT.i18n.t;
-    const links = Object.keys(ROUTES)
-      .filter((key) => auth.canAccess(key))
-      .map((key) => {
-        const on = key === active;
-        return `<a href="#/${key}" class="rounded-lg px-3 py-2 text-sm font-medium ${on ? 'bg-indigo-600 text-white' : 'text-slate-600 hover:bg-slate-100'}"
-          ${on ? 'aria-current="page"' : ''}>${t(key)}</a>`;
-      });
-    if (auth.currentUser()) {
-      links.push(`<button id="logout" class="rounded-lg px-3 py-2 text-sm font-medium text-slate-600 hover:bg-slate-100">${t('logout')}</button>`);
+    const profile = auth.currentUser();
+    document.body.classList.toggle('has-session', Boolean(profile));
+    if (!profile) {
+      nav.innerHTML = ['login', 'register'].map((route) => navLink(route, active, t(route))).join('');
+      guest.append(nav);
+      account.replaceChildren();
+      return;
     }
-    nav.innerHTML = links.join('');
-    const logout = document.getElementById('logout');
-    if (logout) logout.onclick = () => auth.logout();
+
+    sidebar.append(nav);
+    const group = (label, routes) => `<div class="nav-group">
+      <p>${esc(t(label))}</p>
+      ${routes.map((route) => navLink(route, active, t(route))).join('')}
+    </div>`;
+    nav.innerHTML = [
+      group('app.navStudy', STUDY_ROUTES),
+      group('app.navSupport', SUPPORT_ROUTES),
+      auth.canAccess('admin') ? group('app.navAdmin', ['admin']) : '',
+      `<div class="nav-session">
+        ${navLink('profile', active, t('profile'))}
+        <button id="logout" type="button" class="app-nav-link">${esc(t('logout'))}</button>
+      </div>`,
+    ].join('');
+    document.getElementById('logout').onclick = () => auth.logout();
+    account.innerHTML = `<a href="#/profile" class="account-link" aria-label="${esc(t('app.openProfile', { name: profile.name }))}"
+      ${active === 'profile' ? 'aria-current="page"' : ''}>
+      <span class="account-mark" aria-hidden="true"></span><bdi>${esc(profile.name)}</bdi>
+    </a>`;
+  }
+
+  function setNavigationOpen(open) {
+    const toggle = document.getElementById('nav-toggle');
+    toggle.setAttribute('aria-expanded', String(open));
+    document.getElementById('sidebar').classList.toggle('is-open', open);
   }
 
   function draftControls(view) {
@@ -62,6 +93,7 @@ window.SWBOT = window.SWBOT || {};
       values.set(key, {
         value: field.value,
         checked: field.checked,
+        invalid: field.getAttribute('aria-invalid'),
         showPassword: field.dataset.passwordToggle && field.type === 'text',
       });
     }
@@ -75,6 +107,7 @@ window.SWBOT = window.SWBOT || {};
         const saved = values.get(key);
         if (!saved) continue;
         field.value = saved.value;
+        if (saved.invalid !== null) field.setAttribute('aria-invalid', saved.invalid);
         if (field.type === 'checkbox' || field.type === 'radio') field.checked = saved.checked;
         if (saved.showPassword) document.getElementById(field.dataset.passwordToggle)?.click();
         if (field.hasAttribute('data-refresh-options')) field.dispatchEvent(new Event('change'));
@@ -94,12 +127,18 @@ window.SWBOT = window.SWBOT || {};
     const route = currentRoute();
     const view = document.getElementById('view');
     const restoreDraft = keepDraft && renderedRoute === route ? captureDraft(view) : null;
+    const routeChanged = renderedRoute !== null && renderedRoute !== route;
+    if (routeChanged) setNavigationOpen(false);
     SWBOT.i18n.apply();
     renderNav(route);
     try {
       ROUTES[route](view);
       renderedRoute = route;
       restoreDraft?.();
+      if (routeChanged) {
+        view.focus({ preventScroll: true });
+        window.scrollTo(0, 0);
+      }
     } catch (error) {
       console.error(error);
       view.innerHTML = `<p class="${cls.muted}">${SWBOT.i18n.t('app.loadError')}</p>`;
@@ -114,6 +153,25 @@ window.SWBOT = window.SWBOT || {};
     render();
   });
   document.addEventListener('DOMContentLoaded', () => {
+    const toggle = document.getElementById('nav-toggle');
+    const sidebar = document.getElementById('sidebar');
+    toggle.onclick = () => setNavigationOpen(toggle.getAttribute('aria-expanded') === 'false');
+    document.addEventListener('keydown', (event) => {
+      if (event.key !== 'Escape' || !sidebar.classList.contains('is-open')) return;
+      if (event.target !== toggle && !sidebar.contains(event.target)) return;
+      setNavigationOpen(false);
+      toggle.focus();
+    });
+    sidebar.addEventListener('click', (event) => {
+      if (event.target.closest('[aria-current="page"]') && sidebar.classList.contains('is-open')) {
+        setNavigationOpen(false);
+        document.getElementById('view').focus();
+      }
+    });
+    document.querySelector('.skip-link').onclick = (event) => {
+      event.preventDefault();
+      document.getElementById('view').focus();
+    };
     SWBOT.i18n.LanguageSelector.render(document.getElementById('lang-slot'));
     render();
   });

@@ -30,13 +30,13 @@ window.SWBOT = window.SWBOT || {};
       const selected = categoryId(item?.category);
       const title = t(item ? 'announcement.editTitle' : 'announcement.publishTitle');
       root.innerHTML = `
-        <form id="ann-form" class="${cls.card} space-y-3" aria-labelledby="ann-form-title" novalidate>
+        <form id="ann-form" class="bulletin-editor" aria-labelledby="ann-form-title" novalidate>
           <h2 id="ann-form-title" class="${cls.h2}">${esc(title)}</h2>
           <label class="block">
             ${esc(t('announcement.title'))}
             <input name="title" required dir="auto" value="${esc(content.title)}" class="${cls.input}" aria-describedby="ann-title-error" />
           </label>
-          <p id="ann-title-error" class="text-sm text-red-700" aria-live="polite"></p>
+          <p id="ann-title-error" class="bulletin-error" aria-live="polite"></p>
           <label class="block">
             ${esc(t('announcement.category'))}
             <select name="category" class="${cls.input}">
@@ -47,8 +47,8 @@ window.SWBOT = window.SWBOT || {};
             ${esc(t('announcement.body'))}
             <textarea name="body" required dir="auto" rows="4" class="${cls.input}" aria-describedby="ann-body-error">${esc(content.body)}</textarea>
           </label>
-          <p id="ann-body-error" class="text-sm text-red-700" aria-live="polite"></p>
-          <div class="flex flex-wrap gap-2">
+          <p id="ann-body-error" class="bulletin-error" aria-live="polite"></p>
+          <div class="bulletin-editor-actions">
             <button class="${cls.btn}" type="submit">${esc(t(item ? 'announcement.save' : 'announcement.publish'))}</button>
             ${item ? `<button id="ann-cancel" type="button" class="${cls.btnGhost}">${esc(t('announcement.cancel'))}</button>` : ''}
           </div>

@@ -9,19 +9,19 @@ window.SWBOT = window.SWBOT || {};
     const { days, types } = SWBOT.schedule.rules;
     const { meeting } = SWBOT.schedule.display;
     return `
-      <details class="mt-2" ${manualMeetings.length ? 'open' : ''}>
-        <summary class="cursor-pointer text-sm font-medium">${esc(t('schedule.manualEntry'))}</summary>
-        <p class="${cls.muted} mt-2">${esc(t('schedule.manualNotice'))}</p>
+      <details class="schedule-manual" ${manualMeetings.length ? 'open' : ''}>
+        <summary class="schedule-manual-summary">${esc(t('schedule.manualEntry'))}</summary>
+        <p class="${cls.muted}">${esc(t('schedule.manualNotice'))}</p>
         <ul>
           ${manualMeetings.map((entry) => `
-            <li class="flex items-center justify-between gap-2 py-1 text-sm">
+            <li class="schedule-manual-row">
               <span>${esc(meeting(entry, true))}</span>
               <button type="button" data-remove-meeting="${esc(entry.id)}" data-code="${esc(code)}"
-                class="text-xs text-rose-700 hover:underline">${esc(t('academic.remove'))}</button>
+                class="academic-remove">${esc(t('academic.remove'))}</button>
             </li>`).join('')}
         </ul>
-        <form id="manual-${esc(code)}" data-manual-course="${esc(code)}" class="mt-2 space-y-2">
-          <div class="grid gap-2 sm:grid-cols-2">
+        <form id="manual-${esc(code)}" data-manual-course="${esc(code)}" class="schedule-manual-form">
+          <div class="schedule-manual-fields">
             <label class="text-sm">${esc(t('schedule.day'))}
               <select name="day" class="${cls.input}">
                 ${days.map((day) => `<option value="${day}">${esc(t('academic.day.' + day))}</option>`).join('')}
@@ -52,7 +52,7 @@ window.SWBOT = window.SWBOT || {};
       if (!items.length) return '';
       const label = type === 'bundle' ? t('schedule.groupBundle') : t('academic.' + type);
       return `
-        <label class="mt-2 block text-sm">${esc(label)}
+        <label class="schedule-group-field">${esc(label)}
           <select data-group="${esc(code)}" data-group-type="${type}" aria-label="${esc(t('schedule.groupTypeLabel', { course: name, type: label }))}" class="${cls.input}">
             <option value="">${esc(t('schedule.chooseGroup'))}</option>
             ${items.map((item) => {
@@ -74,25 +74,25 @@ window.SWBOT = window.SWBOT || {};
         return;
       }
       root.innerHTML = `${heading}
-        <ul class="space-y-3">
+        <ul class="schedule-groups-list">
           ${list.map(([code, selection]) => {
             const course = SWBOT.api.course(code);
             const name = course ? courseName(course) : code;
             const groups = SWBOT.schedule.rules.groupsFor(code, selection).filter(({ meetings }) => meetings.length);
             return `
-              <li class="rounded-lg bg-slate-50 p-3">
-                <div class="mb-1 flex items-center justify-between gap-2">
-                  <span class="min-w-0 text-sm font-medium" dir="auto">${esc(name)}</span>
-                  <button type="button" data-remove-course="${esc(code)}" class="shrink-0 text-xs text-rose-700 hover:underline">${esc(t('academic.remove'))}</button>
+              <li class="schedule-group">
+                <div class="schedule-group-heading">
+                  <h3><bdi>${esc(name)}</bdi> <small><bdi dir="ltr">${esc(code)}</bdi></small></h3>
+                  <button type="button" data-remove-course="${esc(code)}" class="academic-remove">${esc(t('academic.remove'))}</button>
                 </div>
                 ${groups.some((group) => group.verificationStatus === 'verified') ? '' : `<p class="${cls.muted}">${esc(t('schedule.noOfficialGroups'))}</p>`}
-                ${selection.manualMeetings.length || groups.some((group) => selection.groupIds.includes(group.id)) ? '' : `<p class="${cls.muted}">${esc(t('schedule.pending'))}</p>`}
+                ${selection.manualMeetings.length || groups.some((group) => selection.groupIds.includes(group.id)) ? '' : `<p class="schedule-pending">${esc(t('schedule.pending'))}</p>`}
                 ${groupOptions(groups, code, name, selection.groupIds)}
                 ${manualForm(code, selection.manualMeetings)}
               </li>`;
           }).join('')}
         </ul>
-        <button type="button" data-clear-schedule class="${cls.btnGhost} mt-3">${esc(t('schedule.clear'))}</button>`;
+        <button type="button" data-clear-schedule class="${cls.btnGhost} academic-clear">${esc(t('schedule.clear'))}</button>`;
       const rules = SWBOT.schedule.rules;
       root.querySelectorAll('[data-group]').forEach((select) => {
         select.onchange = () => rules.setGroup(select.dataset.group, select.dataset.groupType, select.value);

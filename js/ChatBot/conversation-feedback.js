@@ -27,17 +27,23 @@ window.SWBOT = window.SWBOT || {};
     }
 
     root.innerHTML = `
-      <form class="space-y-2" aria-describedby="topic-feedback-optional">
-        <p id="topic-feedback-optional" class="${cls.muted}">${esc(t('feedback.optional'))}</p>
-        <label class="block text-sm" for="topic-feedback-rating">${esc(t('feedback.rating'))}</label>
-        <select id="topic-feedback-rating" class="${cls.input}" required>
-          <option value="">${esc(t('feedback.choose'))}</option>
-          ${[1, 2, 3, 4, 5].map((rating) => `<option value="${rating}">${esc(number(rating))}</option>`).join('')}
-        </select>
-        <label class="block text-sm" for="topic-feedback-comment">${esc(t('feedback.commentOptional'))}</label>
-        <textarea id="topic-feedback-comment" class="${cls.input}" rows="2" maxlength="500" dir="auto"
-          placeholder="${esc(t('feedback.commentHint'))}"></textarea>
-        <div class="flex flex-wrap gap-2">
+      <form class="chat-topic-form" aria-describedby="topic-feedback-optional">
+        <p id="topic-feedback-optional">${esc(t('feedback.optional'))}</p>
+        <div class="chat-topic-fields">
+          <div>
+            <label for="topic-feedback-rating">${esc(t('feedback.rating'))}</label>
+            <select id="topic-feedback-rating" class="${cls.input}" required>
+              <option value="">${esc(t('feedback.choose'))}</option>
+              ${[1, 2, 3, 4, 5].map((rating) => `<option value="${rating}">${esc(number(rating))}</option>`).join('')}
+            </select>
+          </div>
+          <div>
+            <label for="topic-feedback-comment">${esc(t('feedback.commentOptional'))}</label>
+            <textarea id="topic-feedback-comment" class="${cls.input}" rows="2" maxlength="500" dir="auto"
+              placeholder="${esc(t('feedback.commentHint'))}"></textarea>
+          </div>
+        </div>
+        <div class="chat-feedback-actions">
           <button class="${cls.btn}" type="submit">${esc(t('feedback.submit'))}</button>
           <button class="${cls.btnGhost}" data-skip type="button">${esc(t('feedback.skip'))}</button>
         </div>

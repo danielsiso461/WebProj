@@ -4,7 +4,7 @@ window.SWBOT = window.SWBOT || {};
   SWBOT.i18n.LanguageSelector = {
     render(el) {
       el.innerHTML = `
-        <select data-i18n-aria-label="app.language" class="rounded-lg border border-slate-300 bg-white px-2 py-1 text-sm">
+        <select data-i18n-aria-label="app.language" class="language-select">
           <option value="he" lang="he">עברית</option>
           <option value="ar" lang="ar">العربية</option>
           <option value="en" lang="en">English</option>

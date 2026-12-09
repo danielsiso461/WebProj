@@ -4,11 +4,13 @@ SWBOT.messages = SWBOT.messages || {};
 Object.assign(SWBOT.messages, {
   'chat.title': ['צ׳אט SW-BOT', 'محادثة SW-BOT', 'SW-BOT Chat'],
   'chat.history': ['היסטוריית שיחה', 'سجل المحادثة', 'Chat history'],
+  'chat.you': ['ההודעה שלך', 'رسالتك', 'Your message'],
+  'chat.responseOptions': ['אפשרויות מענה', 'خيارات الإجابة', 'Response options'],
   'chat.input': ['הודעה לבוט', 'رسالة إلى المساعد', 'Message to the assistant'],
   'chat.placeholder': [
-    'למשל: הוסף קורס מבוא למדעי המחשב',
-    'مثال: أضف مساق مقدمة في علوم الحاسوب',
-    'For example: Add course Introduction to Computer Science',
+    'כתבו שאלה על קורסים או לימודים…',
+    'اكتب سؤالًا عن المساقات أو الدراسة…',
+    'Ask about courses or your studies…',
   ],
   'chat.send': ['שלח', 'إرسال', 'Send'],
   'chat.welcome': [

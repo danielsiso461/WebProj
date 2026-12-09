@@ -11,19 +11,25 @@ window.SWBOT = window.SWBOT || {};
       if (message.pending) return;
       if (SWBOT.cache.answerReaction(message)) {
         const comment = SWBOT.cache.answerFeedbackComment(message);
-        root.innerHTML = `<p class="text-xs text-slate-500">${esc(t('chat.feedbackThanks'))}</p>
-          ${comment ? `<p class="text-xs text-slate-500 whitespace-pre-wrap break-words" dir="auto">${esc(comment)}</p>` : ''}`;
+        root.innerHTML = `<div class="chat-answer-feedback">
+          <p role="status">${esc(t('chat.feedbackThanks'))}</p>
+          ${comment ? `<p class="chat-feedback-comment" dir="auto">${esc(comment)}</p>` : ''}
+        </div>`;
         return;
       }
+      const helpful = esc(t('chat.helpful'));
+      const notHelpful = esc(t('chat.notHelpful'));
       root.innerHTML = `
-        <details class="mb-2 text-xs text-slate-500">
-          <summary>${esc(t('feedback.commentOptional'))}</summary>
-          <textarea id="answer-comment-${index}" class="${cls.input}" rows="2" maxlength="500" dir="auto"
-            aria-label="${esc(t('feedback.commentOptional'))}" placeholder="${esc(t('feedback.commentHint'))}"></textarea>
-        </details>
-        <div class="flex gap-2 text-xs">
-          <button data-fb="up" type="button" class="${cls.btnGhost}" aria-label="${esc(t('chat.helpful'))}">👍</button>
-          <button data-fb="down" type="button" class="${cls.btnGhost}" aria-label="${esc(t('chat.notHelpful'))}">👎</button>
+        <div class="chat-answer-feedback chat-answer-tools">
+          <details>
+            <summary>${esc(t('feedback.commentOptional'))}</summary>
+            <textarea id="answer-comment-${index}" class="${cls.input}" rows="2" maxlength="500" dir="auto"
+              aria-label="${esc(t('feedback.commentOptional'))}" placeholder="${esc(t('feedback.commentHint'))}"></textarea>
+          </details>
+          <div class="chat-feedback-actions">
+            <button data-fb="up" type="button" class="${cls.btnGhost}" aria-label="${helpful}">${helpful}</button>
+            <button data-fb="down" type="button" class="${cls.btnGhost}" aria-label="${notHelpful}">${notHelpful}</button>
+          </div>
         </div>`;
       root.querySelectorAll('[data-fb]').forEach((button) => {
         button.onclick = () => {

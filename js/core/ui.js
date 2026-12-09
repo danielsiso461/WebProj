@@ -20,13 +20,13 @@ window.SWBOT = window.SWBOT || {};
 
   SWBOT.ui = {
     cls: {
-      h1: 'mb-4 text-2xl font-bold text-slate-900',
-      h2: 'mb-3 text-lg font-bold text-slate-900',
-      card: 'rounded-xl border border-slate-200 bg-white p-5 shadow-sm',
-      input: 'mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500',
-      btn: 'rounded-lg bg-indigo-600 px-4 py-2 text-sm font-medium text-white hover:bg-indigo-700',
-      btnGhost: 'rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm font-medium hover:bg-slate-50',
-      muted: 'text-sm text-slate-500',
+      h1: 'ui-title',
+      h2: 'ui-heading',
+      card: 'ui-surface',
+      input: 'ui-input',
+      btn: 'ui-button ui-button-primary',
+      btnGhost: 'ui-button ui-button-secondary',
+      muted: 'ui-muted',
     },
     esc(s) {
       return String(s).replace(/[&<>"']/g, (c) => ESC[c]);
@@ -42,8 +42,6 @@ window.SWBOT = window.SWBOT || {};
         el = document.createElement('div');
         el.id = 'toast';
         el.setAttribute('role', 'status');
-        el.className =
-          'fixed bottom-4 start-4 z-50 rounded-lg bg-slate-900 px-4 py-2 text-sm text-white shadow-lg transition-opacity';
         document.body.appendChild(el);
       }
       el.textContent = msg;

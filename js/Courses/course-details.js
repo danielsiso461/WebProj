@@ -9,7 +9,10 @@ window.SWBOT = window.SWBOT || {};
     render(root, code, selectedScope) {
       const course = code && SWBOT.api.course(code);
       if (!course) {
-        root.innerHTML = `<p class="${cls.muted}">${esc(t('courses.pickDetails'))}</p>`;
+        root.innerHTML = `<div class="academic-details-placeholder">
+          <h2 class="${cls.h2}">${esc(t('courses.details'))}</h2>
+          <p class="${cls.muted}">${esc(t('courses.pickDetails'))}</p>
+        </div>`;
         return;
       }
       const curriculum = selectedScope || SWBOT.courses.CourseSearch.curriculum(course) ||
@@ -26,23 +29,37 @@ window.SWBOT = window.SWBOT || {};
           type: t('academic.' + type), hours: showNumber(curriculum[type]),
         })).join(' · ');
       root.innerHTML = `
-        <h2 class="${cls.h2}" dir="auto">${esc(courseName({ ...course, name: curriculum.name }))}</h2>
-        <p class="${cls.muted} mb-3">${esc(t('department.' + curriculum.department))} · <bdi>${esc(curriculum.academicYear)}</bdi></p>
-        <dl class="mb-4 grid grid-cols-2 gap-3 text-sm">
-          <div><dt class="text-slate-500">${esc(t('courses.code'))}</dt><dd class="font-medium"><bdi dir="ltr">${esc(course.code)}</bdi></dd></div>
-          <div><dt class="text-slate-500">${esc(t('academic.semesterLabel'))}</dt><dd class="font-medium">${esc(showNumber(curriculum.semester))}</dd></div>
-          <div><dt class="text-slate-500">${esc(t('courses.type'))}</dt><dd class="font-medium">${esc(courseType)}</dd></div>
-          <div><dt class="text-slate-500">${esc(t('academic.creditsLabel'))}</dt><dd class="font-medium">${esc(showNumber(curriculum.credits))}</dd></div>
-          <div class="col-span-2"><dt class="text-slate-500">${esc(t('courses.weeklyHours'))}</dt><dd class="font-medium">${esc(hours)}</dd></div>
-          <div><dt class="text-slate-500">${esc(t('courses.prerequisites'))}</dt><dd dir="auto">${esc(showRequirements(curriculum.prerequisites))}</dd></div>
-          <div><dt class="text-slate-500">${esc(t('courses.corequisites'))}</dt><dd dir="auto">${esc(showRequirements(curriculum.corequisites))}</dd></div>
-          ${curriculum.requirementsText ? `<div class="col-span-2"><dt class="text-slate-500">${esc(t('courses.requirementsText'))}</dt><dd lang="he" dir="rtl">${esc(curriculum.requirementsText)}</dd></div>` : ''}
+        <div class="academic-details-heading">
+          <p class="academic-course-meta"><bdi dir="ltr">${esc(course.code)}</bdi> · ${esc(t('department.' + curriculum.department))} · <bdi>${esc(curriculum.academicYear)}</bdi></p>
+          <div class="academic-details-title">
+            <h2 id="cp-details-heading" tabindex="-1" class="${cls.h2}"><bdi>${esc(courseName({ ...course, name: curriculum.name }))}</bdi></h2>
+            <button type="button" data-close-course-details class="academic-details-close">${esc(t('courses.closeDetails'))}</button>
+          </div>
+          <div class="academic-course-actions">${SWBOT.courses.CourseList.selectionActions(course, curriculum)}</div>
+        </div>
+        <dl class="academic-detail-facts">
+          <div><dt>${esc(t('academic.semesterLabel'))}</dt><dd>${esc(showNumber(curriculum.semester))}</dd></div>
+          <div><dt>${esc(t('courses.type'))}</dt><dd>${esc(courseType)}</dd></div>
+          <div><dt>${esc(t('academic.creditsLabel'))}</dt><dd>${esc(showNumber(curriculum.credits))}</dd></div>
+          <div class="academic-detail-wide"><dt>${esc(t('courses.weeklyHours'))}</dt><dd>${esc(hours)}</dd></div>
         </dl>
-        <p class="mb-3 text-sm">
-          <a class="underline" href="${esc(curriculum.sourceUrl)}" target="_blank" rel="noopener noreferrer">${esc(t('courses.officialSource'))}</a>
+        ${curriculum.description ? `<section class="academic-detail-section">
+          <h3>${esc(t('courses.description'))}</h3>
+          <p lang="he" dir="rtl">${esc(curriculum.description)}</p>
+        </section>` : ''}
+        <section class="academic-detail-section">
+          <h3>${esc(t('courses.requirements'))}</h3>
+          <dl class="academic-detail-facts">
+            <div><dt>${esc(t('courses.prerequisites'))}</dt><dd><bdi>${esc(showRequirements(curriculum.prerequisites))}</bdi></dd></div>
+            <div><dt>${esc(t('courses.corequisites'))}</dt><dd><bdi>${esc(showRequirements(curriculum.corequisites))}</bdi></dd></div>
+            ${curriculum.requirementsText ? `<div class="academic-detail-wide"><dt>${esc(t('courses.requirementsText'))}</dt><dd lang="he" dir="rtl">${esc(curriculum.requirementsText)}</dd></div>` : ''}
+          </dl>
+        </section>
+        <p class="academic-detail-source">
+          <a href="${esc(curriculum.sourceUrl)}" target="_blank" rel="noopener noreferrer">${esc(t('courses.officialSource'))}</a>
           ${curriculum.retrievedAt ? ` · ${esc(t('courses.lastChecked', { date: date(curriculum.retrievedAt) }))}` : ''}
         </p>
-        ${observation ? `<details class="mb-4 rounded-lg bg-slate-50 p-2 text-sm">
+        ${observation ? `<details class="academic-detail-observations">
           <summary class="cursor-pointer font-medium">${esc(t('courses.timetableObservation'))} · ${esc(date(observation.retrievedAt))}</summary>
           <p class="${cls.muted} mt-2">${esc(t('courses.observationNote'))}</p>
           <ul class="my-2 space-y-1">${observation.sections.map((section) => `<li>
@@ -52,20 +69,21 @@ window.SWBOT = window.SWBOT || {};
           </li>`).join('')}</ul>
           <a class="underline" href="${esc(observation.sourceUrl)}" target="_blank" rel="noopener noreferrer">${esc(t('courses.timetableSource'))}</a>
         </details>` : ''}
-        <p class="${cls.muted} mb-2">${esc(t('courses.noOfficialGroups'))}</p>
-        ${groups.length ? `<h3 class="mb-2 text-sm font-bold">${esc(t('courses.groups'))} <span class="font-normal text-slate-500">(${esc(t('academic.demoData'))})</span></h3>
-        <ul class="mb-4 space-y-2 text-sm">
+        <section class="academic-detail-section">
+        <h3>${esc(t('courses.groups'))}${groups.length ? ` <span>(${esc(t('academic.demoData'))})</span>` : ''}</h3>
+        <p class="${cls.muted}">${esc(t('courses.noOfficialGroups'))}</p>
+        ${groups.length ? `<ul class="academic-detail-groups">
           ${groups.map((group) => {
             const times = group.meetings.map((meeting) => SWBOT.schedule.display.meeting(meeting, true)).join(' · ') ||
               t('academic.noScheduledMeetings');
             const lecturer = group.missingLecturer ? t('courses.missingLecturer') : group.lecturer;
-            return `<li class="rounded-lg bg-slate-50 p-2">
+            return `<li>
               <span class="font-medium">${esc(SWBOT.schedule.display.group(group.id))}</span> · ${esc(t('courses.lecturer'))}: <bdi>${esc(lecturer)}</bdi><br />
               <span class="text-slate-600">${esc(times)}</span>
             </li>`;
           }).join('')}
         </ul>` : ''}
-        <div class="flex flex-wrap gap-2">${SWBOT.courses.CourseList.selectionActions(course, curriculum)}</div>`;
+        </section>`;
       SWBOT.courses.CourseList.bindSelectionActions(root);
     },
   };

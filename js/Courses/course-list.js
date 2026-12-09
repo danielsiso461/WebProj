@@ -19,7 +19,10 @@ window.SWBOT = window.SWBOT || {};
       const selected = Object.hasOwn(selections, code);
       return `<button type="button" data-course-action="${kind}" data-code="${esc(code)}"
         data-department="${esc(curriculum?.department ?? '')}" data-academic-year="${esc(curriculum?.academicYear ?? '')}"
-        aria-pressed="${selected}" class="${cls.btnGhost} text-xs">${esc(t(selected ? remove : add))}</button>`;
+        aria-pressed="${selected}" class="academic-action">
+          <span class="academic-action-mark" aria-hidden="true">${selected ? '✓' : '+'}</span>
+          ${esc(t(selected ? remove : add))}
+        </button>`;
     }).join('');
   }
 
@@ -55,12 +58,23 @@ window.SWBOT = window.SWBOT || {};
       selected = code;
       selectedScope = null;
       draw(root);
+      root.querySelector('#cp-details-heading').focus();
     });
   }
 
   function draw(root) {
     drawList(root);
-    SWBOT.courses.CourseDetails.render(root.querySelector('#cp-details'), selected, selectedScope);
+    const details = root.querySelector('#cp-details');
+    SWBOT.courses.CourseDetails.render(details, selected, selectedScope);
+    const close = details.querySelector('[data-close-course-details]');
+    if (close) close.onclick = () => {
+      const code = selected;
+      selected = null;
+      selectedScope = null;
+      draw(root);
+      const opener = root.querySelector(`[data-details="${CSS.escape(code)}"]`);
+      (opener || root.querySelector('#cp-count')).focus();
+    };
   }
 
   SWBOT.courses.CourseList = {
@@ -92,10 +106,10 @@ window.SWBOT = window.SWBOT || {};
       const id = `picker-${kind}`;
       const isSchedule = kind === 'schedule';
       root.innerHTML = `
-        <form id="${id}" class="space-y-2">
+        <form id="${id}" class="academic-picker academic-picker--${kind}">
           <input id="${id}-query" type="search" class="${cls.input}" dir="auto" value="${esc(view.query)}"
             aria-label="${esc(t('courses.searchLabel'))}" placeholder="${esc(t('courses.searchPlaceholder'))}" />
-          ${isSchedule ? `<div class="grid gap-2 sm:grid-cols-2">
+          ${isSchedule ? `<div class="academic-picker-filters">
             <select id="${id}-department" class="${cls.input}" aria-label="${esc(t('schedule.departmentFilter'))}">
               ${options([['all', t('schedule.allDepartments')], ...SWBOT.user.Auth.departments.map((d) => [d, t('department.' + d)])], view.department)}
             </select>
@@ -103,8 +117,10 @@ window.SWBOT = window.SWBOT || {};
               ${options([['all', t('courses.allSemesters')], ...semesters.map((s) => [String(s), t('academic.semester', { semester: number(s) })])], view.semester)}
             </select>
           </div>` : ''}
-          <select id="${id}-course" class="${cls.input}" aria-label="${esc(t('courses.pickCourse'))}"></select>
-          <button type="submit" class="${cls.btn}">${esc(t(isSchedule ? 'courses.addToSchedule' : 'courses.addToGrades'))}</button>
+          <div class="academic-picker-add">
+            <select id="${id}-course" class="${cls.input}" aria-label="${esc(t('courses.pickCourse'))}"></select>
+            <button type="submit" class="${cls.btn}">${esc(t(isSchedule ? 'courses.addToSchedule' : 'courses.addToGrades'))}</button>
+          </div>
         </form>`;
       const form = root.querySelector('form');
       const query = root.querySelector('#' + id + '-query');
@@ -148,15 +164,18 @@ window.SWBOT = window.SWBOT || {};
 
     renderPage(root) {
       root.innerHTML = `
-        <h1 class="${cls.h1}">${esc(t('courses.title'))}</h1>
-        ${lang() !== 'he' ? `<p class="${cls.muted} mb-3">${esc(t('courses.nameTranslation'))}</p>` : ''}
-        <div class="grid gap-6 lg:grid-cols-5">
-          <section class="min-w-0 space-y-3 lg:col-span-3">
-            <div id="cp-search"></div>
-            <div id="cp-sources" class="space-y-1"></div>
-            <div id="cp-list" class="${cls.card} px-4 py-2"></div>
-          </section>
-          <aside id="cp-details" class="${cls.card} min-w-0 lg:col-span-2 lg:sticky lg:top-20 lg:self-start"></aside>
+        <div class="academic-catalog">
+          <h1 class="${cls.h1}">${esc(t('courses.title'))}</h1>
+          <div id="cp-search"></div>
+          <div id="cp-sources" class="academic-catalog-sources"></div>
+          ${lang() !== 'he' ? `<p class="academic-translated-note">${esc(t('courses.nameTranslation'))}</p>` : ''}
+          <div class="academic-catalog-body">
+            <aside id="cp-details" class="academic-catalog-details" aria-label="${esc(t('courses.details'))}"></aside>
+            <section class="academic-catalog-results" aria-labelledby="cp-count">
+              <h2 id="cp-count" class="academic-catalog-count" tabindex="-1" aria-live="polite"></h2>
+              <div id="cp-list"></div>
+            </section>
+          </div>
         </div>`;
       const search = SWBOT.courses.CourseSearch;
       const update = () => {
@@ -169,12 +188,13 @@ window.SWBOT = window.SWBOT || {};
 
     render(root, selectedCode, onSelect) {
       const list = SWBOT.courses.CourseSearch.filtered();
+      root.parentElement.querySelector('#cp-count').textContent = t('courses.resultCount', { count: number(list.length) });
       if (!list.length) {
-        root.innerHTML = `<p class="${cls.muted} py-6 text-center">${esc(t('courses.noneMatching'))}</p>`;
+        root.innerHTML = `<p class="academic-empty">${esc(t('courses.noneMatching'))}</p>`;
         return;
       }
       root.innerHTML = `
-        <ul class="divide-y divide-slate-100">
+        <ul class="academic-course-list">
           ${list.map((course) => {
             const code = esc(course.code);
             const curriculum = SWBOT.courses.CourseSearch.curriculum(course);
@@ -184,14 +204,19 @@ window.SWBOT = window.SWBOT || {};
               : t('academic.credits', { credits: number(curriculum.credits) });
             const type = curriculum.elective === null ? null
               : t(curriculum.elective ? 'academic.elective' : 'academic.required');
-            const facts = [t('department.' + curriculum.department), semester, type, credits].filter(Boolean).join(' · ');
+            const active = course.code === selectedCode;
             return `
-              <li class="flex flex-wrap items-center justify-between gap-3 py-3 ${course.code === selectedCode ? 'bg-indigo-50' : ''}">
-                <button data-details="${code}" class="min-w-0 text-start">
-                  <span class="block font-medium" dir="auto">${esc(courseName({ ...course, name: curriculum.name }))}</span>
-                  <span class="block text-xs text-slate-500"><bdi dir="ltr">${code}</bdi> · ${esc(facts)}</span>
+              <li class="academic-course-row${active ? ' is-current' : ''}">
+                <button type="button" data-details="${code}" class="academic-course-name"
+                  aria-controls="cp-details" ${active ? 'aria-current="true"' : ''}>
+                  <span class="academic-course-identity"><bdi dir="ltr">${code}</bdi><bdi>${esc(courseName({ ...course, name: curriculum.name }))}</bdi></span>
+                  <span class="academic-course-meta">${esc(t('department.' + curriculum.department))} · ${esc(semester)}</span>
                 </button>
-                <div class="flex flex-wrap gap-2">${selectionActions(course, curriculum)}</div>
+                <div class="academic-course-facts">
+                  <span>${esc(credits)}</span>
+                  ${type ? `<span class="academic-course-type${curriculum.elective ? ' is-elective' : ''}">${esc(type)}</span>` : ''}
+                </div>
+                <div class="academic-course-actions">${selectionActions(course, curriculum)}</div>
               </li>`;
           }).join('')}
         </ul>`;

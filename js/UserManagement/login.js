@@ -1,32 +1,46 @@
 window.SWBOT = window.SWBOT || {};
 
 (function () {
-  const { cls } = SWBOT.ui;
+  const { cls, esc } = SWBOT.ui;
   SWBOT.user = SWBOT.user || {};
   const t = (...args) => SWBOT.i18n.t(...args);
 
   SWBOT.user.Login = {
     render(root) {
+      const title = esc(t('auth.loginTitle')).replace('SW-BOT', (brand) =>
+        `<bdi dir="ltr" lang="en" class="student-brand-name">${brand}</bdi>`);
       root.innerHTML = `
-        <h1 class="${cls.h1}">${t('auth.loginTitle')}</h1>
-        <form id="login-form" class="${cls.card} max-w-lg space-y-3" novalidate>
-          <label class="block text-sm font-medium">${t('auth.username')}
-            <input name="username" type="text" autocomplete="username" dir="auto" required class="${cls.input}" />
-          </label>
-          <label class="block text-sm font-medium">${t('auth.password')}
-            <input id="login-password" name="password" type="password" autocomplete="current-password" dir="ltr" required
-              data-password-toggle="login-password-toggle" class="${cls.input}" />
-          </label>
-          <button id="login-password-toggle" type="button" class="${cls.btnGhost}" aria-controls="login-password" aria-pressed="false">
-            ${t('auth.showPassword')}
-          </button>
-          <p id="login-error" role="alert" data-draft-message class="text-sm text-rose-700"></p>
-          <div class="flex flex-wrap items-center gap-3">
-            <button class="${cls.btn}" type="submit">${t('auth.signIn')}</button>
-            <a href="#/register" class="font-medium text-indigo-700 underline">${t('auth.createAccount')}</a>
+        <div class="student-signin">
+          <div class="student-signin__main">
+            <h1>${title}</h1>
+            <form id="login-form" class="student-fields" novalidate>
+              <label class="student-field">${esc(t('auth.username'))}
+                <input name="username" type="text" autocomplete="username" dir="auto" required class="${cls.input}"
+                  aria-describedby="login-error" />
+              </label>
+              <div class="student-field">
+                <div class="student-field__heading">
+                  <label for="login-password">${esc(t('auth.password'))}</label>
+                  <button id="login-password-toggle" type="button" class="student-text-button" aria-controls="login-password" aria-pressed="false">
+                    ${esc(t('auth.showPassword'))}
+                  </button>
+                </div>
+                <input id="login-password" name="password" type="password" autocomplete="current-password" dir="ltr" required
+                  data-password-toggle="login-password-toggle" class="${cls.input}" aria-describedby="login-error" />
+              </div>
+              <p id="login-error" role="alert" data-draft-message class="student-form-error"></p>
+              <button class="${cls.btn} student-signin__submit" type="submit">${esc(t('auth.signIn'))}</button>
+            </form>
+            <a href="#/register" class="student-text-link student-signin__register">${esc(t('auth.createAccount'))}</a>
+            <p class="student-form-note">${esc(t('auth.demoNotice'))}</p>
           </div>
-        </form>
-        <p class="mt-6 text-xs text-slate-500">${t('auth.demoNotice')}</p>`;
+          <aside class="student-signin__context">
+            <p class="student-signin__college">${esc(t('auth.college'))}</p>
+            <h2>${esc(t('auth.workspace'))}</h2>
+            <p>${esc(t('auth.workspaceDescription'))}</p>
+            <div class="student-signin__illustration" aria-hidden="true"><span></span><span></span><span></span></div>
+          </aside>
+        </div>`;
 
       const form = root.querySelector('#login-form');
       const password = form.elements.namedItem('password');

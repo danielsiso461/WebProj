@@ -65,29 +65,57 @@ window.SWBOT = window.SWBOT || {};
       const statistics = SWBOT.admin.UsageStatistics;
       const stats = statistics.stats();
       const format = (value) => value === null ? t('admin.noRatings') : number(value, { maximumFractionDigits: 2 });
-      function breakdown(key, rows) {
+      const averageLabel = t('admin.averageRating');
+      const metrics = statistics.rows(stats).filter(([label]) => label !== averageLabel);
+      const averageText = stats.averageRating === null
+        ? format(stats.averageRating)
+        : t('admin.ratingValue', { rating: format(stats.averageRating) });
+      const topics = statistics.topicRows(stats);
+      const topicMaximum = Math.max(1, ...topics.map(([, value]) => value));
+      function breakdown(key, rows, maximum) {
         if (!rows.length) return '';
-        return `<h3 class="mt-4 font-semibold">${esc(t(key))}</h3>
-          <dl class="space-y-1 text-sm">${rows.map(([label, value]) => `
-            <div class="flex justify-between gap-2"><dt>${esc(label)}</dt><dd>${esc(format(value))}</dd></div>`).join('')}</dl>`;
+        return `<section class="admin-breakdown">
+          <h3>${esc(t(key))}</h3>
+          <dl>${rows.map(([label, value]) => `
+            <div class="admin-breakdown-row">
+              <dt>${esc(label)}</dt>
+              <dd><bdi>${esc(format(value))}</bdi></dd>
+              ${maximum ? `<dd class="admin-bar" aria-hidden="true"><meter min="0" max="${maximum}" value="${value}"></meter></dd>` : ''}
+            </div>`).join('')}</dl>
+        </section>`;
       }
       root.innerHTML = `
-        <h2 class="${cls.h2}">${esc(t('admin.statistics'))}</h2>
-        <p class="mb-3 ${cls.muted}">${esc(t('admin.feedbackScope'))}</p>
-        <dl class="grid grid-cols-2 gap-3">
-          ${statistics.rows(stats).map(([label, value]) => `<div class="rounded-lg bg-slate-50 p-3"><dt class="${cls.muted}">${esc(label)}</dt><dd class="text-2xl font-bold">${esc(format(value))}</dd></div>`).join('')}
+        <div class="admin-statistics-heading">
+          <div>
+            <h2 id="adm-stats-title" class="${cls.h2}">${esc(t('admin.statistics'))}</h2>
+            <p class="${cls.muted}">${esc(t('admin.feedbackScope'))}</p>
+          </div>
+          <div id="usage-export"></div>
+        </div>
+        <dl class="admin-metrics">
+          ${metrics.map(([label, value]) => `<div><dt>${esc(label)}</dt><dd><bdi>${esc(format(value))}</bdi></dd></div>`).join('')}
         </dl>
-        ${breakdown('admin.ratingDistribution', statistics.ratingRows(stats))}
-        ${breakdown('admin.topics', statistics.topicRows(stats))}
-        ${breakdown('admin.responseModes', statistics.modeRows(stats))}
+        <div class="admin-feedback">
+          <div class="admin-ratings">
+            <dl class="admin-average">
+              <div><dt>${esc(averageLabel)}</dt><dd>${esc(averageText)}</dd></div>
+            </dl>
+            ${breakdown('admin.ratingDistribution', statistics.ratingRows(stats), Math.max(1, stats.ratingsCount))}
+          </div>
+          <div>
+            ${breakdown('admin.topics', topics, topicMaximum)}
+            ${breakdown('admin.responseModes', statistics.modeRows(stats))}
+          </div>
+        </div>
         ${stats.feedbackComments.length ? `
-          <h3 class="mt-4 font-semibold">${esc(t('admin.feedbackComments'))}</h3>
-          <ul class="space-y-2">${stats.feedbackComments.map((record) => `
-            <li class="rounded-lg bg-slate-50 p-3">
-              <p class="${cls.muted}">${esc(commentLabel(record))}</p>
-              <p class="whitespace-pre-wrap break-words" dir="auto">${esc(record.comment)}</p>
-            </li>`).join('')}</ul>` : ''}
-        <div id="usage-export" class="mt-4"></div>`;
+          <section class="admin-comments">
+            <h3>${esc(t('admin.feedbackComments'))}</h3>
+            <ul role="list">${stats.feedbackComments.map((record) => `
+              <li>
+                <p class="${cls.muted}">${esc(commentLabel(record))}</p>
+                <p class="admin-comment" dir="auto">${esc(record.comment)}</p>
+              </li>`).join('')}</ul>
+          </section>` : ''}`;
       SWBOT.admin.ReportsExport.render(root.querySelector('#usage-export'));
     },
   };

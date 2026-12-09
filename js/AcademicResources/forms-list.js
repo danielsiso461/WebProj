@@ -12,10 +12,17 @@ window.SWBOT = window.SWBOT || {};
         desc: form.id ? t(`resources.${form.id}.description`) : form.desc,
       }));
       root.innerHTML = `
-        <h2 class="${cls.h2}">${esc(t('resources.forms'))}</h2>
-        <ul class="divide-y divide-slate-100">
-          ${forms.map((form) => `<li class="py-3"><div class="font-medium">${esc(form.title)}</div><div class="${cls.muted}">${esc(form.desc)}</div></li>`).join('')}
-        </ul>`;
+        <h2 id="forms-title" class="${cls.h2}">${esc(t('resources.forms'))}</h2>
+        <ul class="resource-form-list" role="list">
+          ${forms.map((form) => `
+            <li class="resource-form-row">
+              <span class="resource-document" aria-hidden="true"></span>
+              <div><h3>${esc(form.title)}</h3><p class="${cls.muted}">${esc(form.desc)}</p></div>
+            </li>`).join('')}
+        </ul>
+        <a class="resource-official-link" href="https://w3.braude.ac.il/forms/" target="_blank" rel="noopener noreferrer">
+          ${esc(t('resources.officialForms'))} <span class="resource-external-mark" aria-hidden="true"></span>
+        </a>`;
     },
   };
 })();

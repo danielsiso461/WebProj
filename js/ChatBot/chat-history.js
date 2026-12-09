@@ -1,7 +1,7 @@
 window.SWBOT = window.SWBOT || {};
 
 (function () {
-  const { cls, esc } = SWBOT.ui;
+  const { esc } = SWBOT.ui;
   SWBOT.chat = SWBOT.chat || {};
 
   function messageText(message) {
@@ -10,6 +10,10 @@ window.SWBOT = window.SWBOT || {};
 
     const { key, params, courseCode, average } = reply;
     const values = { ...params };
+    if (/^\d{4}-\d{4}$/.test(values.year)) {
+      // Keep the catalog's year range in left-to-right order inside a translated sentence.
+      values.year = `\u2066${values.year}\u2069`;
+    }
     if (courseCode) {
       const course = SWBOT.api.course(courseCode);
       values.course = course ? SWBOT.i18n.courseName(course) : courseCode;
@@ -21,7 +25,7 @@ window.SWBOT = window.SWBOT || {};
   function sourceLinks(sources) {
     const links = sources.filter(({ sourceUrl }) => /^https:\/\/(?:w3\.braude\.ac\.il|braude\.ac\.il|info\.braude\.ac\.il)\//.test(sourceUrl));
     return links.map(({ code, sourceUrl }) => (
-      `<a class="underline" href="${esc(sourceUrl)}" target="_blank" rel="noopener noreferrer">${esc(code)}</a>`
+      `<a href="${esc(sourceUrl)}" target="_blank" rel="noopener noreferrer"><bdi>${esc(code)}</bdi></a>`
     )).join(' ');
   }
 
@@ -30,28 +34,32 @@ window.SWBOT = window.SWBOT || {};
       root.innerHTML = messages
         .map((message, index) => {
           const text = esc(messageText(message));
+          const t = SWBOT.i18n.t;
           if (message.role === 'user') {
-            return `<div class="ms-auto max-w-[75%] whitespace-pre-wrap break-words rounded-2xl bg-indigo-600 px-4 py-2 text-white"><span dir="auto">${text}</span></div>`;
+            return `<div class="chat-turn chat-turn--user">
+              <p class="chat-turn-label">${esc(t('chat.you'))}</p>
+              <p class="chat-message-body" dir="auto">${text}</p>
+            </div>`;
           }
           const sample = message.reply?.sample
-            ? `<p class="text-xs text-slate-500">${esc(SWBOT.i18n.t('chat.sampleAnswer'))}</p>`
+            ? `<p class="chat-message-note">${esc(t('chat.sampleAnswer'))}</p>`
             : '';
-          const t = SWBOT.i18n.t;
           const localMode = message.reply?.mode === 'local' ? 'chat.localMode' : 'chat.ruleMode';
           const primary = message.ai && message.reply?.key === 'chat.answer.help' ? '' : `
-              <p class="${cls.muted}">${esc(t(localMode))}</p>
-              <div class="whitespace-pre-wrap break-words rounded-2xl bg-slate-100 px-4 py-2 text-slate-800" dir="auto">${text}</div>`;
-          const ai = message.ai ? `
-              <p class="${cls.muted}">${esc(t('chat.aiMode'))}</p>
-              <div class="whitespace-pre-wrap break-words rounded-2xl bg-slate-100 px-4 py-2 text-slate-800" dir="auto">${esc(message.ai.answer)}</div>
-              <p class="${cls.muted}">${esc(t('chat.aiSources'))} ${sourceLinks(message.ai.sources)}</p>` : '';
+              <p class="chat-turn-label">${esc(t(localMode))}</p>
+              <p class="chat-message-body" dir="auto">${text}</p>`;
+          const ai = message.ai ? `<div class="chat-ai-answer">
+              <p class="chat-turn-label">${esc(t('chat.aiMode'))}</p>
+              <p class="chat-message-body" dir="auto">${esc(message.ai.answer)}</p>
+              <p class="chat-citations">${esc(t('chat.aiSources'))} ${sourceLinks(message.ai.sources)}</p>
+            </div>` : '';
           const status = message.pending ? 'chat.aiPending' : message.aiUnavailable ? 'chat.aiUnavailable' : '';
-          return `<div class="max-w-[90%] space-y-1">
+          return `<div class="chat-turn chat-turn--assistant">
               ${primary}
               ${sample}
-              ${message.reply?.recommendations?.length ? `<div id="recommendations-${index}"></div>` : ''}
+              ${message.reply?.recommendations?.length ? `<div id="recommendations-${index}" class="chat-recommendations"></div>` : ''}
               ${ai}
-              ${status ? `<p class="${cls.muted}" role="status">${esc(t(status))}</p>` : ''}
+              ${status ? `<p class="chat-response-status" role="status">${esc(t(status))}</p>` : ''}
               <div id="fb-${index}"></div>
             </div>`;
         })

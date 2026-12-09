@@ -128,20 +128,32 @@ window.SWBOT = window.SWBOT || {};
       const pending = state.chat.some((message) => message.pending);
       root.innerHTML = `
         <h1 class="${cls.h1}">${esc(t('chat.title'))}</h1>
-        <div class="${cls.card} flex h-[70vh] flex-col">
-          <div id="chat-log" class="flex-1 space-y-3 overflow-y-auto p-2" role="log" aria-label="${esc(t('chat.history'))}"></div>
-          <div id="conversation-feedback"></div>
-          <label class="mt-3 block text-sm"><input id="chat-ai" type="checkbox" ${useAi ? 'checked' : ''} />
-            ${esc(t('chat.aiOptIn'))}</label>
-          <p class="${cls.muted}">${esc(t('chat.aiPrivacy'))}</p>
-          <form id="chat-form" class="mt-3 flex gap-2">
-            <input id="chat-input" maxlength="600" ${pending ? 'disabled' : ''} class="${cls.input} min-w-0" placeholder="${esc(t('chat.placeholder'))}" aria-label="${esc(t('chat.input'))}" dir="auto" />
-            <button class="${cls.btn}" type="submit" ${pending ? 'disabled' : ''}>${esc(t('chat.send'))}</button>
-          </form>
+        <div class="chat-layout">
+          <section class="chat-thread" aria-labelledby="chat-history-title">
+            <header class="chat-thread-heading">
+              <h2 id="chat-history-title">${esc(t('chat.history'))}</h2>
+            </header>
+            <div id="chat-log" class="chat-transcript" role="log" aria-labelledby="chat-history-title" tabindex="0"></div>
+            <div class="chat-composer">
+              <div id="conversation-feedback" class="chat-topic-feedback"></div>
+              <form id="chat-form" class="chat-composer-form">
+                <input id="chat-input" maxlength="600" ${pending ? 'disabled' : ''} class="${cls.input}" placeholder="${esc(t('chat.placeholder'))}" aria-label="${esc(t('chat.input'))}" dir="auto" />
+                <button class="${cls.btn}" type="submit" ${pending ? 'disabled' : ''}>${esc(t('chat.send'))}</button>
+              </form>
+            </div>
+          </section>
+          <aside class="chat-options" aria-labelledby="chat-options-title">
+            <h2 id="chat-options-title">${esc(t('chat.responseOptions'))}</h2>
+            <label class="chat-ai-option"><input id="chat-ai" type="checkbox" aria-describedby="chat-ai-privacy" ${useAi ? 'checked' : ''} />
+              <span>${esc(t('chat.aiOptIn'))}</span>
+            </label>
+            <p id="chat-ai-privacy">${esc(t('chat.aiPrivacy'))}</p>
+          </aside>
         </div>`;
       const log = root.querySelector('#chat-log');
       if (!state.chat.length) {
-        log.innerHTML = `<p class="${cls.muted}">${esc(t('chat.welcome'))}</p>`;
+        log.classList.add('chat-transcript--empty');
+        log.innerHTML = `<p class="chat-welcome">${esc(t('chat.welcome'))}</p>`;
       } else {
         SWBOT.chat.ChatHistory.render(log, state.chat);
       }

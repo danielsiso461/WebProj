@@ -17,9 +17,12 @@ window.SWBOT = window.SWBOT || {};
       const items = SWBOT.api.faq();
       const searchLabel = esc(t('resources.search'));
       root.innerHTML = `
-        <h2 class="${cls.h2}">${esc(t('resources.faq'))}</h2>
-        <input id="faq-search" name="faq-search" type="search" placeholder="${searchLabel}" aria-label="${searchLabel}" class="${cls.input} mb-3" />
-        <div id="faq-items" class="space-y-2"></div>`;
+        <h2 id="faq-title" class="${cls.h2}">${esc(t('resources.faq'))}</h2>
+        <label class="resource-search" for="faq-search">
+          <span>${searchLabel}</span>
+          <input id="faq-search" name="faq-search" type="search" class="${cls.input}" />
+        </label>
+        <div id="faq-items"></div>`;
       const paint = (query) => {
         const terms = searchText(query).split(' ').filter(Boolean);
         const list = items
@@ -31,7 +34,7 @@ window.SWBOT = window.SWBOT || {};
           .map((item) => localized(item));
         root.querySelector('#faq-items').innerHTML = list.length
           ? list.map((item) => SWBOT.resources.FAQItem.render(item)).join('')
-          : `<p class="${cls.muted}">${esc(t('resources.empty'))}</p>`;
+          : `<p class="resource-empty ${cls.muted}" role="status">${esc(t('resources.empty'))}</p>`;
       };
       paint('');
       root.querySelector('#faq-search').oninput = (event) => paint(event.target.value);

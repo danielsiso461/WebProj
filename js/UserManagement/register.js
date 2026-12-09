@@ -3,6 +3,15 @@ window.SWBOT = window.SWBOT || {};
 (function () {
   const { cls, esc } = SWBOT.ui;
   const t = (...args) => SWBOT.i18n.t(...args);
+  const fieldsByError = {
+    'auth.error.username': 'username',
+    'auth.error.reserved': 'username',
+    'auth.error.duplicate': 'username',
+    'auth.error.passwordLength': 'password',
+    'auth.error.passwordMatch': 'confirmPassword',
+    'auth.error.studentId': 'studentId',
+    'auth.error.study': 'department',
+  };
   SWBOT.user = SWBOT.user || {};
 
   function yearOptions(values, selected = '') {
@@ -28,44 +37,63 @@ window.SWBOT = window.SWBOT || {};
       const { years, semesters } = auth.studyOptions();
 
       root.innerHTML = `
-        <h1 class="${cls.h1}">${t('auth.registerTitle')}</h1>
-        <form id="register-form" class="${cls.card} max-w-2xl space-y-4" novalidate>
-          <div class="grid gap-4 sm:grid-cols-2">
-            <label class="block text-sm font-medium">${t('auth.name')}
-              <input name="name" type="text" autocomplete="name" dir="auto" required class="${cls.input}" />
-            </label>
-            <label class="block text-sm font-medium">${t('auth.username')}
-              <input name="username" type="text" autocomplete="username" dir="auto" required class="${cls.input}" />
-            </label>
-            <label class="block text-sm font-medium">${t('auth.studentId')}
-              <input name="studentId" inputmode="numeric" dir="ltr" required class="${cls.input}" />
-            </label>
-            <label class="block text-sm font-medium">${t('auth.department')}
-              <select name="department" data-refresh-options required class="${cls.input}">
-                <option value="">${t('auth.selectDepartment')}</option>
-                ${auth.departments.map((department) => `<option value="${esc(department)}">${t('department.' + department)}</option>`).join('')}
-              </select>
-            </label>
-            <label class="block text-sm font-medium">${t('auth.year')}
-              <select name="year" required class="${cls.input}">${yearOptions(years)}</select>
-            </label>
-            <label class="block text-sm font-medium">${t('auth.semester')}
-              <select name="semester" required class="${cls.input}">${semesterOptions(semesters)}</select>
-            </label>
-            <label class="block text-sm font-medium">${t('auth.password')}
-              <input name="password" type="password" autocomplete="new-password" dir="ltr" required minlength="6" class="${cls.input}" />
-            </label>
-            <label class="block text-sm font-medium">${t('auth.confirmPassword')}
-              <input name="confirmPassword" type="password" autocomplete="new-password" dir="ltr" required minlength="6" class="${cls.input}" />
-            </label>
-          </div>
-          <p id="register-error" role="alert" data-draft-message class="text-sm text-rose-700"></p>
-          <div class="flex flex-wrap items-center gap-3">
-            <button class="${cls.btn}" type="submit">${t('auth.register')}</button>
-            <a href="#/login" class="font-medium text-indigo-700 underline">${t('auth.backToLogin')}</a>
-          </div>
-        </form>
-        <p class="mt-6 text-xs text-slate-500">${t('auth.temporaryNotice')}</p>`;
+        <div class="student-registration">
+          <header class="student-registration__heading">
+            <h1 class="${cls.h1}">${esc(t('auth.registerTitle'))}</h1>
+            <p class="student-form-note">${esc(t('auth.temporaryNotice'))}</p>
+          </header>
+          <form id="register-form" class="student-registration__form" novalidate>
+            <fieldset class="student-registration__group" aria-describedby="register-personal-error">
+              <legend>${esc(t('auth.personalDetails'))}</legend>
+              <div class="student-fields student-fields--pair">
+                <label class="student-field">${esc(t('auth.name'))}
+                  <input name="name" type="text" autocomplete="name" dir="auto" required class="${cls.input}" />
+                </label>
+                <label class="student-field">${esc(t('auth.studentId'))}
+                  <input name="studentId" inputmode="numeric" dir="ltr" required class="${cls.input}" />
+                </label>
+              </div>
+              <p id="register-personal-error" role="alert" data-draft-message class="student-form-error"></p>
+            </fieldset>
+            <fieldset class="student-registration__group" aria-describedby="register-academic-error">
+              <legend>${esc(t('auth.academicDetails'))}</legend>
+              <div class="student-fields student-fields--pair">
+                <label class="student-field student-field--full">${esc(t('auth.department'))}
+                  <select name="department" data-refresh-options required class="${cls.input}">
+                    <option value="">${esc(t('auth.selectDepartment'))}</option>
+                    ${auth.departments.map((department) => `<option value="${esc(department)}">${esc(t('department.' + department))}</option>`).join('')}
+                  </select>
+                </label>
+                <label class="student-field">${esc(t('auth.year'))}
+                  <select name="year" required class="${cls.input}">${yearOptions(years)}</select>
+                </label>
+                <label class="student-field">${esc(t('auth.semester'))}
+                  <select name="semester" required class="${cls.input}">${semesterOptions(semesters)}</select>
+                </label>
+              </div>
+              <p id="register-academic-error" role="alert" data-draft-message class="student-form-error"></p>
+            </fieldset>
+            <fieldset class="student-registration__group" aria-describedby="register-error">
+              <legend>${esc(t('auth.account'))}</legend>
+              <div class="student-fields student-fields--pair">
+                <label class="student-field student-field--full">${esc(t('auth.username'))}
+                  <input name="username" type="text" autocomplete="username" dir="auto" required class="${cls.input}" />
+                </label>
+                <label class="student-field">${esc(t('auth.password'))}
+                  <input name="password" type="password" autocomplete="new-password" dir="ltr" required minlength="6" class="${cls.input}" />
+                </label>
+                <label class="student-field">${esc(t('auth.confirmPassword'))}
+                  <input name="confirmPassword" type="password" autocomplete="new-password" dir="ltr" required minlength="6" class="${cls.input}" />
+                </label>
+              </div>
+              <p id="register-error" role="alert" data-draft-message class="student-form-error"></p>
+            </fieldset>
+            <div class="student-actions">
+              <button class="${cls.btn}" type="submit">${esc(t('auth.register'))}</button>
+              <a href="#/login" class="student-text-link">${esc(t('auth.backToLogin'))}</a>
+            </div>
+          </form>
+        </div>`;
 
       const form = root.querySelector('#register-form');
       form.elements.namedItem('department').onchange = (event) => {
@@ -79,9 +107,21 @@ window.SWBOT = window.SWBOT || {};
         event.preventDefault();
         const result = auth.register(Object.fromEntries(new FormData(form)));
         if (result.error) {
-          const notice = form.querySelector('#register-error');
+          for (const notice of form.querySelectorAll('[data-draft-message]')) {
+            notice.dataset.draftMessage = '';
+            notice.textContent = '';
+          }
+          form.querySelector('[aria-invalid="true"]')?.removeAttribute('aria-invalid');
+          const field = result.error === 'auth.error.required'
+            ? Array.from(form.elements).find((entry) => entry.required && !entry.value.trim())
+            : form.elements.namedItem(fieldsByError[result.error] || '');
+          const notice = field?.closest('fieldset').querySelector('[data-draft-message]') || form.querySelector('#register-error');
           notice.dataset.draftMessage = result.error;
           notice.textContent = t(result.error);
+          if (field) {
+            field.setAttribute('aria-invalid', 'true');
+            field.focus();
+          }
           return;
         }
         SWBOT.ui.toastMessage('auth.registered');

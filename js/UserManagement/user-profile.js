@@ -6,10 +6,10 @@ window.SWBOT = window.SWBOT || {};
   SWBOT.user = SWBOT.user || {};
 
   function details(items) {
-    return `<dl class="grid grid-cols-2 gap-3 text-sm">${items.map(([label, value, direction = 'auto']) => `
-      <div class="min-w-0">
-        <dt class="text-slate-500">${t(label)}</dt>
-        <dd class="break-words font-medium"><bdi dir="${direction}">${esc(value)}</bdi></dd>
+    return `<dl class="student-profile__details">${items.map(([label, value, direction = 'auto']) => `
+      <div>
+        <dt>${esc(t(label))}</dt>
+        <dd><bdi dir="${direction}">${esc(value)}</bdi></dd>
       </div>`).join('')}</dl>`;
   }
 
@@ -30,7 +30,6 @@ window.SWBOT = window.SWBOT || {};
       const knownCredits = creditValues.filter(Number.isFinite);
       const credits = knownCredits.reduce((sum, value) => sum + value, 0);
       const academics = isStudent ? [
-        ['auth.name', profile.name],
         ['auth.studentId', profile.studentId, 'ltr'],
         ['auth.department', t('department.' + profile.department)],
         ['auth.year', t('auth.yearValue', { number: SWBOT.i18n.number(profile.year) })],
@@ -42,19 +41,24 @@ window.SWBOT = window.SWBOT || {};
       ] : [];
 
       root.innerHTML = `
-        <h1 class="${cls.h1}">${t('auth.profileTitle')}</h1>
-        <div class="grid gap-6 md:grid-cols-3">
-          ${isStudent ? `<section class="${cls.card} md:col-span-2">
-            <h2 class="${cls.h2}">${t('auth.academicDetails')}</h2>
-            ${details(academics)}
-          </section>` : ''}
-          <section class="${cls.card} space-y-3${isStudent ? '' : ' md:col-span-2'}">
-            <h2 class="${cls.h2}">${t('auth.account')}</h2>
-            ${details(account)}
-            <button id="up-logout" class="${cls.btnGhost} w-full">${t('logout')}</button>
-          </section>
-        </div>
-        ${isStudent ? '<div id="up-edit" class="mt-6"></div><div id="up-progress" class="mt-6 grid items-start gap-6 md:grid-cols-2"></div>' : ''}`;
+        <div class="student-profile">
+          <header class="student-profile__heading">
+            <h1 class="${cls.h1}">${esc(t('auth.profileTitle'))}</h1>
+            ${isStudent ? `<p><bdi>${esc(profile.name)}</bdi></p>` : ''}
+          </header>
+          <div class="student-profile__summary">
+            ${isStudent ? `<section class="student-profile__academics">
+              <h2 class="${cls.h2}">${esc(t('auth.academicDetails'))}</h2>
+              ${details(academics)}
+            </section>` : ''}
+            <section class="student-profile__account">
+              <h2 class="${cls.h2}">${esc(t('auth.account'))}</h2>
+              ${details(account)}
+              <button id="up-logout" type="button" class="${cls.btnGhost}">${esc(t('logout'))}</button>
+            </section>
+          </div>
+          ${isStudent ? '<div id="up-edit" class="student-profile__edit"></div><div id="up-progress" class="student-profile__progress"></div>' : ''}
+        </div>`;
 
       root.querySelector('#up-logout').onclick = () => auth.logout();
       if (!isStudent) return;
@@ -64,24 +68,26 @@ window.SWBOT = window.SWBOT || {};
       const options = auth.studyOptions(profile.department);
       const { yearOptions, semesterOptions } = SWBOT.user.StudyFields;
       root.querySelector('#up-edit').innerHTML = `
-        <form id="profile-form" class="${cls.card} max-w-2xl space-y-4" novalidate>
-          <h2 class="${cls.h2}">${t('auth.editProfile')}</h2>
-          <div class="grid gap-4 sm:grid-cols-2">
-            <label class="block text-sm font-medium">${t('auth.name')}
+        <form id="profile-form" novalidate>
+          <h2 class="${cls.h2}">${esc(t('auth.editProfile'))}</h2>
+          <div class="student-fields student-fields--pair">
+            <label class="student-field">${esc(t('auth.name'))}
               <input name="name" dir="auto" required autocomplete="name" value="${esc(profile.name)}" class="${cls.input}" />
             </label>
-            <label class="block text-sm font-medium">${t('auth.studentId')}
+            <label class="student-field">${esc(t('auth.studentId'))}
               <input name="studentId" dir="ltr" required inputmode="numeric" value="${esc(profile.studentId)}" class="${cls.input}" />
             </label>
-            <label class="block text-sm font-medium">${t('auth.year')}
+            <label class="student-field">${esc(t('auth.year'))}
               <select name="year" class="${cls.input}">${yearOptions(options.years, profile.year)}</select>
             </label>
-            <label class="block text-sm font-medium">${t('auth.semester')}
+            <label class="student-field">${esc(t('auth.semester'))}
               <select name="semester" class="${cls.input}">${semesterOptions(options.semesters, profile.semester)}</select>
             </label>
           </div>
-          <p id="profile-error" role="alert" data-draft-message class="text-sm text-rose-700"></p>
-          <button class="${cls.btn}" type="submit">${t('auth.saveProfile')}</button>
+          <p id="profile-error" role="alert" data-draft-message class="student-form-error"></p>
+          <div class="student-actions">
+            <button class="${cls.btn}" type="submit">${esc(t('auth.saveProfile'))}</button>
+          </div>
         </form>`;
 
       const form = root.querySelector('#profile-form');
