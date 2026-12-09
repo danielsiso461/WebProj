@@ -9,15 +9,23 @@ window.SWBOT = window.SWBOT || {};
     return `<dl class="admin-metrics">${values.map(([key, value]) => `
       <div>
         <dt>${esc(t('admin.overview.' + key))}</dt>
-        <dd>${value === null ? '—' : esc(number(value, { maximumFractionDigits: 2 }))}</dd>
+        <dd>${value === null ? '—' : esc(typeof value === 'string' ? value : number(value, { maximumFractionDigits: 2 }))}</dd>
       </div>`).join('')}</dl>`;
   }
+
+  let overview;
+  SWBOT.bus.on('auth:changed', () => { overview = null; });
+  SWBOT.bus.on('activity:changed', () => {
+    if (overview?.isConnected && overview.querySelector('#adm-stats')) SWBOT.admin.AdminDashboard.render(overview);
+  });
 
   SWBOT.admin.AdminDashboard = {
     render(root) {
       if (!SWBOT.user.Auth.canAccess('admin')) return;
+      overview = root;
       const { date, number, t } = SWBOT.i18n;
       const stats = SWBOT.admin.UsageStatistics.stats();
+      const totalReactions = stats.helpful + stats.unhelpful;
       const announcements = SWBOT.api.managedAnnouncements();
       const courses = SWBOT.api.courses();
       const programs = SWBOT.api.catalogCoverage();
@@ -29,7 +37,7 @@ window.SWBOT = window.SWBOT || {};
             ${metrics([
               ['conversations', stats.conversations], ['questions', stats.chatMessages],
               ['feedback', stats.helpful + stats.unhelpful + stats.ratingsCount], ['rating', stats.averageRating],
-              ['positive', stats.helpful], ['negative', stats.unhelpful],
+              ['positiveShare', totalReactions ? number(stats.helpful / totalReactions, { style: 'percent' }) : null],
             ])}
             <div class="admin-actions">
               <a class="${cls.btnGhost}" href="#/admin/analytics">${esc(t('admin.portal.analytics'))}</a>
@@ -40,9 +48,8 @@ window.SWBOT = window.SWBOT || {};
           <section class="${cls.card}">
             <h2 class="${cls.h2}">${esc(t('admin.overview.content'))}</h2>
             ${metrics([
-              ['announcements', announcements.length],
               ['activeAnnouncements', announcements.filter((entry) => SWBOT.api.announcementStatus(entry) === 'active').length],
-              ['faq', SWBOT.api.managedFAQs().length],
+              ['publishedFaq', SWBOT.api.managedFAQs().filter(({ published }) => published).length],
               ['forms', SWBOT.api.managedForms().filter(({ published }) => published).length],
               ['courses', courses.length],
             ])}
@@ -51,6 +58,11 @@ window.SWBOT = window.SWBOT || {};
               <a class="${cls.btnGhost}" href="#/admin/faq">${esc(t('admin.portal.faq'))}</a>
               <a class="${cls.btnGhost}" href="#/admin/forms">${esc(t('admin.portal.forms'))}</a>
             </div>
+          </section>
+          <section class="admin-overview-trends space-y-3">
+            <h2 class="${cls.h2}">${esc(t('admin.overview.analytics'))}</h2>
+            <p class="${cls.muted}">${esc(t('admin.activity.scope'))}</p>
+            <div data-overview-charts>${SWBOT.admin.UsageStatistics.charts(stats, {}, { overview: true, summary: false })}</div>
           </section>
           <section class="${cls.card} admin-overview-catalog">
             <h2 class="${cls.h2}">${esc(t('admin.overview.coverage'))}</h2>

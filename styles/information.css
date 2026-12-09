@@ -365,65 +365,6 @@
   font-variant-numeric: tabular-nums;
 }
 
-.admin-breakdown h3 {
-  margin-block-end: .4rem;
-  color: var(--heading);
-  font-size: 1rem;
-  font-weight: 680;
-}
-
-.admin-breakdown > p + dl {
-  margin-block-start: .5rem;
-}
-
-.admin-breakdown-row {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  gap: .23rem .6rem;
-  padding-block: .3rem;
-  font-size: .86rem;
-}
-
-.admin-breakdown-row > :is(dt, dd) {
-  margin: 0;
-  overflow-wrap: anywhere;
-}
-
-.admin-breakdown-row > dd {
-  font-weight: 650;
-  font-variant-numeric: tabular-nums;
-}
-
-.admin-breakdown-row .admin-bar {
-  grid-column: 1 / -1;
-}
-
-.admin-bar meter {
-  display: block;
-  inline-size: 100%;
-  block-size: .4rem;
-  appearance: none;
-  background: var(--information-sky);
-  border: 0;
-  border-radius: 2px;
-}
-
-.admin-bar meter::-webkit-meter-bar {
-  background: var(--line);
-  border: 0;
-  border-radius: 2px;
-}
-
-.admin-bar meter::-webkit-meter-optimum-value {
-  background: var(--accent);
-  border-radius: 2px;
-}
-
-.admin-bar meter::-moz-meter-bar {
-  background: var(--accent);
-  border-radius: 2px;
-}
-
 .admin-comment {
   margin-block-start: .2rem;
   white-space: pre-wrap;
@@ -557,16 +498,8 @@
 }
 
 .admin-portal-panel > :is(div, section),
-.admin-portal-panel :is(label, details, pre) {
+.admin-portal-panel :is(label, details) {
   min-inline-size: 0;
-}
-
-.admin-portal-panel pre {
-  margin-block: .5rem;
-  padding: .75rem;
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  background: var(--information-sky);
 }
 
 #analytics-charts > .admin-metrics {

@@ -112,18 +112,18 @@ window.SWBOT = window.SWBOT || {};
     async catalogRefreshAvailable() {
       try {
         const response = await fetch('/api/admin/catalog-refresh', { signal: AbortSignal.timeout(5000) });
-        return response.ok && (await response.json()).available === true;
+        return response.ok && (await response.json()).webAvailable === true;
       } catch {
         return false;
       }
     },
-    async refreshCatalog(department, token) {
+    async refreshCatalog(department, password) {
       try {
         const response = await fetch('/api/admin/catalog-refresh', {
           method: 'POST',
-          headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + token },
-          body: JSON.stringify({ department }),
-          signal: AbortSignal.timeout(55_000),
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ department, password }),
+          signal: AbortSignal.timeout(department === 'all' ? 100_000 : 55_000),
         });
         const snapshot = await response.json();
         if (!response.ok) return { error: snapshot.error };

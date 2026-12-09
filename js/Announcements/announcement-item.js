@@ -56,6 +56,7 @@ window.SWBOT = window.SWBOT || {};
     departmentName,
     render(announcement, editable = false) {
       const content = display(announcement);
+      const status = editable ? SWBOT.api.announcementStatus(announcement) : '';
       const langAttr = content.language ? `lang="${esc(content.language)}"` : '';
       return `
         <article class="bulletin-entry ${editable ? 'bulletin-entry--managed' : ''}" data-category="${esc(SWBOT.api.announcementCategoryId(announcement.category))}">
@@ -64,7 +65,7 @@ window.SWBOT = window.SWBOT || {};
             ${announcement.department !== 'all' || editable ? `<span>${esc(departmentName(announcement.department))}</span>` : ''}
             ${announcement.publicationDate ? `<time datetime="${esc(announcement.publicationDate)}"><bdi>${esc(date(announcement.publicationDate))}</bdi></time>` : ''}
             ${announcement.priority === 'high' ? `<strong>${esc(t('announcement.priority.high'))}</strong>` : ''}
-            ${editable ? `<span>${esc(t('announcement.status.' + SWBOT.api.announcementStatus(announcement)))}</span>` : ''}
+            ${editable ? `<span class="admin-management-status" data-published="${status === 'active'}">${esc(t('announcement.status.' + status))}</span>` : ''}
             ${editable && announcement.expirationDate ? `<span>${esc(t('announcement.expires', { date: date(announcement.expirationDate) }))}</span>` : ''}
           </div>
           <div class="bulletin-content">

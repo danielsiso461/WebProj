@@ -61,24 +61,41 @@ Sign in with the demo administrator account to open the overview. The dedicated 
 
 | Page | Tools |
 | --- | --- |
-| Overview | Actual activity and content counts, partial catalog coverage, and the last recorded yearbook retrieval. |
+| Overview | Actual activity and published-content counts, response and satisfaction charts, partial catalog coverage, and the last recorded yearbook retrieval. |
 | Announcements | Add, edit, publish, unpublish, search, filter, and delete individual records. Target all departments or one department and set publication and expiry dates. Students see only active announcements for their department, including on Home. |
 | FAQ management | Add, edit, publish, unpublish, filter, and delete individual entries. New records append to the existing list. Resources and the ChatBot read the published collection. |
 | Forms management | Manage categories, departments, Hebrew and Arabic display text, safe HTTPS links, and publication. Form files are hosted separately. This app stores links and metadata. |
-| Academic data | Inspect yearbook records, available and missing fields, sources, and retrieval dates. Filter by program, semester, year, or verification status. |
+| Academic data | See current yearbook coverage, source and retrieval date per program. Filter records by program, semester, year, or verification status. Refresh one or all programs from the portal when configured. |
 | Student feedback | Filter actual answer reactions and topic ratings by date, department, topic, rating, and response mode. |
-| Analytics | Review question activity by date, popular topics, rating distribution, answer reactions, department activity, response sources and catalog coverage. |
-| Reports export | Download UTF-8 CSV reports for usage, feedback, ratings, topics, announcements, FAQ, and catalog summaries. Use the browser print dialog for a summary PDF. |
+| Analytics | View eight SVG charts with exact values, localized filters, and PNG downloads. |
+| Reports export | Download eight UTF-8 CSV reports for usage, feedback, ratings, topics, department activity, announcements, FAQ, and catalog summaries. Print or save a branded graphical usage report as PDF. |
 
 Hebrew and Arabic have dedicated announcement fields. When a translation is missing, the student view labels the original text. The built-in samples and administrator-authored content carry their own provenance. They do not become official yearbook data when published.
 
 Management content, language, submitted feedback and anonymous activity totals are stored in LocalStorage for the current browser profile and origin. Reloading restores published content and activity, including a deliberately empty collection. Another browser, profile, hostname, or port has independent storage. Clearing site data removes these records. Private transcripts and account details remain temporary, while feedback comments are visible to the demo administrator. Use fictitious data and keep personal information out of comments.
 
+### Analytics and exports
+
+| Chart | Recorded data |
+| --- | --- |
+| Chat activity over time | Anonymous question and conversation-start counts by day and department. Longer ranges group counts by week starting Monday. |
+| Popular academic topics | The academic topic assigned to each completed question. |
+| Student rating distribution | Submitted topic ratings from one to five stars. The average uses these ratings. |
+| Answer feedback | Submitted helpful and unhelpful reactions. The positive percentage uses the total submitted answer reactions. |
+| Reply sources | Completed replies classified as successful Gemini, local academic, or rule-based. Recorded unanswered requests and unsuccessful AI attempts are separate signals and can overlap with reply sources. |
+| Activity by department | Recorded questions and conversation starts for the user's program, with an unknown category when present. |
+| Catalog coverage | The current yearbook cache and its per-record verification. The charts identify partial coverage, and exact values include registration availability when known. |
+| Topics needing attention | Recorded unanswered requests, negative answer feedback, and one- or two-star topic ratings. Older unanswered counts without a recorded topic appear under Topic untracked. |
+
+Use the seven-day or 30-day presets, all available activity, or a custom range. Department filters apply to activity and current catalog coverage. Topic and reply-source filters use completed questions recorded with both details. Older aggregates remain available by date and department. Feedback type applies to rating and reaction data. The portal retains anonymous counts and submitted feedback, so the charts use recurring topic counts and feedback signals for follow-up. Conversation text stays temporary.
+
+Select **View exact values** for the underlying chart counts, or **Download PNG** to save an individual populated chart. In **Reports**, choose a CSV type and filters. For a graphical usage PDF, optionally use **Use Analytics filters**, then select **Print or save as PDF** and choose a PDF destination in the browser print dialog. The printed report includes the date, period, filters, summary values, and charts.
+
 ### Refresh from the portal
 
-For local development, generate a random operator token and set `SWBOT_CATALOG_REFRESH_TOKEN` in the ignored `.env` file. Use 32–128 URL-safe characters. Restart the supplied Node server, open **Administration → Academic data**, select the program, and enter the token in the refresh form. The token lives on the operator’s server and is not kept by the browser.
+The latest validated catalog is available immediately after startup. To enable refresh from the browser, set `SWBOT_CATALOG_ADMIN_PASSWORD` in the existing ignored `.env` file and restart `npm start`. Use a separate, randomly generated password of 24–128 characters drawn from letters, digits, underscore, and hyphen. Keep the existing Gemini settings. The older `SWBOT_CATALOG_REFRESH_TOKEN` remains supported for local bearer-authenticated clients.
 
-The endpoint accepts a fixed set of program identifiers and invokes the existing importer for one program at a time. It checks loopback and same-origin access plus the separate operator token. A successful retrieval replaces the validated catalog snapshot and updates the running app, while a failed retrieval leaves the prior snapshot available. The environment must allow HTTPS to `w3.braude.ac.il`. The demo sign-in alone does not authorize this filesystem operation. The forms remain URL-based because shared document storage is outside this demonstration.
+Sign in and open **Administration → Academic data**. Select a program or all supported programs, choose **Refresh course catalog**, and confirm using the catalog administrator password. The server checks the password, loopback connection, same origin, and selected program. It runs the existing importer against the official Braude site and checks the new catalog before replacing the saved data. When refreshing all programs, every program must pass validation before the catalog is replaced. After a successful update, the portal and student features use the updated snapshot. A failed retrieval or validation leaves the previous yearbook available. Browser refresh uses the local Node server and requires its outbound HTTPS access to `w3.braude.ac.il`.
 
 ## Localization
 

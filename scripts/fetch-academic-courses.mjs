@@ -209,15 +209,19 @@ async function readCatalog() {
 
 export async function refresh(department, apply = false, { signal } = {}) {
   const { ACADEMIC_PROGRAMS: programs, CATALOG: catalog } = await readCatalog();
-  const program = programs.find((item) => item.department === department);
-  if (!program) throw new Error(`Specify one of ${programs.map((item) => item.department).join(', ')}`);
+  const selected = department === 'all' ? programs : programs.filter((item) => item.department === department);
+  if (!selected.length) throw new Error(`Specify all or one of ${programs.map((item) => item.department).join(', ')}`);
   const robots = await readPublicPage(officialOrigin + '/robots.txt', { maxBytes: 200_000, signal });
   if (/<!doctype html|<html/i.test(robots)) throw new Error('robots.txt did not return a rules file');
-  const html = await readPublicPage(program.sourceUrl, { robots, maxBytes: 2_000_000, signal });
-  const record = { ...program, retrievedAt: new Date().toISOString() };
-  const candidate = parseCurriculum(html, record);
-  updateCatalog(catalog, record, candidate);
-  console.log(`Validated ${candidate.size} course records for ${department} (${record.academicYear}).`);
+  const candidates = [];
+  for (const program of selected) {
+    const html = await readPublicPage(program.sourceUrl, { robots, maxBytes: 2_000_000, signal });
+    const record = { ...program, retrievedAt: new Date().toISOString() };
+    const candidate = parseCurriculum(html, record);
+    updateCatalog(catalog, record, candidate);
+    candidates.push({ program, record, candidate });
+    console.log(`Validated ${candidate.size} course records for ${program.department} (${record.academicYear}).`);
+  }
   if (!apply) return;
 
   signal?.throwIfAborted();
@@ -227,12 +231,18 @@ export async function refresh(department, apply = false, { signal } = {}) {
   let snapshot;
   try {
     const { ACADEMIC_PROGRAMS: currentPrograms, CATALOG: currentCatalog, TIMETABLE_OBSERVATION: observation } = await readCatalog();
-    const current = currentPrograms.find((item) => item.department === department);
-    if (current.sourceUrl !== program.sourceUrl || current.retrievedAt !== program.retrievedAt) {
-      throw new Error('This curriculum changed during the refresh. Start again from the updated snapshot.');
+    let updated = currentCatalog;
+    const changed = new Map();
+    for (const { program, record, candidate } of candidates) {
+      const current = currentPrograms.find((item) => item.department === program.department);
+      if (!current || current.sourceUrl !== program.sourceUrl || current.retrievedAt !== program.retrievedAt
+          || current.academicYear !== program.academicYear) {
+        throw new Error('This curriculum changed during the refresh. Start again from the updated snapshot.');
+      }
+      updated = updateCatalog(updated, record, candidate);
+      changed.set(record.department, record);
     }
-    const updated = updateCatalog(currentCatalog, record, candidate);
-    const updatedPrograms = currentPrograms.map((item) => item === current ? record : item);
+    const updatedPrograms = currentPrograms.map((item) => changed.get(item.department) || item);
     const entries = (items) => items.map((value) => '  ' + JSON.stringify(value) + ',').join('\n');
     const { sections, ...observationMeta } = observation;
     const observations = `\n// Historical timetable observations are for reference and are excluded from group selection.\nSWBOT.TIMETABLE_OBSERVATION = {\n  ...${JSON.stringify(observationMeta)},\n  sections: [\n${entries(sections).replace(/^/gm, '  ')}\n  ],\n};\n`;
@@ -240,7 +250,9 @@ export async function refresh(department, apply = false, { signal } = {}) {
     await writeFile(temporary, output, { flag: 'wx' });
     signal?.throwIfAborted();
     await rename(temporary, catalogPath);
-    snapshot = { department, count: candidate.size, retrievedAt: record.retrievedAt, catalog: updated, programs: updatedPrograms };
+    const count = candidates.reduce((total, { candidate }) => total + candidate.size, 0);
+    const retrievedAt = candidates.at(-1).record.retrievedAt;
+    snapshot = { department, count, retrievedAt, catalog: updated, programs: updatedPrograms };
   } finally {
     const operations = await Promise.allSettled([
       lock.close(), rm(temporary, { force: true }), rm(lockPath, { force: true }),

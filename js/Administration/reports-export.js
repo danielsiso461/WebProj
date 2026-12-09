@@ -3,18 +3,19 @@ window.SWBOT = window.SWBOT || {};
 (function () {
   const { cls, esc } = SWBOT.ui;
   const departments = ['softwareEngineering', 'computerScience', 'informationSystems'];
-  const activityReports = ['usage', 'feedback', 'ratings', 'topics'];
+  const activityReports = ['usage', 'feedback', 'ratings', 'topics', 'departments'];
   const reportTypes = [...activityReports, 'announcements', 'faq', 'catalog'];
   const filenames = {
     usage: 'usage-report.csv',
     feedback: 'feedback-records.csv',
     ratings: 'topic-ratings.csv',
     topics: 'academic-topics.csv',
+    departments: 'department-activity.csv',
     announcements: 'announcement-records.csv',
     faq: 'faq-records.csv',
     catalog: 'academic-catalog-summary.csv',
   };
-  const defaults = { type: 'usage', start: '', end: '', department: '' };
+  const defaults = { type: 'usage', start: '', end: '', department: '', topic: '', mode: '', kind: '' };
   let selection = { ...defaults };
   SWBOT.bus?.on('auth:changed', () => { selection = { ...defaults }; });
   SWBOT.admin = SWBOT.admin || {};
@@ -46,7 +47,7 @@ window.SWBOT = window.SWBOT || {};
         t(`feedback.topic.${topic}`),
         reaction ? t(reaction === 'up' ? 'chat.helpful' : 'chat.notHelpful') : '',
         rating,
-        responseModes.map((mode) => t(mode === 'unknown' ? 'report.unknown' : `admin.mode.${mode}`)).join(' / '),
+        responseModes.map(SWBOT.admin.ActivityFilters.modeLabel).join(' / '),
         comment,
       ]),
     ];
@@ -113,6 +114,14 @@ window.SWBOT = window.SWBOT || {};
         const statistics = SWBOT.admin.UsageStatistics;
         return [labels('report.topic', 'report.replyCount'), ...statistics.topicRows(statistics.stats(filters))];
       }
+      case 'departments': {
+        const statistics = SWBOT.admin.UsageStatistics;
+        const fullActivity = !filters.topic && !filters.mode;
+        return [
+          labels('auth.department', 'admin.activity.questions', ...(fullActivity ? ['admin.activity.conversations'] : [])),
+          ...statistics.departmentRows(statistics.stats(filters), filters).map((row) => fullActivity ? row : row.slice(0, 2)),
+        ];
+      }
       case 'announcements': return announcementRows(filters);
       case 'faq': return faqRows(filters);
       case 'catalog': return catalogRows(filters);
@@ -149,19 +158,25 @@ window.SWBOT = window.SWBOT || {};
     const { date, number } = SWBOT.i18n;
     const statistics = SWBOT.admin.UsageStatistics;
     const stats = statistics.stats(filters);
+    const { modeLabel } = SWBOT.admin.ActivityFilters;
     const metadata = [
       [t('report.generatedAt'), date(new Date())],
       [t('report.start'), filters.start ? date(filters.start) : t('report.anyDate')],
       [t('report.end'), filters.end ? date(filters.end) : t('report.anyDate')],
       [t('auth.department'), departmentLabel(filters.department)],
+      [t('admin.activity.topic'), filters.topic ? t('feedback.topic.' + filters.topic) : t('admin.activity.all')],
+      [t('admin.activity.mode'), filters.mode ? modeLabel(filters.mode) : t('admin.activity.all')],
+      [t('admin.activity.kind'), filters.kind ? t(filters.kind === 'answer' ? 'admin.answerComment' : 'admin.topicComment') : t('admin.activity.all')],
     ];
     root.innerHTML = `
+      <div class="admin-report-brand"><img src="assets/sw-bot-logo.svg" alt="">SW-BOT</div>
       <h1 class="${cls.h1}">${esc(t('report.usage'))}</h1>
+      <p class="${cls.muted}">${esc(t('admin.activity.scope'))}</p>
       <dl class="admin-report-facts">${metadata.map(([key, value]) =>
         `<div><dt>${esc(key)}</dt><dd>${esc(value)}</dd></div>`).join('')}</dl>
       <dl class="admin-report-facts">${statistics.rows(stats, filters).map(([key, value]) =>
         `<div><dt>${esc(key)}</dt><dd>${esc(value == null ? t('report.unknown') : number(value, { maximumFractionDigits: 2 }))}</dd></div>`).join('')}</dl>
-      ${statistics.charts(stats, filters, { summary: false })}`;
+      ${statistics.charts(stats, filters, { summary: false, exportable: false })}`;
     window.print();
   }
 
@@ -189,10 +204,12 @@ window.SWBOT = window.SWBOT || {};
                 <input class="${cls.input}" type="date" name="end" aria-describedby="report-date-scope">
               </label>
             </div>
+            <div class="admin-report-fields" id="report-activity-filters">${SWBOT.admin.ActivityFilters.advancedFields(selection)}</div>
             <p id="report-date-scope" class="${cls.muted}"></p>
             <p id="report-message" class="${cls.muted}" role="status"></p>
             <div class="admin-report-actions">
               <button type="submit" class="${cls.btn}">${esc(t('report.download'))}</button>
+              <button type="button" id="report-copy-filters" class="${cls.btnGhost}">${esc(t('report.useAnalyticsFilters'))}</button>
               <button type="button" id="print-usage-report" class="${cls.btnGhost}">${esc(t('report.print'))}</button>
             </div>
           </form>
@@ -200,7 +217,9 @@ window.SWBOT = window.SWBOT || {};
         <section class="admin-print-report"></section>
       </div>`;
     const form = root.querySelector('form');
-    const { type, department, start, end } = form.elements;
+    const { type, department, start, end, topic, mode, kind } = form.elements;
+    const advanced = root.querySelector('#report-activity-filters');
+    const copy = root.querySelector('#report-copy-filters');
     const message = root.querySelector('#report-message');
     const print = root.querySelector('#print-usage-report');
     const printArea = root.querySelector('.admin-print-report');
@@ -214,12 +233,16 @@ window.SWBOT = window.SWBOT || {};
       department.innerHTML = choices.map((choice) => `<option value="${choice}">${esc(departmentLabel(choice))}</option>`).join('');
       department.value = current;
       start.disabled = end.disabled = type.value === 'catalog';
+      advanced.hidden = copy.hidden = !activityReports.includes(type.value);
+      topic.disabled = mode.disabled = advanced.hidden;
+      kind.disabled = advanced.hidden || !['usage', 'feedback'].includes(type.value);
+      kind.closest('label').hidden = kind.disabled;
       print.hidden = type.value !== 'usage';
       root.querySelector('#report-date-scope').textContent = t(`report.dateScope.${activityReports.includes(type.value) ? 'activity' : type.value}`);
     }
 
     function filters() {
-      return { department: department.value, start: start.disabled ? '' : start.value, end: end.disabled ? '' : end.value };
+      return Object.fromEntries([...new FormData(form)].filter(([key]) => key !== 'type'));
     }
 
     function updateRange() {
@@ -230,8 +253,17 @@ window.SWBOT = window.SWBOT || {};
     updateControls();
     updateRange();
     form.onchange = (event) => {
-      selection = { type: type.value, department: department.value, start: start.value, end: end.value };
+      selection = Object.fromEntries([type, department, start, end, topic, mode, kind].map((field) => [field.name, field.value]));
       if (event.target === type) updateControls();
+      updateRange();
+      message.textContent = '';
+      printArea.replaceChildren();
+    };
+    copy.onclick = () => {
+      const active = SWBOT.admin.UsageStatistics.filters();
+      selection = { ...defaults, ...active, type: type.value };
+      for (const field of [start, end, topic, mode, kind]) field.value = selection[field.name];
+      updateControls();
       updateRange();
       message.textContent = '';
       printArea.replaceChildren();

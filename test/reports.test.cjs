@@ -48,6 +48,7 @@ function runtime() {
     'UserManagement/auth-service.js',
     'Announcements/announcement-item.js',
     'Announcements/announcement-list.js',
+    'Administration/analytics-charts.js',
     'Administration/usage-statistics.js',
     'Administration/reports-export.js',
   ];

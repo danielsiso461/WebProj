@@ -136,12 +136,13 @@ async function readJson(req) {
 
 export async function createApplication({
   provider = null, interpreter = null, responseProvider, providerModel = DEFAULT_MODEL, configurationError = null,
-  catalog, courseNames, now = Date.now, catalogRefreshToken, refreshCatalog,
+  catalog, courseNames, now = Date.now, catalogRefreshToken, catalogRefreshPassword, refreshCatalog,
 } = {}) {
   catalog ??= (await readApplicationData('../js/DataAccess/catalog-data.js')).CATALOG;
   courseNames ??= interpreter ? (await readApplicationData('../js/Localization/course-names.js')).courseNames : {};
   const handleCatalogRefresh = createCatalogRefreshHandler({
     token: catalogRefreshToken,
+    password: catalogRefreshPassword,
     refresh: refreshCatalog,
     onSuccess: (snapshot) => { catalog = snapshot.catalog; },
   });
@@ -275,6 +276,7 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
     providerModel: model,
     configurationError: error,
     catalogRefreshToken: process.env.SWBOT_CATALOG_REFRESH_TOKEN,
+    catalogRefreshPassword: process.env.SWBOT_CATALOG_ADMIN_PASSWORD,
   });
   app.listen(Number(PORT), HOST, () => console.log(`SW-BOT listening on ${HOST}:${app.address().port}`));
 }

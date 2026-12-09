@@ -20,7 +20,7 @@ window.SWBOT = window.SWBOT || {};
       <p role="status" class="${cls.muted}">${esc(description)}</p>
       <ul class="mt-3 space-y-3">
         ${records.map((record) => `
-          <li class="${cls.card}">
+          <li class="${cls.card}${record.reaction === 'down' || record.rating !== null && record.rating <= 2 ? ' admin-feedback-attention' : ''}">
             <h3 class="font-semibold">${esc(t('feedback.topic.' + record.topic))}</h3>
             <dl class="my-2 grid grid-cols-2 gap-3 text-sm md:grid-cols-3">
               ${[

@@ -6,10 +6,11 @@ window.SWBOT = window.SWBOT || {};
   SWBOT.admin = SWBOT.admin || {};
 
   const STATUS = ['verified-official', 'cached-official', 'supplemental', 'demonstration', 'unverified'];
-  const ERRORS = { credential: 'catalogAdmin.badToken', busy: 'catalogAdmin.busy', disabled: 'catalogAdmin.unavailable' };
+  const ERRORS = { credential: 'catalogAdmin.badPassword', busy: 'catalogAdmin.busy', disabled: 'catalogAdmin.unavailable' };
   const PAGE_SIZE = 20;
   const filters = { department: 'all', semester: 'all', year: 'all', status: 'all' };
-  const refreshState = { program: 'softwareEngineering', pending: false, message: null, result: null };
+  const refreshState = { program: 'all', pending: false, message: null, result: null };
+  let activeRoot;
   let updateView;
   let page = 0;
 
@@ -25,10 +26,10 @@ window.SWBOT = window.SWBOT || {};
     return `<option value="${esc(value)}"${String(value) === selected ? ' selected' : ''}>${esc(label)}</option>`;
   }
 
-  function sourceLink(url) {
+  function sourceLink(url, label = url) {
     // Import records are public institutional sources. Never turn an unknown protocol into a link.
     if (!/^https:\/\/(?:w3\.|info\.)?braude\.ac\.il\//.test(url || '')) return esc(unknown());
-    return `<a class="underline break-all" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(url)}</a>`;
+    return `<a class="underline break-all" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(label)}</a>`;
   }
 
   function recordDetails({ course, record }) {
@@ -72,9 +73,21 @@ window.SWBOT = window.SWBOT || {};
   }
 
   function renderLastRetrieval(root) {
-    root.innerHTML = SWBOT.api.academicPrograms().map((program) => `
-      <li><strong>${esc(programName(program))}</strong> · <bdi dir="ltr">${esc(program.academicYear)}</bdi>
-        · ${esc(program.retrievedAt ? date(program.retrievedAt) : unknown())}</li>`).join('');
+    const programs = SWBOT.api.catalogCoverage().filter(({ department }) => filters.department === 'all' || department === filters.department);
+    root.innerHTML = programs.map((program) => `
+      <li>
+        <h4 class="font-semibold">${esc(programName(program))} · <bdi dir="ltr">${esc(program.academicYear)}</bdi></h4>
+        <p class="${cls.muted}">${esc(t('courses.lastChecked', { date: program.retrievedAt ? date(program.retrievedAt) : unknown() }))}</p>
+        <dl>
+          ${[
+            ['report.courseCount', program.count],
+            ['report.verifiedCount', program.verified],
+            ['report.cachedCount', program.cached],
+            ['report.unverifiedCount', program.unverified],
+          ].map(([key, value]) => `<dt>${esc(t(key))}</dt><dd><bdi>${esc(showNumber(value))}</bdi></dd>`).join('')}
+        </dl>
+        ${sourceLink(program.sourceUrl, t('catalogAdmin.officialSource'))}
+      </li>`).join('');
   }
 
   function renderRefreshFeedback(root) {
@@ -85,57 +98,60 @@ window.SWBOT = window.SWBOT || {};
     const params = result ? { count: number(result.count), date: date(result.retrievedAt) } : {};
     status.textContent = message ? t(message, params) : '';
     root.querySelector('#admin-catalog-refresh-program').disabled = refreshState.pending;
+    for (const field of root.querySelectorAll('.admin-catalog-refresh-form :is(input, button)')) field.disabled = refreshState.pending;
     const button = root.querySelector('#admin-catalog-refresh');
-    if (button) button.disabled = refreshState.pending;
+    if (button?.dataset.available === 'true') button.disabled = refreshState.pending;
   }
 
   function renderRefresh(root) {
     const area = root.querySelector('#admin-catalog-refresh-options');
     const program = root.querySelector('#admin-catalog-refresh-program');
-    const manual = (department) => {
-      area.innerHTML = `
-        <p class="${cls.muted}">${esc(t('catalogAdmin.unavailable'))}</p>
-        <pre class="text-sm overflow-x-auto" dir="ltr"><code>node --use-env-proxy --use-system-ca scripts/fetch-academic-courses.mjs ${esc(department)} --apply</code></pre>`;
-    };
-
-    let available = false;
-    program.onchange = () => {
-      refreshState.program = program.value;
-      if (!available) manual(program.value);
-    };
-    SWBOT.api.catalogRefreshAvailable().then((enabled) => {
+    program.onchange = () => { refreshState.program = program.value; };
+    SWBOT.api.catalogRefreshAvailable().then((available) => {
       if (!area.isConnected || !isAdmin()) return;
-      if (!enabled) {
-        manual(program.value);
-        return;
-      }
-      available = true;
       area.innerHTML = `
-        <form class="flex flex-wrap items-end gap-3" autocomplete="off">
-          <label class="min-w-0">${esc(t('catalogAdmin.credential'))}
-            <input class="${cls.input}" data-refresh-token type="password" autocomplete="off" autocapitalize="off" dir="ltr" required />
-          </label>
-          <button id="admin-catalog-refresh" type="submit" class="${cls.btn}">${esc(t('catalogAdmin.refresh'))}</button>
-        </form>`;
+        <button id="admin-catalog-refresh" data-available="${available}" type="button" class="${cls.btn}"
+          ${available ? 'aria-controls="admin-catalog-confirm" aria-expanded="false"' : 'disabled'}>${esc(t('catalogAdmin.refresh'))}</button>
+        ${available ? `
+          <form id="admin-catalog-confirm" class="admin-catalog-refresh-form" autocomplete="off" hidden>
+            <label>${esc(t('catalogAdmin.credential'))}
+              <input class="${cls.input}" name="password" type="password" autocomplete="off" autocapitalize="off" maxlength="128" dir="ltr" required />
+            </label>
+            <button type="submit" class="${cls.btn}">${esc(t('catalogAdmin.confirmRefresh'))}</button>
+          </form>` : `<p class="${cls.muted}">${esc(t('catalogAdmin.unavailable'))}</p>`}`;
       renderRefreshFeedback(root);
+      if (!available) return;
+      const button = area.querySelector('#admin-catalog-refresh');
       const form = area.querySelector('form');
+      const field = form.elements.password;
+      button.onclick = () => {
+        form.hidden = !form.hidden;
+        button.setAttribute('aria-expanded', String(!form.hidden));
+        if (!form.hidden) field.focus();
+        else field.value = '';
+      };
       form.onsubmit = async (event) => {
         event.preventDefault();
         if (!isAdmin() || refreshState.pending) return;
-        const field = form.querySelector('[data-refresh-token]');
-        const token = field.value;
+        const password = field.value;
         field.value = '';
-        const department = program.value;
         refreshState.pending = true;
         refreshState.message = null;
         renderRefreshFeedback(root);
-        const result = await SWBOT.api.refreshCatalog(department, token);
+        const result = await SWBOT.api.refreshCatalog(program.value, password);
         refreshState.pending = false;
         refreshState.message = result.error ? ERRORS[result.error] || 'catalogAdmin.failed' : 'catalogAdmin.done';
         refreshState.result = result.error ? null : result;
         if (!isAdmin()) return;
-        renderRefreshFeedback(root);
-        if (!result.error) updateView?.();
+        if (activeRoot?.isConnected) renderRefreshFeedback(activeRoot);
+        if (result.error) {
+          if (form.isConnected) field.focus();
+          return;
+        }
+        form.hidden = true;
+        button.setAttribute('aria-expanded', 'false');
+        if (button.isConnected) button.focus();
+        updateView?.();
       };
     });
   }
@@ -146,6 +162,7 @@ window.SWBOT = window.SWBOT || {};
         root.replaceChildren();
         return;
       }
+      activeRoot = root;
       const records = () => SWBOT.api.courses().flatMap((course) => course.curricula.map((record) => ({ course, record })));
       const all = records();
       const programs = SWBOT.api.academicPrograms();
@@ -159,12 +176,12 @@ window.SWBOT = window.SWBOT || {};
             <h2 id="admin-catalog-refresh-title" class="${cls.h2}">${esc(t('catalogAdmin.refreshTitle'))}</h2>
             <div>
               <label for="admin-catalog-refresh-program">${esc(t('catalogAdmin.refreshProgram'))}</label>
-              <select id="admin-catalog-refresh-program" class="${cls.input}">${programOptions(refreshState.program)}</select>
+              <select id="admin-catalog-refresh-program" class="${cls.input}">${option('all', t('courses.allDepartments'), refreshState.program)}${programOptions(refreshState.program)}</select>
             </div>
             <div id="admin-catalog-refresh-options" class="space-y-2">${esc(t('catalogAdmin.checking'))}</div>
             <p id="admin-catalog-status" role="status"></p>
             <h3 class="font-medium">${esc(t('catalogAdmin.lastRetrieval'))}</h3>
-            <ul id="admin-catalog-last-retrieval" class="space-y-1"></ul>
+            <ul id="admin-catalog-last-retrieval" class="admin-catalog-programs"></ul>
           </section>
           <section class="space-y-3" aria-labelledby="admin-catalog-records">
             <h2 id="admin-catalog-records" class="${cls.h2}">${esc(t('catalogAdmin.records'))}</h2>
@@ -244,7 +261,7 @@ window.SWBOT = window.SWBOT || {};
         select.onchange = () => {
           filters[key] = select.value;
           page = 0;
-          redraw();
+          updateView();
         };
       }
       root.querySelector('#data-reset').onclick = () => {

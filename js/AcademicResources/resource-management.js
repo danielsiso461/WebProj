@@ -32,7 +32,7 @@ window.SWBOT = window.SWBOT || {};
     },
   };
 
-  const filters = () => ({ query: '', category: '', status: '' });
+  const filters = () => ({ query: '', category: '', status: '', department: '' });
   for (const view of Object.values(views)) view.filters = filters();
   SWBOT.bus.on('auth:changed', () => {
     for (const view of Object.values(views)) {
@@ -121,9 +121,12 @@ window.SWBOT = window.SWBOT || {};
     const category = t('resources.category.' + record.category);
     const url = SWBOT.api.safeResourceUrl(record.url);
     return `<article class="border-b border-slate-200 py-4">
-      <h3 class="break-words font-semibold" dir="auto">${esc(title)}</h3>
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h3 class="break-words font-semibold" dir="auto">${esc(title)}</h3>
+        <span class="admin-management-status" data-published="${record.published}">${esc(status)}</span>
+      </div>
       <p class="${cls.muted} whitespace-pre-wrap break-words" dir="auto">${esc(body)}</p>
-      <p class="${cls.muted} mt-1">${esc(category)} · ${esc(department)} · ${esc(status)}</p>
+      <p class="${cls.muted} mt-1">${esc(category)} · ${esc(department)}</p>
       ${url ? `<a class="resource-official-link" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(t('resources.openForm'))}</a>` : ''}
       <div class="mt-2 flex flex-wrap gap-2">
         <button type="button" class="${cls.btnGhost}" data-resource-edit="${esc(record.id)}">${esc(t('resources.edit'))}</button>
@@ -158,6 +161,11 @@ window.SWBOT = window.SWBOT || {};
                 ${options([['', 'resources.allCategories'], ...categories()], filter.category)}
               </select>
             </label>
+            <label class="block text-sm font-medium">${esc(t('resources.department'))}
+              <select id="${kind}-management-department" class="${cls.input}">
+                ${options([['', 'admin.activity.all'], ...SWBOT.user.Auth.departments.map((key) => [key, 'department.' + key])], filter.department)}
+              </select>
+            </label>
             <label class="block text-sm font-medium">${esc(t('resources.status'))}
               <select id="${kind}-management-status" class="${cls.input}">
                 ${options([['', 'resources.allStatuses'], ['true', 'resources.published'], ['false', 'resources.draft']], filter.status)}
@@ -174,13 +182,16 @@ window.SWBOT = window.SWBOT || {};
     const search = root.querySelector(`#${kind}-management-search`);
     const category = root.querySelector(`#${kind}-management-category`);
     const status = root.querySelector(`#${kind}-management-status`);
+    const department = root.querySelector(`#${kind}-management-department`);
     const redraw = () => {
       filter.query = search.value;
       filter.category = category.value;
       filter.status = status.value;
+      filter.department = department.value;
       const query = searchText(filter.query);
       const filtered = records.filter((record) => (!filter.category || filter.category === record.category) &&
         (!filter.status || filter.status === String(record.published)) &&
+        (!filter.department || filter.department === record.department) &&
         (!query || view.fields.some((field) => Object.values(record[field]).some((value) => searchText(value).includes(query)))));
       list.innerHTML = filtered.length ? filtered.map((item) => itemFor(item, view)).join('')
         : `<p role="status" class="${cls.muted} mt-3">${esc(t('resources.empty'))}</p>`;
@@ -188,6 +199,7 @@ window.SWBOT = window.SWBOT || {};
     search.oninput = redraw;
     category.onchange = redraw;
     status.onchange = redraw;
+    department.onchange = redraw;
     redraw();
     editor.onclick = (event) => {
       if (!event.target.closest('[data-resource-cancel]')) return;

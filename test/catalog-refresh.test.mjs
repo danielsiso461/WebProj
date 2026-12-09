@@ -109,3 +109,33 @@ test('a failed refresh preserves the previous grounding and sanitizes provider e
   assert.deepEqual(await response.json(), { error: 'refresh' });
   assert.equal((await (await app.explain()).json()).answer, 'Cached catalog');
 });
+
+test('browser refresh confirms a private administrator password and accepts all programs', async (t) => {
+  const password = 'fixed_fixture_only_catalog_admin_password';
+  const snapshot = { department: 'all', catalog: record('All programs refreshed'), count: 3 };
+  let requests = 0;
+  const app = await start(t, {
+    catalogRefreshPassword: password,
+    refreshCatalog: async (scope) => {
+      requests += 1;
+      assert.equal(scope, 'all');
+      return snapshot;
+    },
+  });
+  assert.deepEqual(await (await app.status()).json(), { available: true, webAvailable: true });
+  for (const invalid of [undefined, token, 'SWBotAdmin123!']) {
+    const response = await app.refresh({
+      headers: { Authorization: '' },
+      body: { department: 'all', password: invalid },
+    });
+    assert.equal(response.status, 403);
+  }
+  assert.equal(requests, 0);
+  const response = await app.refresh({
+    headers: { Authorization: '' },
+    body: { department: 'all', password },
+  });
+  assert.equal(response.status, 200);
+  assert.deepEqual(await response.json(), snapshot);
+  assert.equal(requests, 1);
+});

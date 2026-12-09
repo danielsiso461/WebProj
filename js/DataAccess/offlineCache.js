@@ -199,7 +199,8 @@ window.SWBOT = window.SWBOT || {};
       const stats = {
         coursesSelected: 0, gradesEntered: 0, chatMessages: 0, conversations: 0, helpful: 0, unhelpful: 0, unanswered: 0,
         modes: { ai: 0, local: 0, rule: 0 }, aiFallbacks: 0, topics: {}, ratingsCount: 0, averageRating: null,
-        ratingDistribution: [0, 0, 0, 0, 0], feedbackComments: [], questionsByDate: {}, questionsByDepartment: {},
+        ratingDistribution: [0, 0, 0, 0, 0], feedbackComments: [], questionsByDate: {}, conversationsByDate: {}, questionsByDepartment: {},
+        conversationsByDepartment: {}, issues: {},
       };
       if (state.user?.role !== 'admin') return stats;
       let ratingsTotal = 0;
@@ -207,24 +208,54 @@ window.SWBOT = window.SWBOT || {};
         stats.coursesSelected += Object.keys(scheduleCourses).length;
         stats.gradesEntered += Object.values(gradeCourses).filter(({ grade }) => Number.isFinite(grade)).length;
       }
+      const issue = (topic) => stats.issues[topic] ??= { unanswered: 0, negative: 0, low: 0 };
+      const add = (record, key, value) => { record[key] = (record[key] || 0) + value; };
+      const sliced = Boolean(filters.topic || filters.mode);
       for (const day of SWBOT.activity.usage(filters)) {
-        stats.chatMessages += day.questions;
-        stats.conversations += day.conversations;
-        stats.unanswered += day.unanswered;
-        stats.aiFallbacks += day.aiFallbacks;
-        stats.questionsByDate[day.day] = (stats.questionsByDate[day.day] || 0) + day.questions;
-        stats.questionsByDepartment[day.department] = (stats.questionsByDepartment[day.department] || 0) + day.questions;
-        for (const [topic, total] of Object.entries(day.topics)) if (total) stats.topics[topic] = (stats.topics[topic] || 0) + total;
-        for (const [mode, total] of Object.entries(day.modes)) stats.modes[mode] += total;
+        let questions = 0;
+        let trackedUnanswered = 0;
+        for (const [key, totals] of Object.entries(day.breakdown)) {
+          const [topic, mode] = key.split('/');
+          if ((filters.topic && topic !== filters.topic) || (filters.mode && mode !== filters.mode)) continue;
+          if (totals.unanswered) issue(topic).unanswered += totals.unanswered;
+          trackedUnanswered += totals.unanswered;
+          if (!sliced) continue;
+          questions += totals.questions;
+          add(stats.topics, topic, totals.questions);
+          if (mode in stats.modes) stats.modes[mode] += totals.questions;
+          stats.unanswered += totals.unanswered;
+          stats.aiFallbacks += totals.aiFallbacks;
+        }
+        if (!sliced) {
+          questions = day.questions;
+          stats.conversations += day.conversations;
+          stats.unanswered += day.unanswered;
+          stats.aiFallbacks += day.aiFallbacks;
+          const unattributed = Math.max(0, day.unanswered - trackedUnanswered);
+          if (unattributed) issue('unknown').unanswered += unattributed;
+          add(stats.conversationsByDate, day.day, day.conversations);
+          add(stats.conversationsByDepartment, day.department, day.conversations);
+          for (const [topic, total] of Object.entries(day.topics)) if (total) add(stats.topics, topic, total);
+          for (const [mode, total] of Object.entries(day.modes)) stats.modes[mode] += total;
+        }
+        stats.chatMessages += questions;
+        if (questions || !sliced) {
+          add(stats.questionsByDate, day.day, questions);
+          add(stats.questionsByDepartment, day.department, questions);
+        }
       }
       for (const record of SWBOT.cache.feedbackRecords(filters)) {
         const { kind, rating, reaction, comment } = record;
         if (reaction === 'up') stats.helpful += 1;
-        if (reaction === 'down') stats.unhelpful += 1;
+        if (reaction === 'down') {
+          stats.unhelpful += 1;
+          issue(record.topic).negative += 1;
+        }
         if (kind === 'topic') {
           stats.ratingsCount += 1;
           ratingsTotal += rating;
           stats.ratingDistribution[rating - 1] += 1;
+          if (rating <= 2) issue(record.topic).low += 1;
         }
         if (comment) stats.feedbackComments.push(record);
       }

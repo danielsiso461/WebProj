@@ -25,6 +25,7 @@ function runtime(storage = new Map()) {
     'Localization/feedback-messages.js',
     'Localization/admin-activity-messages.js',
     'Localization/translation-service.js',
+    'Administration/analytics-charts.js',
     'Administration/usage-statistics.js',
     'Administration/reports-export.js',
   ]) {
@@ -181,4 +182,36 @@ test('retains unsaved feedback when activity storage is damaged and resumes afte
   auth.login('admin', 'SWBotAdmin123!');
   assert.equal(cache.usageStats().chatMessages, 2);
   assert.equal(cache.usageStats().ratingsCount, 1);
+});
+
+test('analytics uses exact topic and source combinations while retaining older anonymous totals', () => {
+  const today = new Date();
+  const day = new Date(Date.UTC(today.getFullYear(), today.getMonth(), today.getDate())).toISOString().slice(0, 10);
+  const storage = new Map([['swbot-activity-v1', JSON.stringify({
+    days: { [day + '/softwareEngineering']: {
+      questions: 4, conversations: 2, topics: { forms: 4 }, modes: { rule: 4 }, unanswered: 1,
+    } },
+  })]]);
+  const { auth, cache, admin } = runtime(storage);
+  exchange(cache, { mode: 'local', topic: 'recommendations' });
+  exchange(cache, { mode: 'rule', topic: 'forms', unanswered: true });
+  auth.logout();
+  auth.login('admin', 'SWBotAdmin123!');
+
+  const totals = cache.usageStats();
+  assert.equal(totals.chatMessages, 6);
+  assert.equal(totals.conversationsByDate[day], 3);
+  assert.equal(totals.issues.unknown.unanswered, 1);
+  assert.equal(totals.issues.forms.unanswered, 1);
+  assert.equal(cache.usageStats({ topic: 'forms', mode: 'local' }).chatMessages, 0);
+
+  const filters = { topic: 'forms', mode: 'rule' };
+  const subset = cache.usageStats(filters);
+  assert.equal(subset.chatMessages, 1);
+  assert.equal(subset.modes.rule, 1);
+  assert.equal(subset.issues.forms.unanswered, 1);
+  assert.equal(subset.conversations, 0);
+  const charts = admin.UsageStatistics.charts(subset, filters);
+  assert.match(charts, /<polyline/);
+  assert.match(charts, /data-chart="issues"/);
 });

@@ -6,6 +6,7 @@ window.SWBOT = window.SWBOT || {};
   const TOPICS = Object.freeze(['recommendations', 'registration', 'credits', 'courseTypes', 'grades', 'exams', 'schedule',
     'prerequisites', 'courses', 'regulations', 'forms', 'general']);
   const MODES = Object.freeze(['ai', 'local', 'rule']);
+  const TRACKED_MODES = [...MODES, 'unknown'];
   const DAY = /^\d{4}-\d{2}-\d{2}$/;
   let pending = [];
 
@@ -38,6 +39,20 @@ window.SWBOT = window.SWBOT || {};
     };
   }
 
+  function breakdown(value) {
+    const entries = [];
+    for (const topic of TOPICS) {
+      for (const mode of TRACKED_MODES) {
+        const key = `${topic}/${mode}`;
+        const row = value?.[key];
+        if (count(row?.questions)) entries.push([key, {
+          questions: count(row.questions), unanswered: count(row.unanswered), aiFallbacks: count(row.aiFallbacks),
+        }]);
+      }
+    }
+    return Object.fromEntries(entries);
+  }
+
   function read() {
     let data;
     try {
@@ -54,7 +69,7 @@ window.SWBOT = window.SWBOT || {};
       days[key] = {
         questions: count(value?.questions), conversations: count(value?.conversations),
         topics: counts(TOPICS, value?.topics), modes: counts(MODES, value?.modes),
-        unanswered: count(value?.unanswered), aiFallbacks: count(value?.aiFallbacks),
+        unanswered: count(value?.unanswered), aiFallbacks: count(value?.aiFallbacks), breakdown: breakdown(value?.breakdown),
       };
     }
     return {
@@ -85,7 +100,7 @@ window.SWBOT = window.SWBOT || {};
   const storageKey = (day, department) => `${day}/${department}`;
   function bucket(data, day, department) {
     return data.days[storageKey(day, department)] ??= {
-      questions: 0, conversations: 0, topics: {}, modes: {}, unanswered: 0, aiFallbacks: 0,
+      questions: 0, conversations: 0, topics: {}, modes: {}, unanswered: 0, aiFallbacks: 0, breakdown: {},
     };
   }
 
@@ -108,6 +123,11 @@ window.SWBOT = window.SWBOT || {};
       if (MODES.includes(mode)) counter.modes[mode] = (counter.modes[mode] || 0) + 1;
       if (unanswered) counter.unanswered += 1;
       if (aiUnavailable) counter.aiFallbacks += 1;
+      const key = `${topic}/${MODES.includes(mode) ? mode : 'unknown'}`;
+      const segment = counter.breakdown[key] ??= { questions: 0, unanswered: 0, aiFallbacks: 0 };
+      segment.questions += 1;
+      if (unanswered) segment.unanswered += 1;
+      if (aiUnavailable) segment.aiFallbacks += 1;
     });
   }
 

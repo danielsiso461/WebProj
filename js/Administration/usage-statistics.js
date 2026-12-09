@@ -5,6 +5,9 @@ window.SWBOT = window.SWBOT || {};
   const { t, date, number } = SWBOT.i18n;
   SWBOT.admin = SWBOT.admin || {};
 
+  const { render: chart } = SWBOT.admin.AnalyticsCharts;
+  const activityLabel = (key) => t('admin.activity.' + key);
+  const topicLabel = (key) => t(key === 'unknown' ? 'admin.activity.unattributed' : 'feedback.topic.' + key);
   const ADMIN = () => SWBOT.user.Auth.currentUser()?.role === 'admin';
   const departmentLabel = (key) => t(key === 'unknown' ? 'admin.activity.departmentUnknown' : 'department.' + key);
   const modeLabel = (key) => t(key === 'ai' ? 'admin.activity.liveReplies' : key === 'unknown' ? 'admin.activity.modeUnknown' : 'admin.mode.' + key);
@@ -35,6 +38,13 @@ window.SWBOT = window.SWBOT || {};
         selectField('admin.activity.department', 'department', SWBOT.activity.DEPARTMENTS.map((key) => [key, departmentLabel(key)]), filters),
       ].join('');
     },
+    advancedFields(filters) {
+      return [
+        selectField('admin.activity.topic', 'topic', SWBOT.activity.TOPICS.map((topic) => [topic, topicLabel(topic)]), filters),
+        selectField('admin.activity.mode', 'mode', SWBOT.activity.MODES.map((mode) => [mode, modeLabel(mode)]), filters),
+        selectField('admin.activity.kind', 'kind', [['answer', t('admin.answerComment')], ['topic', t('admin.topicComment')]], filters),
+      ].join('');
+    },
     buttons() {
       return `<div class="flex flex-wrap gap-2">
         <button type="submit" class="${cls.btn}">${esc(t('admin.activity.apply'))}</button>
@@ -62,31 +72,97 @@ window.SWBOT = window.SWBOT || {};
     },
   };
 
-  function chart(id, title, rows, description = '') {
-    const scale = Math.max(1, ...rows.map(([, value]) => value));
-    return `<section class="admin-breakdown ${cls.card}" data-chart="${id}">
-      <h3 class="${cls.h2}">${esc(t(title))}</h3>
-      ${description ? `<p class="${cls.muted}">${esc(description)}</p>` : ''}
-      ${rows.every(([, value]) => !value) ? `<p class="${cls.muted}">${esc(t('admin.activity.emptyChart'))}</p>` : ''}
-      <dl>${rows.map(([label, value, detail]) => `
-        <div class="admin-breakdown-row">
-          <dt>${esc(label)}${detail ? `<div class="${cls.muted}">${esc(detail)}</div>` : ''}</dt>
-          <dd><bdi>${esc(number(value))}</bdi></dd>
-          <dd class="admin-bar" aria-hidden="true"><meter min="0" max="${scale}" value="${value}"></meter></dd>
-        </div>`).join('')}</dl>
-    </section>`;
+  const dayLength = 86_400_000;
+  const dateKey = (ms) => new Date(ms).toISOString().slice(0, 10);
+
+  function rangeDates(length) {
+    const today = new Date();
+    const local = Date.UTC(today.getFullYear(), today.getMonth(), today.getDate());
+    return [dateKey(local - (length - 1) * dayLength), dateKey(local)];
   }
 
-  function coverageRows(department) {
-    return (SWBOT.api?.catalogCoverage?.() || []).filter((program) => !department || department === program.department).map((program) => {
-      const detail = [
-        ['admin.activity.verified', program.verified],
-        ['admin.activity.cached', program.cached],
-        ['admin.activity.unverified', program.unverified],
-        ['admin.activity.unconfirmedAvailability', program.unverifiedAvailability],
-      ].filter(([, count]) => Number.isFinite(count)).map(([key, count]) => t(key, { count: number(count) })).join(' · ');
-      return [departmentLabel(program.department), program.count, detail];
-    });
+  function bindPresets(form) {
+    const { preset, start, end } = form.elements;
+    if (!preset) return;
+    preset.onchange = () => {
+      if (preset.value === 'custom') {
+        start.focus();
+        return;
+      }
+      [start.value, end.value] = preset.value ? rangeDates(Number(preset.value)) : ['', ''];
+    };
+    for (const input of [start, end]) input.onchange = () => { preset.value = 'custom'; };
+  }
+
+  function trend(stats, filters, showConversations) {
+    const days = Object.keys(stats.questionsByDate).sort();
+    const weekly = (Date.parse(filters.end || days.at(-1)) - Date.parse(filters.start || days[0])) / dayLength > 31;
+    const group = (instant) => weekly ? instant - ((new Date(instant).getUTCDay() + 6) % 7) * dayLength : instant;
+    const counts = new Map();
+    for (const day of days) {
+      const instant = Date.parse(day);
+      if (!Number.isFinite(instant)) continue;
+      const key = group(instant);
+      const row = counts.get(key) || [0, 0];
+      row[0] += stats.questionsByDate[day];
+      row[1] += stats.conversationsByDate[day] || 0;
+      counts.set(key, row);
+    }
+    const observed = [...counts.keys()].sort((a, b) => a - b);
+    const first = filters.start ? group(Date.parse(filters.start)) : observed[0];
+    const last = filters.end ? group(Date.parse(filters.end)) : observed.at(-1);
+    const step = dayLength * (weekly ? 7 : 1);
+    if (observed.length && (last - first) / step <= 104) {
+      for (let instant = first; instant <= last; instant += step) if (!counts.has(instant)) counts.set(instant, [0, 0]);
+    }
+    const rows = [...counts].sort(([a], [b]) => a - b);
+    const format = new Intl.DateTimeFormat(SWBOT.i18n.lang?.() || 'en', { month: 'short', day: 'numeric', timeZone: 'UTC', calendar: 'gregory' });
+    return {
+      id: 'questions', title: activityLabel('activityOverTime'), type: 'line',
+      description: activityLabel(weekly ? 'weekly' : 'daily'),
+      labels: rows.map(([instant]) => date(dateKey(instant))),
+      axisLabels: rows.map(([instant]) => format.format(instant)),
+      positions: rows.length > 1 ? rows.map(([instant]) => (instant - rows[0][0]) / (rows.at(-1)[0] - rows[0][0])) : undefined,
+      series: [
+        { label: activityLabel('questions'), values: rows.map(([, row]) => row[0]) },
+        ...(showConversations ? [{ label: activityLabel('conversations'), values: rows.map(([, row]) => row[1]) }] : []),
+      ],
+    };
+  }
+
+  function grouped(id, title, type, rows, entries, description, detail) {
+    return {
+      id, title: t(title), type, labels: rows.map(([label]) => label), description, detail,
+      series: entries.map(([label, color], index) => ({ label: t(label), color, values: rows.map((row) => row[index + 1]) })),
+    };
+  }
+
+  const single = (id, title, type, rows, measure, description) =>
+    grouped(id, title, type, rows, [[measure]], description);
+
+  function coverage(department) {
+    const programs = (SWBOT.api?.catalogCoverage?.() || []).filter((program) => !department || department === program.department);
+    const rows = programs.map((entry) => [departmentLabel(entry.department), entry.verified, entry.cached, entry.unverified]);
+    const detail = programs.map((entry) => [
+      ['admin.activity.courseTotal', entry.count], ['admin.activity.unconfirmedAvailability', entry.unverifiedAvailability],
+    ].map(([key, count]) => t(key, { count: number(count) })).join(' · '));
+    return grouped('coverage', 'admin.activity.coverage', 'stacked', rows, [
+      ['admin.activity.statusVerified'], ['admin.activity.statusCached'], ['admin.activity.statusPartial'],
+    ], activityLabel('coverageNote'), detail);
+  }
+
+  function issueChart(stats) {
+    const rows = Object.entries(stats.issues).map(([topic, { unanswered, negative, low }]) => [topicLabel(topic), unanswered, negative, low]);
+    const total = ([, ...values]) => values.reduce((sum, count) => sum + count, 0);
+    rows.sort((a, b) => total(b) - total(a));
+    return grouped('issues', 'admin.activity.problemTopics', 'horizontal', rows, [
+      ['admin.unanswered'], ['admin.unhelpful', '#ab3851'], ['admin.activity.lowRatings', '#a45613'],
+    ], activityLabel('problemNote'));
+  }
+
+  function metricRows(metrics) {
+    return `<dl class="admin-metrics">${metrics.map(([label, value]) =>
+      `<div><dt>${esc(label)}</dt><dd><bdi>${esc(value)}</bdi></dd></div>`).join('')}</dl>`;
   }
 
   let currentFilters = {};
@@ -105,13 +181,13 @@ window.SWBOT = window.SWBOT || {};
       };
     },
     rows(stats = UsageStatistics.stats(), filters = {}) {
-      const session = filters.start || filters.end || filters.department ? [] : [
+      const session = filters.start || filters.end || filters.department || filters.topic || filters.mode || filters.kind ? [] : [
         [t('admin.coursesSelected'), stats.coursesSelected],
         [t('admin.gradesEntered'), stats.gradesEntered],
         [t('admin.announcementsCount'), stats.announcements],
       ];
       return [
-        [t('admin.activity.conversations'), stats.conversations],
+        ...(!filters.topic && !filters.mode ? [[t('admin.activity.conversations'), stats.conversations]] : []),
         [t('admin.activity.questions'), stats.chatMessages],
         [t('admin.helpful'), stats.helpful],
         [t('admin.unhelpful'), stats.unhelpful],
@@ -126,7 +202,12 @@ window.SWBOT = window.SWBOT || {};
     },
     topicRows(stats) {
       return Object.entries(stats.topics).sort((a, b) => b[1] - a[1])
-        .map(([topic, count]) => [t('feedback.topic.' + topic), count]);
+        .map(([topic, count]) => [topicLabel(topic), count]);
+    },
+    departmentRows(stats, filters = {}) {
+      return SWBOT.activity.DEPARTMENTS
+        .filter((key) => (!filters.department || filters.department === key) && (key !== 'unknown' || stats.questionsByDepartment[key]))
+        .map((key) => [departmentLabel(key), stats.questionsByDepartment[key] || 0, stats.conversationsByDepartment[key] || 0]);
     },
     modeRows(stats, { includeUnanswered = true } = {}) {
       return [
@@ -144,43 +225,54 @@ window.SWBOT = window.SWBOT || {};
         ...UsageStatistics.modeRows(stats, { includeUnanswered: false }),
       ].map(([label, value]) => [label, value ?? t('admin.noRatings')]);
     },
-    charts(stats, filters = {}, { summary = true } = {}) {
-      const dates = Object.entries(stats.questionsByDate).sort(([a], [b]) => a.localeCompare(b))
-        .map(([day, count]) => [date(day), count]);
-      const departments = SWBOT.activity.DEPARTMENTS
-        .filter((key) => key !== 'unknown' || stats.questionsByDepartment[key])
-        .map((key) => [departmentLabel(key), stats.questionsByDepartment[key] || 0]);
+    charts(stats, filters = {}, { summary = true, overview = false, exportable = !overview } = {}) {
+      const fullActivity = !filters.topic && !filters.mode;
       const average = stats.averageRating === null ? t('admin.noRatings')
         : t('admin.ratingValue', { rating: number(stats.averageRating, { maximumFractionDigits: 2 }) });
       const totalReactions = stats.helpful + stats.unhelpful;
-      const reactions = [[t('admin.helpful'), stats.helpful], [t('admin.unhelpful'), stats.unhelpful]];
       const positiveShare = totalReactions
         ? t('admin.activity.positiveShare', { share: number(stats.helpful / totalReactions, { style: 'percent' }) })
         : '';
-      return `${summary ? `<dl class="admin-metrics">
-        ${[
-          [t('admin.activity.questions'), number(stats.chatMessages)],
-          [t('admin.activity.conversations'), number(stats.conversations)],
-          [t('admin.ratingsCount'), number(stats.ratingsCount)],
-          [t('admin.averageRating'), average],
-        ].map(([label, value]) => `<div><dt>${esc(label)}</dt><dd><bdi>${esc(value)}</bdi></dd></div>`).join('')}
-      </dl>` : ''}
-      <div class="grid gap-4 lg:grid-cols-2">
-        ${chart('questions', 'admin.activity.questionsByDate', dates)}
-        ${chart('topics', 'admin.topics', UsageStatistics.topicRows(stats))}
-        ${chart('ratings', 'admin.ratingDistribution', UsageStatistics.ratingRows(stats))}
-        ${chart('reactions', 'admin.activity.reactions', reactions, positiveShare)}
-        ${chart('departments', 'admin.activity.questionsByDepartment', departments)}
-        ${chart('modes', 'admin.responseModes', UsageStatistics.modeRows(stats))}
-      </div>
-      ${chart('coverage', 'admin.activity.coverage', coverageRows(filters.department), t('admin.activity.coverageNote'))}`;
+      const specs = [
+        trend(stats, filters, fullActivity),
+        single('topics', 'admin.topics', 'horizontal', UsageStatistics.topicRows(stats), 'admin.activity.questions'),
+        single('ratings', 'admin.ratingDistribution', 'vertical', UsageStatistics.ratingRows(stats), 'admin.ratingsCount',
+          `${average} · ${t('admin.activity.resultCount', { count: number(stats.ratingsCount) })}`),
+        grouped('reactions', 'admin.activity.reactions', 'vertical', [
+          [activityLabel('answerReactions'), stats.helpful, stats.unhelpful],
+        ], [['admin.helpful', '#087b74'], ['admin.unhelpful', '#ab3851']], positiveShare),
+      ];
+      if (!overview) specs.push(
+        single('modes', 'admin.responseModes', 'horizontal', UsageStatistics.modeRows(stats), 'admin.activity.replyEvents', activityLabel('modeNote')),
+        grouped('departments', 'admin.activity.questionsByDepartment', 'horizontal', UsageStatistics.departmentRows(stats, filters),
+          [['admin.activity.questions'], ...(fullActivity ? [['admin.activity.conversations']] : [])]),
+        coverage(filters.department),
+        issueChart(stats),
+      );
+      const metrics = [
+        [activityLabel('questions'), number(stats.chatMessages)],
+        ...(fullActivity ? [[activityLabel('conversations'), number(stats.conversations)]] : []),
+        [t('admin.ratingsCount'), number(stats.ratingsCount)], [t('admin.averageRating'), average],
+      ];
+      return `${summary ? metricRows(metrics) : ''}
+        ${fullActivity ? '' : `<p class="${cls.muted}">${esc(activityLabel('segmentedScope'))}</p>`}
+        <div class="analytics-grid">${specs.map((spec) => chart({ ...spec, exportable })).join('')}</div>`;
     },
     render(root) {
       if (!ADMIN()) { root.innerHTML = ''; return; }
       root.innerHTML = `<div class="space-y-4">
         <p class="${cls.muted}">${esc(t('admin.activity.scope'))}</p>
         <form id="analytics-filters" class="${cls.card} space-y-3">
-          <div class="grid gap-3 md:grid-cols-3">${ActivityFilters.fields(currentFilters)}</div>
+          <div class="admin-analytics-filters">
+            <label class="block text-sm">${esc(activityLabel('dateRange'))}
+              <select name="preset" class="${cls.input}">
+                ${[['', 'allDates'], ['7', 'last7'], ['30', 'last30'], ['custom', 'customDates']].map(([value, label]) =>
+                  `<option value="${value}" ${(currentFilters.preset || '') === value ? 'selected' : ''}>${esc(activityLabel(label))}</option>`).join('')}
+              </select>
+            </label>
+            ${ActivityFilters.fields(currentFilters)}${ActivityFilters.advancedFields(currentFilters)}
+          </div>
+          <p class="${cls.muted}">${esc(activityLabel('filterScope'))}</p>
           ${ActivityFilters.buttons()}
         </form>
         <div id="analytics-charts" class="space-y-4"></div>
@@ -188,7 +280,9 @@ window.SWBOT = window.SWBOT || {};
       activeCharts = root.querySelector('#analytics-charts');
       const update = () => { activeCharts.innerHTML = UsageStatistics.charts(UsageStatistics.stats(currentFilters), currentFilters); };
       update();
-      ActivityFilters.bind(root.querySelector('form'), (filters) => {
+      const form = root.querySelector('form');
+      bindPresets(form);
+      ActivityFilters.bind(form, (filters) => {
         currentFilters = filters;
         update();
       }, () => {
