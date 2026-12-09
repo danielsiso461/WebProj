@@ -1,0 +1,31 @@
+window.SWBOT = window.SWBOT || {};
+
+SWBOT.messages = SWBOT.messages || {};
+Object.assign(SWBOT.messages, {
+  'admin.portal.navigation': ['ניווט בממשק הניהול', 'التنقل في بوابة الإدارة', 'Administration navigation'],
+  'admin.portal.overview': ['סקירה כללית', 'نظرة عامة', 'Overview'],
+  'admin.portal.announcements': ['ניהול הודעות', 'إدارة الإعلانات', 'Announcements'],
+  'admin.portal.faq': ['ניהול שאלות נפוצות', 'إدارة الأسئلة الشائعة', 'FAQ management'],
+  'admin.portal.forms': ['ניהול טפסים', 'إدارة النماذج', 'Forms management'],
+  'admin.portal.academic': ['מידע אקדמי', 'البيانات الأكاديمية', 'Academic data'],
+  'admin.portal.feedback': ['משובי סטודנטים', 'تقييمات الطلاب', 'Student feedback'],
+  'admin.portal.analytics': ['סטטיסטיקות', 'الإحصائيات', 'Analytics'],
+  'admin.portal.reports': ['ייצוא דוחות', 'تصدير التقارير', 'Reports export'],
+  'admin.overview.activity': ['פעילות סטודנטים', 'نشاط الطلاب', 'Student activity'],
+  'admin.overview.content': ['תוכן אקדמי', 'المحتوى الأكاديمي', 'Academic content'],
+  'admin.overview.conversations': ['שיחות צ׳אט', 'محادثات المساعد', 'Chat conversations'],
+  'admin.overview.questions': ['שאלות סטודנטים', 'أسئلة الطلاب', 'Student questions'],
+  'admin.overview.feedback': ['משובים שנשלחו', 'التقييمات المرسلة', 'Feedback submissions'],
+  'admin.overview.rating': ['דירוג נושא ממוצע', 'متوسط تقييم المواضيع', 'Average topic rating'],
+  'admin.overview.positive': ['תגובות חיוביות', 'ردود إيجابية', 'Positive answer feedback'],
+  'admin.overview.negative': ['תגובות שליליות', 'ردود سلبية', 'Negative answer feedback'],
+  'admin.overview.announcements': ['כל ההודעות', 'جميع الإعلانات', 'All announcements'],
+  'admin.overview.activeAnnouncements': ['הודעות פעילות', 'الإعلانات النشطة', 'Active announcements'],
+  'admin.overview.faq': ['שאלות נפוצות', 'الأسئلة الشائعة', 'FAQ entries'],
+  'admin.overview.forms': ['טפסים מפורסמים', 'النماذج المنشورة', 'Published forms'],
+  'admin.overview.courses': ['קודים ייחודיים בקטלוג', 'رموز المساقات الفريدة في الدليل', 'Unique catalog codes'],
+  'admin.overview.coverage': ['כיסוי הקטלוג לפי תכנית', 'تغطية الدليل حسب البرنامج', 'Catalog coverage by program'],
+  'admin.overview.coveragePartial': ['רשומות זמינות בקטלוג חלקי', 'سجلات متاحة من دليل جزئي', 'Records in a partial catalog'],
+  'admin.overview.lastRefresh': ['אחזור השנתון האחרון', 'آخر جلب للدليل الأكاديمي', 'Last yearbook retrieval'],
+  'admin.overview.noDate': ['מועד לא ידוע', 'تاريخ غير معروف', 'Date unknown'],
+});

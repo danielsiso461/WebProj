@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SW-BOT</title>
+  <link rel="icon" type="image/svg+xml" href="/assets/sw-bot-logo.svg" />
+  <link rel="stylesheet" href="styles/swbot.css" />
+  <link rel="stylesheet" href="styles/student.css" />
+  <link rel="stylesheet" href="styles/academic.css" />
+  <link rel="stylesheet" href="styles/chat.css" />
+  <link rel="stylesheet" href="styles/information.css" />
+  <link rel="stylesheet" href="styles/analytics.css" />
+</head>
+<body>
+  <a class="skip-link" href="#view" data-i18n="app.skip"></a>
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a href="#/home" class="site-brand">
+        <img class="brand-mark" src="/assets/sw-bot-logo.svg" alt="" width="38" height="38" />
+        <span class="brand-lockup">
+          <strong lang="en" dir="ltr">SW-BOT</strong>
+          <span data-i18n="app.brand"></span>
+        </span>
+      </a>
+      <div class="header-actions">
+        <div id="guest-nav"></div>
+        <div id="account-slot"></div>
+        <div id="lang-slot"></div>
+        <button id="nav-toggle" class="nav-toggle" type="button" aria-controls="sidebar" aria-expanded="false" data-i18n-aria-label="app.nav">
+          <span aria-hidden="true"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="app-shell">
+    <aside id="sidebar" class="app-sidebar">
+      <nav id="nav" data-i18n-aria-label="app.nav"></nav>
+    </aside>
+    <div class="app-workspace">
+      <main id="view" tabindex="-1"></main>
+      <footer class="site-footer" data-i18n="app.footer"></footer>
+    </div>
+  </div>
+
+  <script src="js/core/events.js"></script>
+  <script src="js/core/ui.js"></script>
+
+  <script src="js/DataAccess/catalog-data.js"></script>
+  <script src="js/DataAccess/offlineCache.js"></script>
+  <script src="js/DataAccess/anonymous-activity.js"></script>
+  <script src="js/DataAccess/apiClient.js"></script>
+  <script src="js/DataAccess/announcement-store.js"></script>
+  <script src="js/DataAccess/resource-store.js"></script>
+
+  <script src="js/Localization/app-messages.js"></script>
+  <script src="js/Localization/auth-messages.js"></script>
+  <script src="js/Localization/academic-messages.js"></script>
+  <script src="js/Localization/content-messages.js"></script>
+  <script src="js/Localization/chat-messages.js"></script>
+  <script src="js/Localization/feedback-messages.js"></script>
+  <script src="js/Localization/recommendation-messages.js"></script>
+  <script src="js/Localization/admin-portal-messages.js"></script>
+  <script src="js/Localization/catalog-admin-messages.js"></script>
+  <script src="js/Localization/announcement-messages.js"></script>
+  <script src="js/Localization/resource-management-messages.js"></script>
+  <script src="js/Localization/admin-activity-messages.js"></script>
+  <script src="js/Localization/report-messages.js"></script>
+  <script src="js/Localization/course-names.js"></script>
+  <script src="js/Localization/translation-service.js"></script>
+  <script src="js/Localization/language-selector.js"></script>
+
+  <script src="js/UserManagement/auth-service.js"></script>
+  <script src="js/UserManagement/login.js"></script>
+  <script src="js/UserManagement/register.js"></script>
+  <script src="js/UserManagement/academic-progress.js"></script>
+  <script src="js/UserManagement/user-profile.js"></script>
+
+  <script src="js/Courses/course-search.js"></script>
+  <script src="js/Courses/recommendations.js"></script>
+  <script src="js/Courses/course-list.js"></script>
+  <script src="js/Courses/course-details.js"></script>
+
+  <script src="js/Schedule/course-group-selector.js"></script>
+  <script src="js/Schedule/schedule-pdf-export.js"></script>
+  <script src="js/Schedule/schedule-builder.js"></script>
+
+  <script src="js/Grades/grade-input.js"></script>
+  <script src="js/Grades/average-calculator.js"></script>
+
+  <script src="js/AcademicResources/faq-item.js"></script>
+  <script src="js/AcademicResources/faq-list.js"></script>
+  <script src="js/AcademicResources/forms-list.js"></script>
+  <script src="js/AcademicResources/resources-page.js"></script>
+  <script src="js/AcademicResources/resource-management.js"></script>
+
+  <script src="js/Announcements/announcement-item.js"></script>
+  <script src="js/Announcements/announcement-editor.js"></script>
+  <script src="js/Announcements/announcement-list.js"></script>
+  <script src="js/Announcements/announcement-management.js"></script>
+
+  <script src="js/ChatBot/answer-feedback.js"></script>
+  <script src="js/ChatBot/conversation-feedback.js"></script>
+  <script src="js/ChatBot/recommendation-cards.js"></script>
+  <script src="js/ChatBot/chat-history.js"></script>
+  <script src="js/ChatBot/chat-bot.js"></script>
+
+  <script src="js/Home/home-page.js"></script>
+
+  <script src="js/Administration/analytics-charts.js"></script>
+  <script src="js/Administration/usage-statistics.js"></script>
+  <script src="js/Administration/feedback-management.js"></script>
+  <script src="js/Administration/reports-export.js"></script>
+  <script src="js/Administration/data-management.js"></script>
+  <script src="js/Administration/admin-dashboard.js"></script>
+  <script src="js/Administration/admin-navigation.js"></script>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
