@@ -57,6 +57,25 @@ test('local academic answers and follow-ups work with Gemini unconfigured', asyn
   assert.deepEqual(requests, ['/api/ai/status']);
 });
 
+test('the first opted-in turn omits context until there is academic history', async () => {
+  const requests = [];
+  const chat = runtime(async (path, options) => {
+    if (path === '/api/ai/status') return Response.json({ state: 'untested' });
+    requests.push({ path, body: JSON.parse(options.body) });
+    if (path === '/api/ai/intent') {
+      return Response.json({ interpretation: { intent: 'recommendations', semester: 2 } });
+    }
+    return Response.json({ answer: 'Mocked explanation', sources: [] });
+  });
+  await status(chat);
+  chat.fields['#chat-ai'].onchange({ target: { checked: true } });
+  await chat.app.chat.Chat.send('מה ההמשך המתאים לי?');
+  assert.deepEqual(requests.map(({ path }) => path), ['/api/ai/intent', '/api/ai']);
+  assert.equal(Object.hasOwn(requests[0].body, 'context'), false);
+  assert.ok(chat.lastReply().reply.recommendations.length > 0);
+  assert.equal(chat.lastReply().reply.params.semester, 2);
+});
+
 test('opt-in lets Gemini interpret unsupported phrasing, but the app selects and cites courses', async () => {
   const requests = [];
   const chat = runtime(async (path, options) => {

@@ -178,7 +178,7 @@ window.SWBOT = window.SWBOT || {};
 
       const askAi = useAi && canUseAi() && (reply.key === 'chat.answer.help' || Boolean(reply.conversation));
       const message = { role: 'bot', reply, feedback: null, mode: reply.mode || 'rule' };
-      const context = askAi ? recommendations.conversationContext(chat) ?? undefined : undefined;
+      const context = askAi ? recommendations.conversationContext(chat) : null;
       if (askAi) {
         message.pending = true;
         activeMessage = message;
@@ -200,7 +200,8 @@ window.SWBOT = window.SWBOT || {};
       let explanationRequested = false;
       try {
         inferred = await SWBOT.api.aiInterpretation({
-          language, department, question: academicQuestion(trimmed, profile), context,
+          language, department, question: academicQuestion(trimmed, profile),
+          context: context?.intent ? context : undefined,
         });
         if (!isCurrent()) return;
 
