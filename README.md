@@ -1,125 +1,76 @@
 # SW-BOT
 
-SW-BOT is a vanilla JavaScript academic assistant for Braude College of Engineering. The application on `feature/v2-localization-authentication` is based on the uploaded V2 archive, imported unchanged in commit `02743e5ee142acbabbacc3010eef4ea2b5ed1c88`. The approved Section H architecture is the reference for the feature directories and shared services.
+SW-BOT is a bilingual academic planning assistant for students and administrators at Braude College of Engineering. It brings course discovery, study planning, progress, academic resources, and announcements into one interface. Its recommendations use the student's program, the public academic yearbook, and the student's stated goals and progress.
 
-Baseline validation found that the Tailwind CDN was blocked in the Cloud environment, student and administrator sign-in accepted unverified input, the blocked admin route kept its hash, and students could open the announcement editor. The feature changes address these findings.
+The interface supports Hebrew and Arabic with right-to-left layouts and English with a left-to-right layout. Switching the language keeps the current route and session. The responsive interface uses a shared blue design and the local SW-BOT logo.
 
-## Run locally
+## Start the application
 
-Open the repository folder in VS Code and use **Terminal → New Terminal**. Install Node.js 24.5 or later from the Node.js 24 LTS line. The development and tests were run with Node.js 24.22.3.
+1. Install **Node.js 24.5 or later in the 24 LTS line**, with npm. The submission was tested on Node.js 24.22.3.
+2. Open a terminal in the project folder containing `package.json`. Run:
 
-```sh
-npm ci
-npm start
-```
+   ```sh
+   npm ci
+   npm start
+   ```
 
-Open `http://127.0.0.1:4173/`. One Node process serves both the checked-in frontend and the optional AI endpoint. `npm ci` installs the Tailwind build tools. The server has no runtime package dependencies and needs no API key for local academic features. Always use the supplied server when a private `.env` file is present: it serves only the frontend assets.
+3. Open `http://127.0.0.1:4173/` in a browser. Use the supplied server for the frontend, catalog refresh, and optional Gemini integration. The checked-in stylesheet and catalog are ready to use at startup.
 
-After changing Tailwind classes, rebuild the checked-in stylesheet and run the test suite:
-
-```sh
-npm run build:css
-npm test
-```
-
-## Optional Gemini setup
-
-Keep an existing `.env` file at the repository root and restart `npm start` after pulling changes. The server and developer diagnostic read `GEMINI_API_KEY` and optionally `GEMINI_MODEL` from the same environment. Git ignores `.env` and the server serves only public assets. The default model is `gemini-4-hydrogen`. Google lists it on the free and paid tiers. Keep billing disabled for free-tier use and check model availability in your region. [Google model reference](https://github.com/google-gemini/cookbook/blob/66a685fc048fa7a5eeb088def54ca59bd3146823/README.md) · [API key setup](https://aistudio.google.com/docs/api-key) · [Pricing](https://aistudio.google.com/docs/pricing)
-
-To verify the existing key and model from the project root, run:
-
-```sh
-npm run test:gemini
-```
-
-The command sends a small real Gemini request and reports the model, HTTP status when available, a sanitized diagnostic, and whether the provider returned text. It exits unsuccessfully when the probe fails or the key is unavailable. Use the reported cause to check the configured model, API access, quota, or network. [Gemini troubleshooting](https://aistudio.google.com/docs/troubleshooting)
-
-The local ChatBot understands Hebrew and Arabic requests about semesters, prerequisites, required courses, and credit targets. It uses the semester named in the current message first, then the active topic’s semester, then the profile or manually selected semester. It asks for a semester when those sources are empty. A credit limit continues across semester follow-ups in the active topic. Recommendations are built from the relevant yearbook, student program, and local progress. Keep personal information out of your questions. Chat history stays in the temporary browser session.
-
-Opt in from the ChatBot to let Gemini interpret the current question and explain matching catalog records. It receives the current question, limited academic context such as the previous semester or course codes, and public catalog data. The app removes known account identifiers and common contact or credential patterns. Full transcripts, account objects, and private progress records stay local. The server restricts Gemini to structured intents and validates referenced course codes. The local engine applies the final academic and eligibility checks. Google may use unpaid-tier submissions and responses to improve products, subject to its regional terms. [Gemini API terms](https://ai.google.dev/gemini-api/terms)
-
-The Node server requires HTTPS access to `generativelanguage.googleapis.com` for AI. The route is for local use and accepts only loopback host names. The connection indicator distinguishes an unconfigured key, configuration awaiting a verified request, a recently successful provider request, and an unavailable provider. The status check itself stays on the local server. Both roles use the same endpoints. A signed-in administrator can select a department and semester in ChatBot and open Gemini diagnostics to see the configured model, the last verified connection in this server session, and a sanitized failure code. Intent and explanation requests share a limit of six outbound requests per minute and two in flight. Each call has a bounded output limit and a provider timeout. Explanations include at most six public course records. After a quota response it pauses provider calls for 60 seconds. The application never enables billing or switches providers automatically. If the key, backend, provider, or usable result is unavailable, the rules and cached catalog remain available. Free-tier quotas and regional availability can change.
-
-The Node server accepts separate explanation and interpretation adapters through `createApplication({ provider, interpreter })`. The explanation adapter receives `{ language, intent, records }` and returns `{ answer, courseCodes }`. The interpretation adapter receives a redacted question, bounded academic context, and canonical candidate courses, and returns a structured academic intent. The Google API adapters are in `backend/gemini.mjs`.
-
-## Demonstration accounts
+### Demonstration accounts
 
 | Role | Username | Password |
 | --- | --- | --- |
 | Administrator | `admin` | `SWBotAdmin123!` |
 | Student | `student` | `Student123!` |
 
-Use the same sign-in form for both accounts. To try registration, create a student account with a unique username and then sign in without refreshing. Usernames are compared after normalization. The administrator username is reserved. Academic year and semester options are demonstration selections, and registration does not fetch a department’s official study plan.
+Both roles use the same sign-in form. To try student registration, create a distinct username with fictitious details and sign in without reloading. The administrator username is reserved.
 
-Credentials, authentication, and route guards are implemented entirely in JavaScript for this demo. Anyone with browser developer tools can inspect the hardcoded demo credentials and bypass frontend authorization. Use fictitious registration details. Production use requires server-side authentication and authorization.
+## Student features
 
-Registration, active sessions, selected courses, grades, academic progress, and chat transcripts are stored in memory. Signing out removes access to an account’s private state. Signing back in before a reload restores it. Refreshing clears temporary registrations and private state. Legacy cached identities and private data had no reliable account binding, so the migration discards them and keeps the public cache fields. Student passwords never go into browser storage.
+- **Courses and profile.** Browse the catalog by program, curriculum year, semester, and course type. Search by course code, localized name, or known lecturer, and view available requirements, credits, hours, and sources. The profile records progress, preferred credits, and interests separately from practice grades and timetable selections.
+- **ChatBot and recommendations.** Ask follow-up questions about academic topics, courses, prerequisites, and credit limits. The chatbot uses the semester named in the current question, then the active topic's semester, then the profile or administrator-selected semester. It asks for clarification when needed. A credit limit carries into follow-up requests. Recommendation cards identify catalog sources and flag missing requirements or uncertain eligibility. The administrator can select a department and semester in ChatBot without a student profile.
+- **Grades and timetable.** Add courses independently to each view. Grades shows a credit-weighted estimate and excludes entries without a grade or a valid credit value. Zero is a valid grade. Timetable checks overlapping meetings, supports manual entries, and opens a print view for PDF export.
+- **Resources and feedback.** View published FAQs and academic form links. Department and publication status determine which announcements appear. Students can mark answers helpful or unhelpful, add an optional comment, and submit a one- to five-star topic rating.
 
-## Administration portal
+## Administration
 
-Sign in with the demo administrator account to open the overview. The dedicated navigation opens eight views:
-
-| Page | Tools |
+| View | Workflow |
 | --- | --- |
-| Overview | Actual activity and published-content counts, response and satisfaction charts, partial catalog coverage, and the last recorded yearbook retrieval. |
-| Announcements | Add, edit, publish, unpublish, search, filter, and delete individual records. Target all departments or one department and set publication and expiry dates. Students see only active announcements for their department, including on Home. |
-| FAQ management | Add, edit, publish, unpublish, filter, and delete individual entries. New records append to the existing list. Resources and the ChatBot read the published collection. |
-| Forms management | Manage categories, departments, Hebrew and Arabic display text, safe HTTPS links, and publication. Form files are hosted separately. This app stores links and metadata. |
-| Academic data | See current yearbook coverage, source and retrieval date per program. Filter records by program, semester, year, or verification status. Refresh one or all programs from the portal when configured. |
-| Student feedback | Filter actual answer reactions and topic ratings by date, department, topic, rating, and response mode. |
-| Analytics | View eight SVG charts with exact values, localized filters, and PNG downloads. |
-| Reports export | Download eight UTF-8 CSV reports for usage, feedback, ratings, topics, department activity, announcements, FAQ, and catalog summaries. Print or save a branded graphical usage report as PDF. |
+| Overview | Review activity, feedback, publications, and catalog coverage. |
+| Announcements | Draft, target, schedule, publish, edit, and remove announcements. |
+| FAQ and Forms | Manage localized content and publication status. Forms store validated HTTPS links. The chatbot and Academic Resources use the same published FAQ collection. |
+| Academic data | Inspect yearbooks, course records, verification status, and retrieval dates. Refresh one or all supported programs when configured. |
+| Student feedback | Review submitted reactions, ratings, and comments. Filter by date, department, topic, and response source. |
+| Analytics | Explore eight SVG charts covering activity over time, topics, ratings, reactions, reply sources, department activity, catalog coverage, and topics needing attention. Open exact values or download a populated chart as PNG. |
+| Reports | Export eight UTF-8 CSV reports for activity, feedback, ratings, topics, department activity, announcements, FAQs, and catalog coverage. Print or save a graphical usage report as PDF. |
 
-Hebrew and Arabic have dedicated announcement fields. When a translation is missing, the student view labels the original text. The built-in samples and administrator-authored content carry their own provenance. They do not become official yearbook data when published.
+Analytics uses anonymous question counts and submitted feedback from this browser. Date and department filters apply to historical aggregates. Topic and response-source combinations apply to completed questions recorded with both fields. Feedback type filters ratings and reactions. The current catalog coverage is independent of the reporting period.
 
-Management content, language, submitted feedback and anonymous activity totals are stored in LocalStorage for the current browser profile and origin. Reloading restores published content and activity, including a deliberately empty collection. Another browser, profile, hostname, or port has independent storage. Clearing site data removes these records. Private transcripts and account details remain temporary, while feedback comments are visible to the demo administrator. Use fictitious data and keep personal information out of comments.
+## Configure Gemini (optional)
 
-### Analytics and exports
+The ChatBot works with the local catalog and academic rules by default. To enable Gemini:
 
-| Chart | Recorded data |
-| --- | --- |
-| Chat activity over time | Anonymous question and conversation-start counts by day and department. Longer ranges group counts by week starting Monday. |
-| Popular academic topics | The academic topic assigned to each completed question. |
-| Student rating distribution | Submitted topic ratings from one to five stars. The average uses these ratings. |
-| Answer feedback | Submitted helpful and unhelpful reactions. The positive percentage uses the total submitted answer reactions. |
-| Reply sources | Completed replies classified as successful Gemini, local academic, or rule-based. Recorded unanswered requests and unsuccessful AI attempts are separate signals and can overlap with reply sources. |
-| Activity by department | Recorded questions and conversation starts for the user's program, with an unknown category when present. |
-| Catalog coverage | The current yearbook cache and its per-record verification. The charts identify partial coverage, and exact values include registration availability when known. |
-| Topics needing attention | Recorded unanswered requests, negative answer feedback, and one- or two-star topic ratings. Older unanswered counts without a recorded topic appear under Topic untracked. |
+1. Keep an existing `.env` file. For a new setup, create `.env` at the project root using `.env.example` as the template.
+2. Set `GEMINI_API_KEY` to a Google AI Studio key. Set `GEMINI_MODEL` only to override the default, `gemini-4-hydrogen`.
+3. Restart `npm start`. In ChatBot, enable Gemini assistance. The server needs outbound HTTPS access to `generativelanguage.googleapis.com`.
 
-Use the seven-day or 30-day presets, all available activity, or a custom range. Department filters apply to activity and current catalog coverage. Topic and reply-source filters use completed questions recorded with both details. Older aggregates remain available by date and department. Feedback type applies to rating and reaction data. The portal retains anonymous counts and submitted feedback, so the charts use recurring topic counts and feedback signals for follow-up. Conversation text stays temporary.
+The key stays on the server. With consent, Gemini can interpret the current question and explain matching public catalog records using limited academic context. The local engine validates course references and applies eligibility and semester rules. If the provider is unavailable, the local response remains available. The administrator's diagnostics show the configured model, the last verified provider response in the server session, and a sanitized failure reason. Availability and quota depend on the Google project and region. [Google AI Studio](https://aistudio.google.com/app/apikey) · [Gemini troubleshooting](https://ai.google.dev/gemini-api/docs/troubleshooting)
 
-Select **View exact values** for the underlying chart counts, or **Download PNG** to save an individual populated chart. In **Reports**, choose a CSV type and filters. For a graphical usage PDF, optionally use **Use Analytics filters**, then select **Print or save as PDF** and choose a PDF destination in the browser print dialog. The printed report includes the date, period, filters, summary values, and charts.
+## Academic data sources
 
-### Refresh from the portal
+The app includes a partial cache of Braude's public 2026–2027 yearbooks. A course code can have distinct records by program and year. The cached source material dates to November 5, 2026. The Software Engineering catalog also retains 73 electives whose individual retrieval dates were not recorded.
 
-The latest validated catalog is available immediately after startup. To enable refresh from the browser, set `SWBOT_CATALOG_ADMIN_PASSWORD` in the existing ignored `.env` file and restart `npm start`. Use a separate, randomly generated password of 24–128 characters drawn from letters, digits, underscore, and hyphen. Keep the existing Gemini settings. The older `SWBOT_CATALOG_REFRESH_TOKEN` remains supported for local bearer-authenticated clients.
-
-Sign in and open **Administration → Academic data**. Select a program or all supported programs, choose **Refresh course catalog**, and confirm using the catalog administrator password. The server checks the password, loopback connection, same origin, and selected program. It runs the existing importer against the official Braude site and checks the new catalog before replacing the saved data. When refreshing all programs, every program must pass validation before the catalog is replaced. After a successful update, the portal and student features use the updated snapshot. A failed retrieval or validation leaves the previous yearbook available. Browser refresh uses the local Node server and requires its outbound HTTPS access to `w3.braude.ac.il`.
-
-## Localization
-
-Hebrew is the default. Hebrew and Arabic use right-to-left layout, and English uses left-to-right layout. The language selector is available on every screen and stores the preference in the browser. Language changes keep the current route, session, and live application state.
-
-`js/Localization/translation-service.js` exposes `SWBOT.i18n.t(key, params)`, `lang()`, `setLang(language)`, `date(value)`, `number(value, options)`, `searchText(value)`, and `courseName(course, language?)`. Templates are resolved at render time. Add a key to the applicable file in `js/Localization/` as an array of Hebrew, Arabic, and English strings, in that order. Parameters use `{name}` syntax. Pass translated strings through the existing HTML escaping utility when inserting them into markup.
-
-`course-names.js` maps stable catalog course codes to Arabic and English display names. Add a translation under the original code when introducing a course. The generated `catalog-data.js` stays the source for the Hebrew name and academic fields. The localized course names are application translations. Descriptions are included only when verified. The three-program importer lives in `scripts/fetch-academic-courses.mjs`.
-
-Built-in FAQ entries, forms, and announcements are demo content with translated versions. Announcements authored or edited in the app are shown as written. Simulated schedule groups and meeting times must be checked against the college before use.
-
-## Academic catalog and refresh
-
-The catalog is a checked-in cache of Braude’s public 2026–2027 yearbook. Each stable course code has one shared entry and distinct curriculum records for each program and year in which it appears. The existing program IDs are preserved. Braude lists these as separate program routes under its Software Engineering department.
-
-| Program | Official yearbook | Cached program records |
+| Program | Official source | Cached program records |
 | --- | --- | ---: |
-| Software Engineering | [Yearbook](https://w3.braude.ac.il/shnaton-26-27/bsc/software/) | 117 |
-| Computer Science | [Yearbook](https://w3.braude.ac.il/shnaton-26-27/bsc/computer-science/) | 26 |
-| Information Systems | [Yearbook](https://w3.braude.ac.il/shnaton-26-27/bsc/sys) | 45 |
+| Software Engineering | [Public yearbook](https://w3.braude.ac.il/shnaton-26-27/bsc/software/) | 117 |
+| Computer Science | [Public yearbook](https://w3.braude.ac.il/shnaton-26-27/bsc/computer-science/) | 26 |
+| Information Systems | [Public yearbook](https://w3.braude.ac.il/shnaton-26-27/bsc/sys) | 45 |
 
-The cached official table evidence dates to November 5, 2026. The Software Engineering total includes 73 electives preserved from Agent 1’s yearbook-derived catalog; their individual retrieval dates were not recorded. Coverage is partial for each program. Course descriptions, lecturer assignments, live groups, and current offering status have gaps. Credits, recommended semesters, hours, requirements, and course type are shown when available. Unresolved parsed prerequisites and corequisites stay unknown even when the original yearbook gives free-text conditions. Arabic and English display names are application translations. Simulated study groups stay labeled as demonstrations, and manually entered meetings are labeled as manual.
+The public timetable snapshot includes 35 read-only historical sections for five Software Engineering courses. These are visible for reference and excluded from group selection. Arabic and English course names are application translations. [Braude public timetable](https://info.braude.ac.il/yedion/fireflyweb.aspx?prgname=Enter_Search)
 
-Inspect a refresh by program. Add `--apply` only after reviewing the results and the official yearbook:
+To enable refresh from **Administration → Academic data**, set `SWBOT_CATALOG_ADMIN_PASSWORD` in the ignored `.env` and restart. Use a separate randomly generated password with 24–128 letters, digits, underscores, or hyphens. Select a program, choose **Refresh course catalog**, and confirm the password. The server validates the origin, password, and new records before replacing the catalog. A failed request keeps the last valid cache. The optional `SWBOT_CATALOG_REFRESH_TOKEN` remains supported for existing local bearer-authenticated clients.
+
+Developers can validate the public source from the project root. Use a program ID shown below or `all`. Add `--apply` to write validated data after inspecting the source.
 
 ```sh
 node --use-env-proxy --use-system-ca scripts/fetch-academic-courses.mjs softwareEngineering
@@ -127,22 +78,54 @@ node --use-env-proxy --use-system-ca scripts/fetch-academic-courses.mjs computer
 node --use-env-proxy --use-system-ca scripts/fetch-academic-courses.mjs informationSystems
 ```
 
-The script honors robots rules, checks the expected semester sections and table fields, and writes the updated cache atomically. A failed or incomplete retrieval keeps the last valid snapshot. Review the Git diff after applying a refresh and add localized names for new course codes. The yearbook shown by the app is the last cached snapshot, which may lag behind registration updates. To add another program, verify its official public yearbook and data structure, add its ID and scope in the catalog and shared authentication study options, and add localized UI names.
+## Technology and architecture
 
-## Academic workflows and feedback
+The frontend uses HTML, CSS, vanilla JavaScript, and native SVG charts. Tailwind CSS is a build dependency. The Node.js server serves frontend assets and handles Gemini and official catalog refresh requests. LocalStorage holds public management records, anonymous activity, and language preference. Account and academic session state stays in memory.
 
-- **Courses** filters by program, curriculum year, semester, and type. Search recognizes official codes, localized course names, and known lecturer names. Course details expose the available fields and source.
-- **Grades** uses its own course list and displays credits included in the estimate. Empty grades and invalid or unavailable credits are excluded. Zero and failed grades are valid. The estimate uses credit-weighted arithmetic. Institutional rules for repeats or exemptions can differ.
-- **Timetable** uses a separate list. Adding a course leaves it pending until a group or manual meeting is selected. The weekly grid checks overlaps across all selected meetings and keeps adjacent slots compatible. Export opens the localized print view for saving as PDF. Both selections are per-account and temporary. Agent 1 stored selections and grades in memory, so there is no account-owned history to migrate across a page reload. The existing browser-cache migration discards unowned pre-Agent-1 private values.
-- **Profile and recommendations** track passed, failed, and completed-without-result status separately from planning and grade practice. Set a curriculum year, desired credits, and interests in the profile. Chat can rank catalog courses by program, semester, missing requirements, declared results, and planned workload. It flags known missing requirements and unresolved eligibility. A suggested course has a source and explicit actions for opening details or adding it to either list. A place in the yearbook does not verify a current offering.
-- **Feedback** preserves answer-level thumbs and optional comments. Finish a topic to skip or add one optional rating from 1 to 5 while continuing the conversation. Administration shows actual feedback collected in this browser profile and origin, with rating counts, averages, distributions, topics, response modes, and comments in CSV reports.
+The approved feature-based architecture keeps views and rules in the feature that owns them. Shared modules handle events, controls, localization, data access, and session state. Feature-to-feature actions use existing interfaces, such as the Grades and Schedule actions on recommendation cards.
 
-Feature modules continue to own their views and rules. `DataAccess` shares the catalog, session cache, and AI request. `UserManagement` exposes academic progress through the existing session. A recommendation view reads structured results and calls the existing Grades and Schedule interfaces when the user selects an action. Central localization supplies all application-generated labels.
+```text
+SW-BOT/
+├── assets/                   Local logo and favicon
+├── backend/                  Node server, Gemini, and catalog refresh
+├── js/
+│   ├── AcademicResources/    FAQs and academic forms
+│   ├── Administration/      Portal, dashboard, analytics, and export
+│   ├── Announcements/        Bulletin and publishing workflows
+│   ├── ChatBot/              Conversation, recommendation cards, and feedback
+│   ├── Courses/              Catalog views, search, and recommendation rules
+│   ├── DataAccess/           Catalog cache, API client, and repositories
+│   ├── Grades/               Grade entry and weighted average
+│   ├── Home/                 Academic overview
+│   ├── Localization/         Messages, language selection, and translations
+│   ├── Schedule/             Timetable, groups, and PDF print view
+│   ├── UserManagement/       Login, registration, profile, and progress
+│   ├── core/                 Shared events and UI controls
+│   └── app.js                Application routing
+├── scripts/                  Catalog importer and Gemini diagnostic
+├── styles/                   Shared blue theme, feature CSS, and compiled CSS
+├── test/                     Automated tests
+├── .env.example              Optional local configuration template
+├── .gitignore
+├── index.html
+├── package.json
+├── package-lock.json
+└── README.md
+```
 
-## Agent 1 handoff reference
+## Test and rebuild
 
-The Agent 2 branch was created from the completed `feature/v2-localization-authentication` branch. The department identifiers are `softwareEngineering`, `computerScience`, and `informationSystems`. `SWBOT.user.Auth.currentUser()` exposes the signed-in profile without credentials. Student profiles contain `role`, `username`, `name`, `studentId`, `department`, `year`, and `semester`. `Auth.studyOptions(department)` is the shared source for the registration and profile selections.
+```sh
+npm test
+npm run build:css
+```
 
-`SWBOT.api.courses()`, `course(code)`, and `groups(code)` expose catalog and group data. The catalog keeps original V2 course codes where they match the official yearbook. Meetings carry a stable `typeId` for translation. The Agent 1 baseline shared `picks` and `grades`. The current `SWBOT.cache.get()` and `update(callback)` expose the active account’s separate `gradeCourses`, `scheduleCourses`, and `chat`. Chat history preserves the text originally entered by the user and the structured data needed to render generated replies in the selected language. History items are `{ role: 'user', text }`, `{ role: 'bot', text, feedback }` for externally generated text, or `{ role: 'bot', reply, feedback }` for localized rule-based replies. A structured `reply` contains a translation `key` and may include `params`, `courseCode`, `average`, or a `sample` flag.
+The automated suite covers localization, authentication, separate grade and timetable state, recommendations and context, catalog import and refresh, AI fallback, management records, feedback, and exports. Rebuild the checked-in stylesheet after changing Tailwind classes or `styles/tailwind.css`.
 
-Authentication and profile handling stay in `UserManagement`, localization in `Localization`, and cache and catalog access in `DataAccess`. The feature modules use those interfaces and retain their own calculations, rendering, and workflows. This keeps closely related operations together and limits the dependencies across feature directories.
+For a real provider check with your local setup, run `npm run test:gemini`. It reports the configured model, any HTTP status, and a sanitized result. Automated tests use controlled responses. The submission environment had no Gemini key and could not reach the live Braude source.
+
+## Known limitations
+
+- Authentication is for academic demonstration. The frontend contains public demonstration credentials. Shared deployment would require server-side authentication and authorization.
+- Reloading clears temporary student accounts, grades, timetable selections, progress, and transcripts. Feedback, admin-managed content, and analytics are specific to the current browser profile and origin.
+- The yearbook cache may lag current enrollment. Coverage, prerequisites, descriptions, instructor assignments, and availability can be incomplete. Demonstration and manual timetable groups carry their own labels. The weighted average is an estimate and institutional rules for repeats or exemptions may differ.
