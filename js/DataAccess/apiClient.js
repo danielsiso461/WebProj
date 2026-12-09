@@ -1,0 +1,89 @@
+window.SWBOT = window.SWBOT || {};
+
+// Course catalog and lecturers come from scripts/fetch-software-courses.mjs. Announcements, FAQ and forms are fake.
+// Group times are generated deterministically per course.
+(function () {
+  const DAYS = ['ראשון', 'שני', 'שלישי', 'רביעי', 'חמישי'];
+  const NO_LECTURER = 'טרם פורסם';
+
+  const ANNOUNCEMENTS = [
+    { id: 'a1', title: 'נפתחה הרשמה לקורסי סמסטר א׳', category: 'הרשמה', date: '2026-08-20', body: 'ההרשמה לקורסים תתבצע דרך מערכת המידע של המכללה. מומלץ לתכנן את מערכת השעות מראש.' },
+    { id: 'a2', title: 'שינוי מועד הבחינה במבוא למדעי המחשב', category: 'מבחנים', date: '2026-08-25', body: 'מועד הבחינה הוזז לשבוע הבא בשעה 09:00. פרטים נוספים יופיעו באתר הקורס.' },
+    { id: 'a3', title: 'סדנת הכנה לפרויקט המסכם', category: 'אקדמי', date: '2026-09-02', body: 'סדנה פתוחה לסטודנטים בשנה השלישית. נושאים: בחירת נושא, הגשת הצעה ולוחות זמנים.' },
+    { id: 'a4', title: 'ערב קריירה להנדסת תוכנה', category: 'קריירה', date: '2026-09-10', body: 'חברות הייטק יציגו הזדמנויות התמחות ועבודה לבוגרי התוכנית.' },
+  ];
+
+  const FAQ = [
+    { q: 'מתי מועד ההרשמה לקורסים?', a: 'ההרשמה לקורסים של הסמסטר הבא נפתחת לפי לוח השנה האקדמי, בדרך כלל כחודש לפני תחילת הסמסטר.' },
+    { q: 'כמה נקודות זכות צריך לסיים את התואר?', a: 'לתואר בהנדסת תוכנה נדרשות כמות נקודות הזכות המפורטת בשנתון. בדוק את הדרישות המעודכנות במזכירות.' },
+    { q: 'מה ההבדל בין קורס חובה לקורס בחירה?', a: 'קורסי חובה נדרשים לכל הסטודנטים בתוכנית. קורסי בחירה נבחרים לפי העדפה, בתנאי שמתקיימים הקדמים.' },
+    { q: 'איך מחשבים את הממוצע המשוקלל?', a: 'הממוצע המשוקלל הוא סכום הציון כפול נקודות הזכות של כל קורס, חלקי סך נקודות הזכות.' },
+    { q: 'איפה מוגשים בקשות לדחיית מבחן?', a: 'בקשות לדחיית מבחן מוגשות בטופס הייעודי במזכירות התוכנית, בתוך שבוע ממועד המבחן.' },
+  ];
+
+  const FORMS = [
+    { title: 'טופס בקשה לדחיית מבחן', desc: 'לבקשת מועד מבחן חלופי מסיבות מוצדקות.' },
+    { title: 'טופס שינוי מסלול לימודים', desc: 'למעבר בין מסלולים או תוכניות לימודים.' },
+    { title: 'טופס אישור לימודים', desc: 'אישור סטטוס לימודים לצורך מלגה או עבודה.' },
+    { title: 'טופס ביטול קורס', desc: 'ביטול הרשמה לקורס בתוך המועד שנקבע.' },
+  ];
+
+  function seeded(seed) {
+    let s = seed >>> 0 || 1;
+    return (n) => {
+      s = (Math.imul(s, 1664525) + 1013904223) >>> 0;
+      return s % n;
+    };
+  }
+
+  function hashCode(str) {
+    let h = 7;
+    for (const ch of str) h = (Math.imul(h, 31) + ch.charCodeAt(0)) >>> 0;
+    return h;
+  }
+
+  function makeGroups(course) {
+    const rnd = seeded(hashCode(course.code));
+    const slots = [
+      ['lecture', 'הרצאה', course.lecture],
+      ['tutorial', 'תרגול', course.tutorial],
+      ['lab', 'מעבדה', course.lab],
+    ].filter((s) => s[2] > 0);
+    const count = slots.length === 0 ? 1 : rnd(2) + 1;
+    const groups = [];
+    for (let i = 0; i < count; i++) {
+      const base = rnd(5);
+      const meetings = slots.map(([key, label, hours], k) => {
+        const len = Math.min(hours, key === 'lecture' ? 3 : 2);
+        const start = 8 + rnd(13 - len);
+        return { type: label, day: (base + k * 2) % 5, start, end: start + len };
+      });
+      const lecturer = course.lecturers.length ? course.lecturers[i % course.lecturers.length] : NO_LECTURER;
+      groups.push({ id: String(i + 1), lecturer, meetings });
+    }
+    return groups;
+  }
+
+  SWBOT.api = {
+    DAYS,
+    courses() {
+      return SWBOT.CATALOG;
+    },
+    course(code) {
+      return SWBOT.CATALOG.find((c) => c.code === code) || null;
+    },
+    groups(code) {
+      const course = SWBOT.api.course(code);
+      return course ? makeGroups(course) : [];
+    },
+    announcements() {
+      return ANNOUNCEMENTS;
+    },
+    faq() {
+      return FAQ;
+    },
+    forms() {
+      return FORMS;
+    },
+  };
+})();
