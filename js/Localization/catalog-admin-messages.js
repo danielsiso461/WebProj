@@ -1,0 +1,33 @@
+window.SWBOT = window.SWBOT || {};
+SWBOT.messages = SWBOT.messages || {};
+
+Object.assign(SWBOT.messages, {
+  'catalogAdmin.refreshTitle': ['עדכון קטלוג בראודה', 'تحديث دليل براودة', 'Refresh Braude catalog'],
+  'catalogAdmin.refreshProgram': ['תכנית לעדכון', 'البرنامج المراد تحديثه', 'Program to refresh'],
+  'catalogAdmin.checking': ['בודק אם העדכון זמין…', 'يجري التحقق من إمكانية التحديث…', 'Checking refresh availability…'],
+  'catalogAdmin.refresh': ['עדכון מהמקור הרשמי', 'التحديث من المصدر الرسمي', 'Refresh from official source'],
+  'catalogAdmin.loading': ['הנתונים נשלפים ונבדקים…', 'يجري استرجاع البيانات والتحقق منها…', 'Retrieving and validating records…'],
+  'catalogAdmin.done': ['עודכנו {count} רשומות · {date}', 'حُدّثت {count} سجلات · {date}', 'Updated {count} records · {date}'],
+  'catalogAdmin.credential': ['אסימון העדכון', 'رمز التحديث', 'Refresh token'],
+  'catalogAdmin.badToken': ['אסימון העדכון נדחה.', 'رُفض رمز التحديث.', 'The refresh token was rejected.'],
+  'catalogAdmin.busy': ['עדכון מתבצע כעת או הסתיים לאחרונה. נסו שוב בעוד כחצי דקה.', 'التحديث جارٍ أو اكتمل للتو. أعد المحاولة بعد نحو نصف دقيقة.', 'A refresh is running or recently finished. Try again in about 30 seconds.'],
+  'catalogAdmin.failed': ['המקור לא נגיש או שהנתונים לא עברו אימות. הקטלוג הקיים נשמר.', 'يتعذر الوصول إلى المصدر أو لم تجتز البيانات التحقق. احتُفظ بالدليل الحالي.', 'The source could not be reached or the data failed validation. The existing catalog was kept.'],
+  'catalogAdmin.unavailable': ['עדכון מהדפדפן זמין רק בשרת המקומי כשהוגדר SWBOT_CATALOG_REFRESH_TOKEN. אפשר לעדכן את התכנית הנבחרת גם מהמסוף המקומי באמצעות הפקודה הבאה.', 'يتاح التحديث من المتصفح على الخادم المحلي بعد ضبط SWBOT_CATALOG_REFRESH_TOKEN. ويمكن تحديث البرنامج المحدد من الطرفية المحلية بالأمر التالي.', 'Browser refresh requires the local server and SWBOT_CATALOG_REFRESH_TOKEN. You can also refresh the selected program with this local terminal command.'],
+  'catalogAdmin.lastRetrieval': ['אחזור מוצלח אחרון לפי תכנית', 'آخر استرجاع ناجح حسب البرنامج', 'Last successful retrieval by program'],
+  'catalogAdmin.verification': ['מצב אימות', 'حالة التحقق', 'Verification status'],
+  'catalogAdmin.allVerifications': ['כל מצבי האימות', 'جميع حالات التحقق', 'All verification statuses'],
+  'catalogAdmin.status.verified-official': ['מקור רשמי מאומת', 'مصدر رسمي متحقق منه', 'Verified official source'],
+  'catalogAdmin.status.cached-official': ['עותק מקומי ממקור רשמי', 'نسخة محلية من مصدر رسمي', 'Cached official source'],
+  'catalogAdmin.status.supplemental': ['מידע משלים של מנהל', 'بيانات تكميلية من المشرف', 'Administrator supplement'],
+  'catalogAdmin.status.demonstration': ['נתוני הדגמה', 'بيانات توضيحية', 'Demonstration data'],
+  'catalogAdmin.status.unverified': ['מידע לא מאומת', 'بيانات غير مُتحقَّق منها', 'Unverified data'],
+  'catalogAdmin.records': ['רשומות בשנתונים', 'سجلات الأدلة الدراسية', 'Curriculum records'],
+  'catalogAdmin.range': ['מוצגות רשומות {first}–{last} מתוך {total}', 'عرض السجلات {first}–{last} من {total}', 'Showing records {first}–{last} of {total}'],
+  'catalogAdmin.previous': ['הקודם', 'السابق', 'Previous'],
+  'catalogAdmin.next': ['הבא', 'التالي', 'Next'],
+  'catalogAdmin.fields': ['מידע זמין וחסר', 'البيانات المتاحة والناقصة', 'Available and missing fields'],
+  'catalogAdmin.description': ['תיאור הקורס', 'وصف المساق', 'Course description'],
+  'catalogAdmin.originalName': ['שם הקורס במקור', 'اسم المساق في المصدر', 'Original course name'],
+  'catalogAdmin.translation': ['תרגום מטעם היישום', 'ترجمة من إعداد التطبيق', 'Application translation'],
+  'catalogAdmin.currentGroups': ['קבוצות פעילות', 'المجموعات النشطة', 'Current groups'],
+});

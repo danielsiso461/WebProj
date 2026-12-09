@@ -1,20 +1,12 @@
 {
-  "name": "braude-academic-assistant",
-  "version": "0.1.0",
+  "name": "sw-bot",
   "private": true,
-  "type": "module",
   "scripts": {
-    "start": "node server.js",
-    "test": "node --test",
-    "check": "node --check server.js && node --check public/app.js && node --check public/core.js && node --check public/knowledge.js && node --check public/programs.js && node --check public/planning.js && node --check lib/live-search.js",
-    "test:browser": "node scripts/browser-smoke.js",
-    "sources:refresh": "python3 scripts/refresh-sources.py",
-    "programs:discover": "python3 scripts/discover-programs.py",
-    "report": "node scripts/report-sources.js",
-    "semester:check": "node scripts/semester-check.js",
-    "test:python": "python3 -m unittest discover -s test -p '*_test.py'"
+    "start": "node --use-env-proxy --use-system-ca --env-file-if-exists=.env backend/server.mjs",
+    "build:css": "tailwindcss -i styles/tailwind.css -o styles/swbot.css --content './index.html,./js/**/*.js' --minify",
+    "test": "node --test"
   },
-  "engines": {
-    "node": ">=22"
+  "devDependencies": {
+    "tailwindcss": "3.4.19"
   }
 }
