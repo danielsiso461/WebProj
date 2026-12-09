@@ -85,7 +85,13 @@ window.SWBOT = window.SWBOT || {};
           const { courseAction: kind, code, department, academicYear } = button.dataset;
           const { gradeCourses, scheduleCourses } = SWBOT.cache.get();
           const on = !Object.hasOwn(kind === 'grades' ? gradeCourses : scheduleCourses, code);
+          const hadFocus = button === document.activeElement;
           selectCourse(kind, code, on, { department, academicYear });
+          if (hadFocus && root.id && !button.isConnected) {
+            const updatedRoot = document.getElementById(root.id);
+            const selector = `[data-course-action="${kind}"][data-code="${CSS.escape(code)}"]`;
+            updatedRoot?.querySelector(selector)?.focus({ preventScroll: true });
+          }
         };
       });
     },

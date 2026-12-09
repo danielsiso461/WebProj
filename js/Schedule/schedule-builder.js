@@ -93,18 +93,19 @@ window.SWBOT = window.SWBOT || {};
           </div>
           <div class="schedule-grid-body" style="height:${height}px">
             <div class="schedule-hour-axis">${hourLabels}</div>
-            ${days.map((day) => `<div class="schedule-grid-day" aria-label="${esc(dayName(day))}">
+            ${days.map((day) => `<div class="schedule-grid-day" role="group" aria-label="${esc(dayName(day))}">
               ${dayLanes(meetings.filter((meeting) => meeting.day === day)).flatMap(({ entries, width }) => entries.map(({ meeting, lane }) => {
                 const top = (meeting.start - first) * HOUR_PX + 2;
                 const blockHeight = Math.max(12, (meeting.end - meeting.start) * HOUR_PX - 4);
                 const name = esc(courseName(meeting));
                 const type = esc(typeName(meeting));
                 const time = timeRange(meeting);
+                const group = esc(meetingLabel(meeting));
                 const conflict = conflictSet.has(meeting) ? esc(t('schedule.conflictLabel')) : '';
-                const label = [name, time, type, esc(meetingLabel(meeting)), conflict].filter(Boolean).join(' · ');
+                const label = [name, time, type, group, conflict].filter(Boolean).join(' · ');
                 return `<details class="${sessionClass(meeting, conflictSet, colors)}"
                     style="top:${top}px;--session-height:${blockHeight}px;inset-inline-start:calc(${lane * 100 / width}% + 2px);width:calc(${100 / width}% - 4px)">
-                  <summary title="${label}">
+                  <summary aria-label="${label}" title="${label}">
                     <span class="schedule-grid-session-name">
                       ${conflict ? '<span class="schedule-conflict-mark" aria-hidden="true">!</span>' : ''}
                       <strong><bdi>${name}</bdi></strong>
@@ -114,7 +115,7 @@ window.SWBOT = window.SWBOT || {};
                   </summary>
                   <div class="schedule-grid-session-details">
                     <p class="schedule-session-name"><bdi>${name}</bdi></p>
-                    <p>${type} · ${esc(meetingLabel(meeting))}</p>
+                    <p>${type} · ${group}</p>
                     ${conflict ? `<p class="schedule-conflict-label">${conflict}</p>` : ''}
                   </div>
                 </details>`;
