@@ -2,7 +2,26 @@
 
 The implementation starts from the completed Agent 2 commit `f73f351c322d231ede052a478d7794150318fd92` on `feature/v2-academic-ai`. The redesign branch is `feature/v2-ui-ux-redesign`.
 
-## Visual system
+## Follow-up refinement
+
+The previous redesign tip was `4b3f56c252a6ee94f84f8633d6e5aa520df7f1d6`. The branch fast-forwarded through Agent 2’s administration update `d218eb4bcf3bb24137b25a0d63f7be80b033efd6` to the combined baseline `429b82edc39ab4a79f78bcf7460c001af4206b0f`, which also preserves feedback when browser storage fails.
+
+The shared Tailwind source defines the new color tokens for feature styles. The administration pages use the same blue controls, headings, and focus treatments as the student interface. The schedule retains distinct colors for events and a separate conflict treatment.
+
+| Use | Color |
+| --- | --- |
+| Primary action and hover | `#2563EB`, `#1D4ED8` |
+| Navigation and selected surfaces | `#EAF4FF`, `#DBEAFE` |
+| Page and content surfaces | `#F4F8FC`, `#FFFFFF` |
+| Text, headings, secondary text | `#1E3A5F`, `#1E40AF`, `#53677F` |
+| Sky and turquoise accents | `#38BDF8`, `#14B8A6` |
+| Dividers and control outlines | `#D3E4F4`, `#738CAB` |
+
+The original [SW-BOT mark](../assets/sw-bot-logo.svg) combines an open book and a conversation bubble. Sign-in, registration, the navigation header, and the browser favicon all use the same local asset. The chat uses a taller independent transcript with the composer below it and space for course recommendations and feedback. At 1440 × 1000, the empty conversation panel grew from 297 px to 780 px tall, and the transcript grew from 845 px to 943 px wide. Sign-in retains the two-column layout on desktop and stacks into a single column on mobile.
+
+The refinement passed 54 repository tests and 19 Chromium workflow checks. The browser matrix covered 18 routes in Hebrew, Arabic, and English at six widths (324 combinations). The checks covered the expanded administration portal, managed Arabic content reaching student views and chat, actual CSV and PDF downloads, and the local chatbot fallback. Live Gemini was unconfigured in the test environment.
+
+## Original visual system
 
 The interface uses an evergreen navigation rail, a warm paper background, compact typography, and thin dividers. Sign-in has a small academic illustration. Inside the application, course rows, a weekly timetable, a conversation transcript, and a bulletin list each have a layout suited to the task. The desktop sidebar follows reading direction. Below 900px it becomes a keyboard-operable menu, with the language and account controls still in the header.
 

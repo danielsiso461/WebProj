@@ -127,6 +127,7 @@ window.SWBOT = window.SWBOT || {};
   function render(keepDraft = false) {
     const route = currentRoute();
     const view = document.getElementById('view');
+    view.dataset.route = route;
     const restoreDraft = keepDraft && renderedRoute === route ? captureDraft(view) : null;
     const routeChanged = renderedRoute !== null && renderedRoute !== route;
     if (routeChanged) setNavigationOpen(false);

@@ -52,7 +52,7 @@
   min-block-size: 2.5rem;
   border: 1px solid var(--line);
   border-radius: var(--radius);
-  color: var(--evergreen);
+  color: var(--heading);
   background: var(--surface);
   font-size: .8125rem;
   font-weight: 600;
@@ -61,7 +61,7 @@
 }
 
 .academic-action[data-course-action="schedule"] {
-  color: #24476b;
+  color: #0f6b65;
 }
 
 .academic-action:hover {
@@ -70,12 +70,12 @@
 
 .academic-action[aria-pressed="true"] {
   background: var(--wash);
-  border-color: #8ca99a;
+  border-color: #73a3ea;
 }
 
 .academic-action[data-course-action="schedule"][aria-pressed="true"] {
-  background: #e5eef5;
-  border-color: #9db1c2;
+  background: #e0f5f3;
+  border-color: #70b4ad;
 }
 
 .academic-action-mark {
@@ -156,7 +156,7 @@
 
 .academic-catalog-count {
   padding-block: .625rem;
-  border-block-start: 2px solid var(--evergreen);
+  border-block-start: 2px solid var(--heading);
   font-size: .875rem;
   font-weight: 700;
 }
@@ -241,8 +241,8 @@
 .academic-course-type {
   padding-inline: .375rem;
   border-radius: 4px;
-  color: #315443;
-  background: #e5eee6;
+  color: var(--heading);
+  background: var(--wash);
   font-size: .75rem;
   font-weight: 600;
 }
@@ -267,7 +267,7 @@
   min-inline-size: 0;
   padding: 1rem;
   border: 1px solid var(--line);
-  border-block-start: 2px solid var(--evergreen);
+  border-block-start: 2px solid var(--heading);
   border-radius: var(--radius);
   background: var(--surface);
 }
@@ -383,7 +383,7 @@
   padding: .625rem .875rem;
   border-inline-start: 3px solid var(--accent);
   background: var(--wash);
-  color: var(--evergreen);
+  color: var(--heading);
   font-size: .875rem;
 }
 
@@ -436,7 +436,7 @@
 .schedule-grid-heading > div {
   padding: .625rem .25rem;
   border-inline-start: 1px solid var(--line);
-  color: var(--evergreen);
+  color: var(--heading);
   font-size: .8125rem;
   font-weight: 700;
 }
@@ -466,12 +466,12 @@
 }
 
 .schedule-grid-day:nth-child(odd) {
-  background-color: #fafbf8;
+  background-color: var(--paper);
 }
 
 .schedule-session {
-  --session-fill: #e1eee5;
-  --session-line: #49836d;
+  --session-fill: #def2e5;
+  --session-line: #368365;
   border-inline-start: 3px solid var(--session-line);
   border-radius: 4px;
   color: var(--ink);
@@ -481,8 +481,8 @@
 }
 
 .schedule-session--blue {
-  --session-fill: #e3edf6;
-  --session-line: #587ca4;
+  --session-fill: var(--wash);
+  --session-line: #3f79cf;
 }
 
 .schedule-session--sand {
@@ -496,8 +496,8 @@
 }
 
 .schedule-session--aqua {
-  --session-fill: #e2eeeb;
-  --session-line: #54847e;
+  --session-fill: #dff4f5;
+  --session-line: #16818a;
 }
 
 .schedule-session--clay {
@@ -635,7 +635,7 @@
 
 .schedule-totals-credits {
   font-weight: 700;
-  color: var(--evergreen);
+  color: var(--heading);
 }
 
 .schedule-day-hours {
@@ -657,7 +657,7 @@
 .schedule-groups {
   min-inline-size: 0;
   padding-block-start: .75rem;
-  border-block-start: 2px solid var(--evergreen);
+  border-block-start: 2px solid var(--heading);
 }
 
 .schedule-group {
@@ -745,7 +745,7 @@
 
 .academic-grade-entry h2 {
   padding-block-start: .75rem;
-  border-block-start: 2px solid var(--evergreen);
+  border-block-start: 2px solid var(--heading);
 }
 
 .academic-grade-entry #ac-input {
@@ -768,7 +768,7 @@
 
 .academic-grade-table thead th {
   background: var(--wash);
-  color: var(--evergreen);
+  color: var(--heading);
   font-size: .8125rem;
   font-weight: 650;
 }
@@ -804,7 +804,7 @@
 
 .academic-grade-summary {
   padding: 1rem 1.25rem;
-  border-block-start: 2px solid var(--evergreen);
+  border-block-start: 2px solid var(--heading);
   border-radius: var(--radius);
   background: var(--wash);
 }
@@ -823,7 +823,7 @@
 }
 
 .academic-grade-value {
-  color: var(--evergreen);
+  color: var(--heading);
   font-size: clamp(1.75rem, 3vw, 2.5rem);
   font-weight: 750;
   line-height: 1.15;
@@ -891,7 +891,7 @@
     margin-block-end: .375rem;
     padding-block-end: .25rem;
     border-block-end: 1px solid var(--line);
-    color: var(--evergreen);
+    color: var(--heading);
     font-size: .875rem;
     font-weight: 700;
   }

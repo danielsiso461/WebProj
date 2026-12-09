@@ -12,8 +12,13 @@ const MAX_BODY = 2048;
 const LANGUAGES = new Set(['he', 'ar', 'en']);
 const DEPARTMENTS = new Set(['softwareEngineering', 'computerScience', 'informationSystems']);
 const INTENTS = new Set(['overview', 'prerequisites', 'comparison', 'recommendations']);
-const STATIC_FILE = /^\/(?:index\.html|(?:js|styles)\/(?:[a-zA-Z0-9_-]+\/)*[a-zA-Z0-9_-]+\.(?:js|css))$/;
-const MIME = { html: 'text/html; charset=utf-8', js: 'text/javascript; charset=utf-8', css: 'text/css; charset=utf-8' };
+const STATIC_FILE = /^\/(?:index\.html|assets\/sw-bot-logo\.svg|(?:js|styles)\/(?:[a-zA-Z0-9_-]+\/)*[a-zA-Z0-9_-]+\.(?:js|css))$/;
+const MIME = {
+  html: 'text/html; charset=utf-8',
+  js: 'text/javascript; charset=utf-8',
+  css: 'text/css; charset=utf-8',
+  svg: 'image/svg+xml',
+};
 
 async function readApplicationData(relativePath) {
   const sandbox = { SWBOT: {} };
