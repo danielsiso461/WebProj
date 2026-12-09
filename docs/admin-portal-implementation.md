@@ -40,7 +40,7 @@ Open `http://127.0.0.1:4173/`. Use `admin` / `SWBotAdmin123!` or `student` / `St
 
 ## Verification
 
-- All 53 Node tests passed. The Tailwind rebuild, JavaScript syntax checks, and static asset reference checks passed.
+- All 54 Node tests passed. The Tailwind rebuild, JavaScript syntax checks, and static asset reference checks passed.
 - Chromium passed a 32-check portal run and 13 additional student regression checks. The browser exercised admin, student and signed-out route access, Arabic registration and direction, complete announcement management and audience checks, FAQ appending and individual edits, synchronized ChatBot answers, safe form linking, and persisted content after reload.
 - The analytics run produced real positive and negative responses and ratings of 2 and 4. It verified the average of 3, filtered and empty charts, privacy of the stored activity, seven actual CSV downloads and the printable usage PDF. The measured mobile Arabic page fit a 390px viewport.
 - Tested the refresh endpoint with a simulated successful snapshot and with a real request through the cloud proxy. The proxy blocked Braude and the catalog checksum stayed intact.

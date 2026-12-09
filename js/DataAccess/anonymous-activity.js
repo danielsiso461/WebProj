@@ -40,7 +40,13 @@ window.SWBOT = window.SWBOT || {};
 
   function read() {
     let data;
-    try { data = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch { data = {}; }
+    try {
+      const raw = localStorage.getItem(KEY);
+      data = raw === null ? {} : JSON.parse(raw);
+      if (!data || typeof data !== 'object' || Array.isArray(data)) return { days: {}, feedback: [], writable: false };
+    } catch {
+      return { days: {}, feedback: [], writable: false };
+    }
     const days = {};
     for (const [key, value] of Object.entries(data?.days || {})) {
       const [day, department, extra] = key.split('/');
@@ -54,22 +60,26 @@ window.SWBOT = window.SWBOT || {};
     return {
       days,
       feedback: Array.isArray(data?.feedback) ? data.feedback.map(feedbackRecord).filter(Boolean) : [],
+      writable: true,
     };
   }
 
-  function save(change) {
-    const warn = pending.length === 0;
+  function save(change, alwaysWarn = false) {
+    const warn = alwaysWarn || pending.length === 0;
     pending.push(change);
-    const data = read();
+    const { writable, ...data } = read();
     pending.forEach((update) => update(data));
-    try {
-      localStorage.setItem(KEY, JSON.stringify(data));
-      pending = [];
-    } catch {
-      if (warn) SWBOT.ui?.toastMessage('app.storageError');
-      return false;
+    if (writable) {
+      try {
+        localStorage.setItem(KEY, JSON.stringify(data));
+        pending = [];
+        return true;
+      } catch {
+        // Retain pending records in memory so a later write can retry them.
+      }
     }
-    return true;
+    if (warn) SWBOT.ui?.toastMessage?.('app.storageError');
+    return false;
   }
 
   const storageKey = (day, department) => `${day}/${department}`;
@@ -114,7 +124,7 @@ window.SWBOT = window.SWBOT || {};
       }).join('');
       record.comment = record.comment.replace(new RegExp(`(?<![0-9٠-٩۰-۹])${digits}(?![0-9٠-٩۰-۹])`, 'g'), '[…]');
     }
-    return save((data) => { data.feedback.push(record); });
+    return save((data) => { data.feedback.push(record); }, true);
   }
 
   function matches(day, department, { start, end, department: filter }) {

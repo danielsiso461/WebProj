@@ -31,10 +31,11 @@ function runtime(storage = new Map()) {
     vm.runInContext(readFileSync(join(__dirname, '..', 'js', file), 'utf8'), context, { filename: file });
   }
   const { cache, admin, i18n, user } = context.SWBOT;
-  context.SWBOT.announcements = { AnnouncementList: { all: () => [] } };
+  const notices = [];
+  context.SWBOT.ui.toastMessage = (key) => notices.push(key);
   const auth = user.Auth;
   assert.equal(auth.login('student', 'Student123!').profile.role, 'student');
-  return { auth, cache, admin, i18n, storage };
+  return { auth, cache, admin, i18n, storage, notices };
 }
 
 function exchange(cache, answer) {
@@ -156,4 +157,28 @@ test('anonymous reports survive reload, support combined filters, and redact ide
   const contents = reloaded.admin.UsageStatistics.charts(reloaded.admin.UsageStatistics.stats({ start: '9999-01-01' }));
   assert.match(contents, /data-chart="questions"/);
   assert.match(contents, /No data for the selected period|אין נתונים לתקופה שנבחרה/u);
+});
+
+
+test('retains unsaved feedback when activity storage is damaged and resumes after recovery', () => {
+  const key = 'swbot-activity-v1';
+  const damaged = '{"days":';
+  const storage = new Map([[key, damaged]]);
+  const { auth, cache, notices } = runtime(storage);
+  exchange(cache, { mode: 'local', topic: 'forms' });
+  assert.equal(cache.closeFeedbackTopic(cache.activeFeedbackTopic(), 4, 'Keep my rating'), false);
+  assert.equal(storage.get(key), damaged);
+  assert.equal(notices.at(-1), 'app.storageError');
+  assert.equal(cache.activeFeedbackTopic(), null);
+
+  storage.set(key, '{}');
+  exchange(cache, { mode: 'rule' });
+  const saved = JSON.parse(storage.get(key));
+  assert.deepEqual(saved.feedback.map(({ rating, comment }) => ({ rating, comment })), [
+    { rating: 4, comment: 'Keep my rating' },
+  ]);
+  auth.logout();
+  auth.login('admin', 'SWBotAdmin123!');
+  assert.equal(cache.usageStats().chatMessages, 2);
+  assert.equal(cache.usageStats().ratingsCount, 1);
 });

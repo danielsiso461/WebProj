@@ -152,6 +152,7 @@ window.SWBOT = window.SWBOT || {};
         || (rating !== null && (!Number.isInteger(rating) || rating < 1 || rating > 5))
         || typeof comment !== 'string' || comment.length > 500) return false;
 
+      let saved = true;
       SWBOT.cache.update(() => {
         topicFeedback.through = topic.end;
         if (rating === null) return;
@@ -168,9 +169,9 @@ window.SWBOT = window.SWBOT || {};
           responseModes,
         };
         topicFeedback.ratings.push(record);
-        SWBOT.activity.submit({ ...record, kind: 'topic' }, user.studentId);
+        saved = SWBOT.activity.submit({ ...record, kind: 'topic' }, user.studentId);
       });
-      return true;
+      return saved;
     },
     answerReaction,
     answerFeedbackComment(message) {
