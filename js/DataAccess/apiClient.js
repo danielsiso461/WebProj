@@ -136,6 +136,29 @@ window.SWBOT = window.SWBOT || {};
         return { error: 'refresh' };
       }
     },
+    async aiStatus() {
+      try {
+        const response = await fetch('/api/ai/status', { signal: AbortSignal.timeout(3000) });
+        if (response.ok) {
+          const { state } = await response.json();
+          if (['unconfigured', 'untested', 'connected', 'unavailable'].includes(state)) return state;
+        }
+      } catch { /* The local assistant remains available. */ }
+      return 'offline';
+    },
+    async aiInterpretation({ language, department, question, context }) {
+      try {
+        const response = await fetch('/api/ai/intent', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ language, department, question, context, consent: true }),
+          signal: AbortSignal.timeout(10000),
+        });
+        return response.ok ? await response.json() : null;
+      } catch {
+        return null;
+      }
+    },
     async aiExplanation({ language, intent, department, courseCodes }) {
       try {
         const response = await fetch('/api/ai', {

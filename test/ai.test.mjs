@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { createApplication } from '../backend/server.mjs';
-import { createGeminiProvider } from '../backend/gemini.mjs';
+import { createGeminiInterpreter, createGeminiProvider } from '../backend/gemini.mjs';
 
 const sourceUrl = 'https://w3.braude.ac.il/shnaton-26-27/bsc/software/';
 const department = 'softwareEngineering';
@@ -21,16 +21,20 @@ async function start(t, options) {
   const base = 'http://127.0.0.1:' + app.address().port;
   return {
     get: (path) => fetch(base + path),
-    post: (body = request, headers = {}) => fetch(base + '/api/ai', {
+    post: (body = request, headers = {}, path = '/api/ai') => fetch(base + path, {
       method: 'POST', headers: { 'Content-Type': 'application/json', ...headers }, body: JSON.stringify(body),
     }),
   };
 }
 
-function gemini(text, code = '61741') {
+function generated(value) {
   return Response.json({ candidates: [{
-    finishReason: 'STOP', content: { parts: [{ text: JSON.stringify({ answer: text, courseCodes: [code] }) }] },
+    finishReason: 'STOP', content: { parts: [{ text: JSON.stringify(value) }] },
   }] });
+}
+
+function gemini(text, code = '61741') {
+  return generated({ answer: text, courseCodes: [code] });
 }
 
 test('serves only public application assets, and the disabled endpoint leaves local mode available', async (t) => {
@@ -161,4 +165,128 @@ test('limits concurrent and per-minute provider calls across browser sessions', 
   await waitForCalls(7);
   queued[6]();
   assert.equal((await nextMinute).status, 200);
+});
+
+const intentPath = '/api/ai/intent';
+const statusPath = '/api/ai/status';
+const intentRequest = {
+  language: 'he', department, question: 'אשמח להמלצה על קורסים לסמסטר 2', consent: true,
+};
+
+test('intent and connection status work without a key and status never probes the provider', async (t) => {
+  const disabled = await start(t);
+  assert.deepEqual(await (await disabled.get(statusPath)).json(), { state: 'unconfigured' });
+  assert.deepEqual(await (await disabled.post(intentRequest, {}, intentPath)).json(), { error: 'disabled' });
+  let contacted = false;
+  const configured = await start(t, {
+    interpreter: async () => { contacted = true; return { intent: 'recommendations' }; },
+    responseProvider: 'mock',
+  });
+  assert.deepEqual(await (await configured.get(statusPath)).json(), { state: 'untested' });
+  assert.equal(contacted, false);
+  const response = await configured.post(intentRequest, {}, intentPath);
+  assert.equal(response.status, 200);
+  assert.deepEqual(await response.json(), { interpretation: { intent: 'recommendations' }, provider: 'mock' });
+  assert.equal(contacted, true);
+  assert.deepEqual(await (await configured.get(statusPath)).json(), { state: 'untested' });
+});
+
+test('interprets Hebrew and Arabic using a redacted current request, structured context and official catalog names', async (t) => {
+  const inputs = [];
+  const interpreter = createGeminiInterpreter({
+    key: 'test-placeholder',
+    fetchImpl: async (url, options) => {
+      assert.match(url, /:generateContent$/);
+      assert.equal(options.headers['x-goog-api-key'], 'test-placeholder');
+      const body = JSON.parse(options.body);
+      assert.equal(body.generationConfig.responseMimeType, 'application/json');
+      assert.equal(body.generationConfig.responseSchema.properties.courseCodes.maxItems, '6');
+      const text = body.contents[0].parts[0].text;
+      assert.doesNotMatch(text, /alice|example\.org|987654321|private-credential|0521234567/iu);
+      inputs.push(JSON.parse(text));
+      return generated(inputs.length === 1
+        ? { intent: 'recommendations', semester: '2', credits: 20 }
+        : { intent: 'prerequisites', courseCodes: ['61741'] });
+    },
+  });
+  const { post } = await start(t, { interpreter, courseNames: { '61741': { ar: 'مقدمة في علوم الحاسوب' } } });
+  const first = await post({
+    ...intentRequest, question: intentRequest.question + '. alice@example.org; 987654321; 0521234567; password: private-credential.',
+  }, {}, intentPath);
+  assert.equal(first.status, 200);
+  assert.deepEqual(await first.json(), { interpretation: { intent: 'recommendations', semester: 2, credits: 20 } });
+  assert.match(inputs[0].question, /אשמח להמלצה על קורסים לסמסטר 2/u);
+  assert.deepEqual(inputs[0].courses, [{ code: '61741', name: 'מבוא למדעי המחשב' }]);
+
+  const second = await post({
+    ...intentRequest,
+    language: 'ar',
+    question: 'وماذا عن متطلبات المساق ٦١٧٤١؟',
+    context: { intent: 'recommendations', semester: 2, credits: 20, awaiting: 'course' },
+  }, {}, intentPath);
+  assert.equal(second.status, 200);
+  assert.deepEqual(await second.json(), { interpretation: { intent: 'prerequisites', courseCodes: ['61741'] } });
+  assert.deepEqual(inputs[1].context, { intent: 'recommendations', semester: 2, credits: 20, awaiting: 'course' });
+  assert.match(inputs[1].question, /61741/u);
+  assert.deepEqual(inputs[1].courses, [{ code: '61741', name: 'מבוא למדעי המחשב', translation: 'مقدمة في علوم الحاسوب' }]);
+});
+
+test('rejects unconsented input, identity fields, transcripts and ungrounded structured interpretation', async (t) => {
+  const replies = [
+    { intent: 'recommendations', courseCodes: ['99999'] },
+    { intent: 'recommendations', scenario: { result: 'failed', courseCode: '99999' } },
+    { intent: 'recommendations', semester: 14 },
+    { intent: 'overview', answer: 'Unverified claim' },
+  ];
+  let calls = 0;
+  const { post } = await start(t, { interpreter: async () => replies[calls++] });
+  for (const invalid of [
+    { ...intentRequest, consent: false },
+    { ...intentRequest, studentId: '61741' },
+    { ...intentRequest, history: ['private previous message'] },
+    { ...intentRequest, question: 'x'.repeat(481) },
+    { ...intentRequest, context: { intent: 'overview', transcript: 'private prior message' } },
+    { ...intentRequest, context: { intent: 'overview', awaiting: 'address' } },
+    { ...intentRequest, context: { intent: 'overview', courseCodes: ['99999'] } },
+  ]) assert.equal((await post(invalid, {}, intentPath)).status, 400);
+  assert.equal((await post(intentRequest, { Origin: 'https://example.org' }, intentPath)).status, 403);
+  assert.equal(calls, 0);
+  for (const invalid of replies) {
+    const result = await post(intentRequest, {}, intentPath);
+    assert.equal(result.status, 502);
+    assert.deepEqual(await result.json(), { error: 'unavailable' }, JSON.stringify(invalid));
+  }
+});
+
+test('mocked upstream exercises Gemini availability transitions and shares cooldown with explanations', async (t) => {
+  let time = 1000;
+  let intentCalls = 0;
+  let explanationCalls = 0;
+  const interpreter = createGeminiInterpreter({
+    key: 'test-placeholder',
+    fetchImpl: async () => {
+      intentCalls += 1;
+      return intentCalls === 1 ? new Response('', { status: 429 }) : generated({ intent: 'recommendations' });
+    },
+  });
+  const { get, post } = await start(t, {
+    interpreter, responseProvider: 'gemini', now: () => time,
+    provider: async () => {
+      explanationCalls += 1;
+      return { answer: 'Catalog context.', courseCodes: ['61741'] };
+    },
+  });
+  const state = async () => (await (await get(statusPath)).json()).state;
+  assert.equal(await state(), 'untested');
+  assert.equal((await post(intentRequest, {}, intentPath)).status, 429);
+  assert.equal(await state(), 'unavailable');
+  assert.equal((await post()).status, 429);
+  assert.equal(explanationCalls, 0);
+  time += 60_000;
+  const result = await post(intentRequest, {}, intentPath);
+  assert.equal(result.status, 200);
+  assert.deepEqual(await result.json(), { interpretation: { intent: 'recommendations' }, provider: 'gemini' });
+  assert.equal(await state(), 'connected');
+  time += 5 * 60_000;
+  assert.equal(await state(), 'untested');
 });

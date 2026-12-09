@@ -57,6 +57,7 @@ window.SWBOT = window.SWBOT || {};
           const status = message.pending ? 'chat.aiPending' : message.aiUnavailable ? 'chat.aiUnavailable' : '';
           return `<div class="chat-turn chat-turn--assistant">
               ${primary}
+              ${message.aiInterpreted ? `<p class="chat-message-note">${esc(t('chat.aiInterpreted'))}</p>` : ''}
               ${sample}
               ${message.reply?.faqAnswer ? `<p class="chat-message-note">${esc(t('resources.adminAnswer'))}</p>` : ''}
               ${message.reply?.recommendations?.length ? `<div id="recommendations-${index}" class="chat-recommendations"></div>` : ''}

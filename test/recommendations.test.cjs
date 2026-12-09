@@ -126,3 +126,112 @@ test('uses private progress and preferences per account and asks about missing v
   auth.updateAcademicPreferences({ credits: '', interest: '', curriculumYear: '2010-2011' });
   assert.equal(service.answer('ما المساقات التي تنصحني بها؟').key, 'recommend.noCatalog');
 });
+
+test('recognizes the reported Hebrew message and equivalent multilingual semester formulations', () => {
+  const { auth, service } = runtime();
+  auth.login('student', 'Student123!');
+  const messages = [
+    ['אשמח להמלצה על קורסים לסמסטר 2', 2],
+    ['תמליץ לי על קורסים לסמסטר השני', 2],
+    ['איזה קורסים כדאי לי לקחת בסמסטר הבא?', 2],
+    ['אילו קורסים יש בסמסטר 3?', 3],
+    ['תמליץ לי על קורסים', 1],
+    ['מה יש בסמסטר 3?', 3],
+    ['קורסים בסמסטר: \u2066٢\u2069', 2],
+    ['أرغب في توصية بمساقات للفصل الدراسي الثاني', 2],
+    ['اقترح علي مساقات للفصل ٣', 3],
+    ['أي المساقات تنصح في الفصل القادم؟', 2],
+    ['Show me courses for the second semester.', 2],
+  ];
+  for (const [question, semester] of messages) {
+    const reply = service.answer(question);
+    assert.equal(reply?.key, 'recommend.plan', question);
+    assert.ok(reply.recommendations.length > 0, question);
+    assert.ok(reply.recommendations.every((course) => course.semester === semester &&
+      course.department === 'softwareEngineering' && course.sourceUrl === verifiedSource), question);
+  }
+  assert.equal(service.answer('מה ההבדל בין קורס חובה לקורס בחירה?'), null);
+  assert.equal(service.answer('ما الفرق بين المساق الإجباري والمساق الاختياري؟'), null);
+  assert.equal(service.answer('What is the difference between required and elective courses?'), null);
+});
+
+test('interprets prerequisites, workload and missing required courses in Hebrew and Arabic', () => {
+  const { auth, service } = runtime();
+  auth.login('student', 'Student123!');
+  for (const question of ['מה דרישות הקדם של מבני נתונים?', 'ما المتطلبات السابقة لمساق هياكل البيانات؟']) {
+    const reply = service.answer(question);
+    assert.equal(reply.key, 'recommend.course', question);
+    assert.equal(reply.intent, 'prerequisites');
+    assert.equal(reply.recommendations[0].code, '61739');
+  }
+  for (const question of ['אני רוצה לקחת עד 20 נקודות זכות', 'أريد أن أسجل حتى ٢٠ ساعة معتمدة']) {
+    const reply = service.answer(question);
+    assert.equal(reply.key, 'recommend.plan', question);
+    assert.equal(reply.conversation.credits, 20);
+    assert.ok(reply.recommendationNotes.some(({ key, params }) => key === 'recommend.workload' && params.credits === 20));
+  }
+  for (const question of ['אילו קורסי חובה חסרים לי?', 'ما المساقات الإلزامية المتبقية؟']) {
+    const reply = service.answer(question);
+    assert.equal(reply.key, 'recommend.requiredPlan', question);
+    assert.ok(reply.recommendations.every((course) => course.elective === false), question);
+  }
+});
+
+test('uses a bounded academic context for workload, semester, course and scenario follow-ups', () => {
+  const { auth, service } = runtime();
+  auth.login('student', 'Student123!');
+  const history = [];
+  const ask = (text) => {
+    const reply = service.answer(text, history);
+    history.push({ role: 'user', text }, { role: 'bot', reply });
+    return reply;
+  };
+  assert.equal(ask('אשמח להמלצה על קורסים לסמסטר 2').conversation.semester, 2);
+  const budget = ask('ומה עד 20 נקודות זכות?');
+  assert.equal(budget.conversation.semester, 2);
+  assert.equal(budget.conversation.credits, 20);
+  const later = ask('ומה בסמסטר 4?');
+  assert.equal(later.conversation.semester, 4);
+  assert.equal(later.conversation.credits, 20);
+  const required = ask('ואילו מהם חובה?');
+  assert.equal(required.conversation.courseType, 'required');
+  assert.equal(required.conversation.semester, 4);
+
+  const unresolved = ask('לא עברתי קורס מסוים, מה אני יכולה ללמוד?');
+  assert.equal(unresolved.key, 'recommend.askFailedCourse');
+  assert.equal(unresolved.conversation.awaiting, 'course');
+  const scenario = ask('מבני נתונים');
+  assert.equal(scenario.conversation.scenario.result, 'failed');
+  assert.equal(scenario.conversation.scenario.courseCode, '61739');
+  assert.ok(scenario.recommendationNotes.some(({ key }) => key === 'recommend.scenario'));
+  assert.equal(auth.academics().progress['61739'], undefined);
+  assert.ok(!JSON.stringify(service.conversationContext(history)).includes('מבני נתונים'));
+
+  const filtered = service.answer('لم أنجح في مساق معين، ما المساقات التي يمكنني دراستها؟');
+  assert.equal(filtered.key, 'recommend.askFailedCourse');
+  const next = service.answer('هياكل البيانات', [{ role: 'bot', reply: filtered }]);
+  assert.equal(next.conversation.scenario.courseCode, '61739');
+
+  const withoutTarget = service.answer('מה דרישות הקדם?');
+  assert.equal(withoutTarget.key, 'recommend.askCourse');
+  const direct = service.answer('61739', [{ role: 'bot', reply: withoutTarget }]);
+  assert.equal(direct.recommendations[0].code, '61739');
+  assert.equal(direct.intent, 'prerequisites');
+});
+
+test('asks for missing or out-of-range constraints and rechecks interpreted requests against the catalog', () => {
+  const { auth, service } = runtime();
+  auth.login('student', 'Student123!');
+  const semester = service.answer('אילו קורסים יש בסמסטר 30?');
+  assert.equal(semester.key, 'recommend.askSemester');
+  assert.equal(service.answer('השני', [{ role: 'bot', reply: semester }]).conversation.semester, 2);
+  const missing = service.answer('אני רוצה עד כמה נקודות זכות');
+  assert.equal(missing.key, 'recommend.askCredits');
+  assert.equal(service.answer('٢٢', [{ role: 'bot', reply: missing }]).conversation.credits, 22);
+  assert.equal(service.answerInterpreted({ intent: 'unknown', courseCodes: ['61739'] }), null);
+  assert.equal(service.answerInterpreted({ intent: 'prerequisites', courseCodes: ['999999'] }).key, 'recommend.askCourse');
+  const canonical = service.answerInterpreted({ intent: 'recommendations', semester: 2, credits: 20 });
+  assert.equal(canonical.key, 'recommend.plan');
+  assert.ok(canonical.recommendations.every(({ sourceUrl }) => sourceUrl === verifiedSource));
+  assert.equal(service.answerInterpreted({ intent: 'overview', courseCodes: ['61739'], answer: 'Invented' }).recommendations[0].code, '61739');
+});

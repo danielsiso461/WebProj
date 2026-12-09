@@ -7,6 +7,48 @@ window.SWBOT = window.SWBOT || {};
 
   let useAi = false;
   let activeMessage = null;
+  let connection = 'checking';
+
+  function canUseAi() {
+    return connection === 'untested' || connection === 'connected' || connection === 'unavailable';
+  }
+
+  function renderAiStatus(root, pending) {
+    const checkbox = root.querySelector('#chat-ai');
+    const status = root.querySelector('#chat-ai-status');
+    const update = () => {
+      checkbox.disabled = pending || !canUseAi();
+      checkbox.checked = useAi;
+      status.dataset.state = connection;
+      status.textContent = t('chat.aiStatus.' + connection);
+    };
+    update();
+    SWBOT.api.aiStatus().then((state) => {
+      if (!status.isConnected) return;
+      connection = state;
+      if (!canUseAi()) useAi = false;
+      update();
+    });
+  }
+
+  function academicQuestion(text, profile) {
+    let question = text.replace(/[^\s@]+@[^\s@]+\.[^\s@]+/g, '[redacted]');
+    // Remove the current profile identifiers in any commonly entered numeral form.
+    const studentId = profile?.studentId;
+    if (/^\d+$/.test(studentId || '')) {
+      const digits = [...studentId].map((digit) => {
+        const number = Number(digit);
+        return `[${digit}${String.fromCodePoint(0x660 + number)}${String.fromCodePoint(0x6f0 + number)}]`;
+      }).join('');
+      question = question.replace(new RegExp(`(?<![0-9٠-٩۰-۹])${digits}(?![0-9٠-٩۰-۹])`, 'g'), '[redacted]');
+    }
+    for (const value of new Set([profile?.name, profile?.username])) {
+      if (!value || value.length < 3) continue;
+      const escaped = value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      question = question.replace(new RegExp(`(?<![\\p{L}\\p{N}])${escaped}(?![\\p{L}\\p{N}])`, 'giu'), '[redacted]');
+    }
+    return question.slice(0, 480);
+  }
   SWBOT.bus.on('auth:changed', () => {
     useAi = false;
     if (activeMessage) {
@@ -45,7 +87,7 @@ window.SWBOT = window.SWBOT || {};
       || null;
   }
 
-  function answerFor(text) {
+  function answerFor(text, history) {
     const query = searchText(text);
     const [verb, noun, ...words] = text.split(/\s+/);
     const command = searchText([verb, noun].join(' '));
@@ -71,7 +113,7 @@ window.SWBOT = window.SWBOT || {};
       Object.values(item.question).some((value) => normalizeQuestion(value) === withoutQuestionMark));
     if (managed) return { faqAnswer: managed.answer, topic: managed.category, mode: 'local' };
 
-    const recommendation = SWBOT.courses.Recommendations.answer(text);
+    const recommendation = SWBOT.courses.Recommendations.answer(text, history);
     if (recommendation) return recommendation;
 
     const faq = questions.find((item) => item.sample !== false && (
@@ -91,18 +133,18 @@ window.SWBOT = window.SWBOT || {};
       const chat = SWBOT.cache.get().chat;
       if (!trimmed || trimmed.length > 600 || chat.some((message) => message.pending)) return;
 
+      const recommendations = SWBOT.courses.Recommendations;
       let reply;
       try {
-        reply = answerFor(trimmed);
+        reply = answerFor(trimmed, chat);
       } catch {
         reply = { key: 'chat.answer.error' };
       }
 
-      const courseCodes = useAi && (reply.mode === 'local' || reply.key === 'chat.answer.help')
-        ? SWBOT.courses.Recommendations.contextCodes(trimmed, reply).slice(0, 6)
-        : [];
+      const askAi = useAi && canUseAi() && (reply.key === 'chat.answer.help' || Boolean(reply.conversation));
       const message = { role: 'bot', reply, feedback: null, mode: reply.mode || 'rule' };
-      if (courseCodes.length) {
+      const context = askAi ? recommendations.conversationContext(chat) ?? undefined : undefined;
+      if (askAi) {
         message.pending = true;
         activeMessage = message;
       }
@@ -112,22 +154,48 @@ window.SWBOT = window.SWBOT || {};
         SWBOT.cache.recordChatQuestion(message);
       });
 
-      if (!message.pending) return;
-      const query = searchText(trimmed);
-      let intent = reply.intent || 'overview';
-      if (!reply.intent && /דריש|קדם|متطلب|سابق|prerequi/.test(query)) intent = 'prerequisites';
-      else if (!reply.intent && /השוו|השווא|مقارن|قارن|compar/.test(query)) intent = 'comparison';
-      const department = SWBOT.user.Auth.currentUser()?.department || null;
-      const result = await SWBOT.api.aiExplanation({ language: SWBOT.i18n.lang(), intent, department, courseCodes });
-      if (activeMessage !== message) return;
+      if (!askAi) return;
+      const isCurrent = () => activeMessage === message && SWBOT.cache.get().chat === chat && chat.includes(message);
+      const profile = SWBOT.user.Auth.currentUser();
+      const language = SWBOT.i18n.lang();
+      const department = profile?.department || null;
+      let inferred;
+      let interpreted;
+      let explanation;
+      let explanationRequested = false;
+      try {
+        inferred = await SWBOT.api.aiInterpretation({
+          language, department, question: academicQuestion(trimmed, profile), context,
+        });
+        if (!isCurrent()) return;
+
+        if (inferred?.interpretation && !reply.recommendations?.length) {
+          // Resolve the interpreted intent against the same local academic rules.
+          interpreted = recommendations.answerInterpreted(inferred.interpretation, chat.slice(0, -2));
+          if (interpreted?.recommendations?.length || (interpreted && reply.key === 'chat.answer.help')) {
+            reply = interpreted;
+          }
+        }
+        const courseCodes = reply.recommendations?.slice(0, 6).map(({ code }) => code);
+        if (inferred && courseCodes?.length && reply.intent) {
+          explanationRequested = true;
+          explanation = await SWBOT.api.aiExplanation({ language, department, intent: reply.intent, courseCodes });
+        }
+      } catch {
+        inferred = null;
+      }
+      if (!isCurrent()) return;
+
       activeMessage = null;
-      if (SWBOT.cache.get().chat !== chat || !chat.includes(message)) return;
       SWBOT.cache.update(() => {
         message.pending = false;
-        if (result) {
-          message.ai = result;
+        message.reply = reply;
+        message.mode = reply.mode || 'rule';
+        if (interpreted && interpreted === reply && inferred?.provider === 'gemini') message.aiInterpreted = true;
+        if (explanation) {
+          message.ai = explanation;
           message.mode = 'ai';
-        } else {
+        } else if (!inferred || explanationRequested) {
           message.aiUnavailable = true;
         }
         SWBOT.cache.recordChatOutcome(message);
@@ -154,9 +222,10 @@ window.SWBOT = window.SWBOT || {};
           </section>
           <aside class="chat-options" aria-labelledby="chat-options-title">
             <h2 id="chat-options-title">${esc(t('chat.responseOptions'))}</h2>
-            <label class="chat-ai-option"><input id="chat-ai" type="checkbox" aria-describedby="chat-ai-privacy" ${useAi ? 'checked' : ''} />
+            <label class="chat-ai-option"><input id="chat-ai" type="checkbox" aria-describedby="chat-ai-privacy chat-ai-status" ${useAi ? 'checked' : ''} />
               <span>${esc(t('chat.aiOptIn'))}</span>
             </label>
+            <p id="chat-ai-status" class="chat-response-status" role="status"></p>
             <p id="chat-ai-privacy">${esc(t('chat.aiPrivacy'))}</p>
           </aside>
         </div>`;
@@ -168,6 +237,7 @@ window.SWBOT = window.SWBOT || {};
         SWBOT.chat.ChatHistory.render(log, state.chat);
       }
       SWBOT.chat.ConversationFeedback.render(root.querySelector('#conversation-feedback'), state.chat);
+      renderAiStatus(root, pending);
       root.querySelector('#chat-ai').onchange = (event) => { useAi = event.target.checked; };
       root.querySelector('#chat-form').onsubmit = (event) => {
         event.preventDefault();
