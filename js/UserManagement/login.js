@@ -11,6 +11,18 @@ window.SWBOT = window.SWBOT || {};
         `<bdi dir="ltr" lang="en" class="student-brand-name">${brand}</bdi>`);
       root.innerHTML = `
         <div class="student-signin">
+          <aside class="student-signin__context">
+            <div class="student-signin__identity">
+              <img class="student-auth-logo" src="assets/sw-bot-logo.svg" width="56" height="56" alt="" />
+              <p class="student-signin__college">${esc(t('auth.college'))}</p>
+            </div>
+            <p class="student-signin__welcome">${esc(t('auth.workspace'))}</p>
+            <p class="student-signin__description">${esc(t('auth.workspaceDescription'))}</p>
+            <div class="student-signin__illustration" aria-hidden="true">
+              <div class="student-signin__calendar"><span></span><span></span><span></span></div>
+              <div class="student-signin__notes"><span></span><span></span><span></span></div>
+            </div>
+          </aside>
           <div class="student-signin__main">
             <h1>${title}</h1>
             <form id="login-form" class="student-fields" novalidate>
@@ -34,12 +46,6 @@ window.SWBOT = window.SWBOT || {};
             <a href="#/register" class="student-text-link student-signin__register">${esc(t('auth.createAccount'))}</a>
             <p class="student-form-note">${esc(t('auth.demoNotice'))}</p>
           </div>
-          <aside class="student-signin__context">
-            <p class="student-signin__college">${esc(t('auth.college'))}</p>
-            <h2>${esc(t('auth.workspace'))}</h2>
-            <p>${esc(t('auth.workspaceDescription'))}</p>
-            <div class="student-signin__illustration" aria-hidden="true"><span></span><span></span><span></span></div>
-          </aside>
         </div>`;
 
       const form = root.querySelector('#login-form');

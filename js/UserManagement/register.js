@@ -39,8 +39,11 @@ window.SWBOT = window.SWBOT || {};
       root.innerHTML = `
         <div class="student-registration">
           <header class="student-registration__heading">
-            <h1 class="${cls.h1}">${esc(t('auth.registerTitle'))}</h1>
-            <p class="student-form-note">${esc(t('auth.temporaryNotice'))}</p>
+            <img class="student-auth-logo" src="assets/sw-bot-logo.svg" width="56" height="56" alt="" />
+            <div>
+              <h1 class="${cls.h1}">${esc(t('auth.registerTitle'))}</h1>
+              <p class="student-form-note">${esc(t('auth.temporaryNotice'))}</p>
+            </div>
           </header>
           <form id="register-form" class="student-registration__form" novalidate>
             <fieldset class="student-registration__group" aria-describedby="register-personal-error">

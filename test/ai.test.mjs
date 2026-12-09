@@ -39,6 +39,10 @@ test('serves only public application assets, and the disabled endpoint leaves lo
   assert.equal(page.status, 200);
   assert.match(await page.text(), /lang="he" dir="rtl"/);
   assert.equal((await get('/styles/swbot.css')).status, 200);
+  const logo = await get('/assets/sw-bot-logo.svg');
+  assert.equal(logo.status, 200);
+  assert.equal(logo.headers.get('content-type'), 'image/svg+xml');
+  assert.match(await logo.text(), /^<svg\b/);
   for (const path of ['/.env', '/.env.example', '/backend/gemini.mjs', '/package.json', '/js/%2e%2e/.env', '/api/ai']) {
     assert.ok([404, 405].includes((await get(path)).status), path);
   }

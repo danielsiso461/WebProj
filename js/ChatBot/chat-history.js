@@ -30,16 +30,22 @@ window.SWBOT = window.SWBOT || {};
     )).join(' ');
   }
 
+  function paragraphs(text) {
+    return text.split(/\r?\n(?:[ \t]*\r?\n)+/).map((part) => (
+      `<p class="chat-message-body" dir="auto">${esc(part)}</p>`
+    )).join('');
+  }
+
   SWBOT.chat.ChatHistory = {
     render(root, messages) {
       root.innerHTML = messages
         .map((message, index) => {
-          const text = esc(messageText(message));
+          const text = messageText(message);
           const t = SWBOT.i18n.t;
           if (message.role === 'user') {
             return `<div class="chat-turn chat-turn--user">
               <p class="chat-turn-label">${esc(t('chat.you'))}</p>
-              <p class="chat-message-body" dir="auto">${text}</p>
+              <p class="chat-message-body" dir="auto">${esc(text)}</p>
             </div>`;
           }
           const sample = message.reply?.sample
@@ -48,10 +54,10 @@ window.SWBOT = window.SWBOT || {};
           const localMode = message.reply?.mode === 'local' ? 'chat.localMode' : 'chat.ruleMode';
           const primary = message.ai && message.reply?.key === 'chat.answer.help' ? '' : `
               <p class="chat-turn-label">${esc(t(localMode))}</p>
-              <p class="chat-message-body" dir="auto">${text}</p>`;
+              ${paragraphs(text)}`;
           const ai = message.ai ? `<div class="chat-ai-answer">
               <p class="chat-turn-label">${esc(t('chat.aiMode'))}</p>
-              <p class="chat-message-body" dir="auto">${esc(message.ai.answer)}</p>
+              ${paragraphs(message.ai.answer)}
               <p class="chat-citations">${esc(t('chat.aiSources'))} ${sourceLinks(message.ai.sources)}</p>
             </div>` : '';
           const status = message.pending ? 'chat.aiPending' : message.aiUnavailable ? 'chat.aiUnavailable' : '';

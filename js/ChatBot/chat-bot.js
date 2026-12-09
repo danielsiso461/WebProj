@@ -7,6 +7,9 @@ window.SWBOT = window.SWBOT || {};
 
   let useAi = false;
   let activeMessage = null;
+  let renderedConversation = null;
+  let renderedReply = null;
+  let renderedPending = false;
   SWBOT.bus.on('auth:changed', () => {
     useAi = false;
     if (activeMessage) {
@@ -14,7 +17,39 @@ window.SWBOT = window.SWBOT || {};
       SWBOT.cache.recordChatOutcome(activeMessage);
     }
     activeMessage = null;
+    renderedConversation = null;
   });
+
+  function preserveChatInputs(root) {
+    const focused = root.contains(document.activeElement) ? document.activeElement : null;
+    const selection = focused?.selectionStart === undefined ? null : [focused.selectionStart, focused.selectionEnd];
+    const drafts = [];
+    for (const field of root.querySelectorAll('#chat-input, .chat-answer-tools textarea')) {
+      const open = field.closest('details')?.open;
+      if (field.value || open) drafts.push({ id: field.id, value: field.value, open });
+    }
+
+    return () => {
+      for (const { id, value, open } of drafts) {
+        const field = document.getElementById(id);
+        if (!field) continue;
+        field.value = value;
+        if (open) field.closest('details').open = true;
+      }
+      const control = focused?.id ? document.getElementById(focused.id) : null;
+      if (!control) return;
+      control.focus({ preventScroll: true });
+      if (selection?.[0] != null) control.setSelectionRange(...selection);
+    };
+  }
+
+  function showLatestTurn(log, providerFinished) {
+    const first = log.firstElementChild?.getBoundingClientRect();
+    const lastTurn = log.lastElementChild;
+    const response = providerFinished ? lastTurn?.querySelector('.chat-ai-answer, .chat-response-status') : null;
+    const target = (response || lastTurn)?.getBoundingClientRect();
+    if (first && target) log.scrollTop = target.top - first.top;
+  }
 
   const FAQ_TOPICS = {
     faq1: /הרשמה לקורסים|(?:موعد|متى|كيف).*(?:التسجيل|اسجل).*(?:مساق|مقرر)|course registration|register for courses/,
@@ -136,8 +171,14 @@ window.SWBOT = window.SWBOT || {};
     render(root) {
       const state = SWBOT.cache.get();
       const pending = state.chat.some((message) => message.pending);
+      const latest = state.chat.at(-1);
+      const previousLog = state.chat === renderedConversation ? root.querySelector('#chat-log') : null;
+      const scrollTop = previousLog?.scrollTop ?? 0;
+      const restoreInputs = previousLog ? preserveChatInputs(root) : null;
+      const showLatest = !previousLog || latest !== renderedReply || pending !== renderedPending;
+      const providerFinished = previousLog && latest === renderedReply && renderedPending && !pending;
       root.innerHTML = `
-        <h1 class="${cls.h1}">${esc(t('chat.title'))}</h1>
+        <h1 class="${cls.h1} chat-page-title">${esc(t('chat.title'))}</h1>
         <div class="chat-layout">
           <section class="chat-thread" aria-labelledby="chat-history-title">
             <header class="chat-thread-heading">
@@ -147,7 +188,7 @@ window.SWBOT = window.SWBOT || {};
             <div class="chat-composer">
               <div id="conversation-feedback" class="chat-topic-feedback"></div>
               <form id="chat-form" class="chat-composer-form">
-                <input id="chat-input" maxlength="600" ${pending ? 'disabled' : ''} class="${cls.input}" placeholder="${esc(t('chat.placeholder'))}" aria-label="${esc(t('chat.input'))}" dir="auto" />
+                <input id="chat-input" maxlength="600" class="${cls.input}" placeholder="${esc(t('chat.placeholder'))}" aria-label="${esc(t('chat.input'))}" dir="auto" />
                 <button class="${cls.btn}" type="submit" ${pending ? 'disabled' : ''}>${esc(t('chat.send'))}</button>
               </form>
             </div>
@@ -171,13 +212,19 @@ window.SWBOT = window.SWBOT || {};
       root.querySelector('#chat-ai').onchange = (event) => { useAi = event.target.checked; };
       root.querySelector('#chat-form').onsubmit = (event) => {
         event.preventDefault();
+        if (pending) return;
         const input = root.querySelector('#chat-input');
         const message = input.value;
         input.value = '';
         SWBOT.chat.Chat.send(message);
-        root.querySelector('#chat-input')?.focus();
+        root.querySelector('#chat-input')?.focus({ preventScroll: true });
       };
-      log.scrollTop = log.scrollHeight;
+      restoreInputs?.();
+      if (showLatest) showLatestTurn(log, providerFinished);
+      else log.scrollTop = scrollTop;
+      renderedConversation = state.chat;
+      renderedReply = latest;
+      renderedPending = pending;
     },
   };
 })();

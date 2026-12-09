@@ -4,18 +4,22 @@
 
 :root {
   color-scheme: light;
-  --paper: #f5f6f2;
+  --paper: #f4f8fc;
   --surface: #ffffff;
-  --ink: #21342f;
-  --evergreen: #173d34;
-  --accent: #23614f;
-  --line: #d9e1da;
-  --control-line: #7c9084;
-  --sand: #f0e7d6;
-  --muted: #53645c;
-  --wash: #e7efe8;
+  --ink: #1e3a5f;
+  --heading: #1e40af;
+  --accent: #2563eb;
+  --accent-hover: #1d4ed8;
+  --line: #d3e4f4;
+  --control-line: #738cab;
+  --sand: #f4ecdc;
+  --muted: #53677f;
+  --wash: #dbeafe;
+  --rail: #eaf4ff;
+  --sky: #38bdf8;
+  --turquoise: #14b8a6;
   --danger: #a13d30;
-  --focus: #276699;
+  --focus: #1d4ed8;
   --radius: 8px;
   --page-gutter: clamp(1rem, 3vw, 3rem);
   --shell-width: 1720px;
@@ -25,7 +29,7 @@
 
 @layer base {
   body {
-    min-block-size: 100vh;
+    min-block-size: 100dvh;
     background: var(--paper);
     color: var(--ink);
     font-family: system-ui, "Segoe UI", Arial, sans-serif;
@@ -65,13 +69,13 @@
   }
 
   ::selection {
-    background: #cce3d3;
-    color: var(--evergreen);
+    background: var(--wash);
+    color: var(--heading);
   }
 }
 
 .ui-title, .ui-heading {
-  color: var(--evergreen);
+  color: var(--heading);
   font-weight: 700;
   line-height: 1.25;
   text-wrap: balance;
@@ -134,11 +138,11 @@ textarea.ui-input { resize: vertical; }
   color: var(--surface);
 }
 
-.ui-button-primary:hover { background: var(--evergreen); }
+.ui-button-primary:hover { background: var(--accent-hover); }
 .ui-button-secondary {
   border-color: var(--control-line);
   background: var(--surface);
-  color: var(--evergreen);
+  color: var(--heading);
 }
 .ui-button-secondary:hover { background: var(--wash); }
 .ui-muted { color: var(--muted); font-size: .875rem; }
@@ -150,7 +154,7 @@ textarea.ui-input { resize: vertical; }
   z-index: 40;
   padding: .5rem .85rem;
   border-radius: 6px;
-  background: var(--evergreen);
+  background: var(--heading);
   color: white;
   translate: 0 -200%;
 }
@@ -183,24 +187,14 @@ textarea.ui-input { resize: vertical; }
   min-inline-size: 0;
 }
 
-.site-brand { color: var(--evergreen); }
+.site-brand { color: var(--heading); }
 
 .brand-mark {
-  display: flex;
-  align-items: flex-end;
-  justify-content: center;
-  gap: 3px;
-  direction: ltr;
-  flex: 0 0 2.2rem;
-  block-size: 2.2rem;
-  padding-block-end: .57rem;
-  border-radius: 7px;
-  background: var(--evergreen);
+  flex: 0 0 2.375rem;
+  inline-size: 2.375rem;
+  block-size: 2.375rem;
+  object-fit: contain;
 }
-
-.brand-mark i { inline-size: 4px; block-size: 9px; border-radius: 1px 1px 0 0; background: #b4d5bd; }
-.brand-mark i:nth-child(2) { block-size: 16px; }
-.brand-mark i:nth-child(3) { block-size: 12px; background: #f0d7a8; }
 
 .brand-lockup { display: grid; line-height: 1.2; }
 .brand-lockup strong {
@@ -231,7 +225,7 @@ textarea.ui-input { resize: vertical; }
   min-block-size: 2.5rem;
   padding-inline: .45rem;
   border-radius: 6px;
-  color: var(--evergreen);
+  color: var(--heading);
   font-size: .875rem;
   font-weight: 650;
 }
@@ -259,12 +253,17 @@ textarea.ui-input { resize: vertical; }
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   max-inline-size: var(--shell-width);
-  min-block-size: calc(100vh - var(--header-height));
+  min-block-size: calc(100dvh - var(--header-height) - 1px);
   margin-inline: auto;
 }
 
 .has-session .app-shell { grid-template-columns: var(--rail-width) minmax(0, 1fr); }
-.app-sidebar { display: none; background: var(--evergreen); color: #f4f8ef; }
+.app-sidebar {
+  display: none;
+  border-inline-end: 1px solid var(--line);
+  background: var(--rail);
+  color: var(--ink);
+}
 .has-session .app-sidebar { display: block; }
 
 .app-sidebar nav {
@@ -281,7 +280,7 @@ textarea.ui-input { resize: vertical; }
 .nav-group { display: grid; gap: .14rem; }
 .nav-group > p {
   margin: 0 .7rem .3rem;
-  color: #c4d9cc;
+  color: var(--muted);
   font-size: .72rem;
   font-weight: 650;
 }
@@ -299,20 +298,20 @@ textarea.ui-input { resize: vertical; }
   text-align: start;
 }
 
-.app-sidebar .app-nav-link:hover { background: #285146; }
+.app-sidebar .app-nav-link:hover { background: #e0eeff; }
 .app-sidebar .app-nav-link[aria-current] {
-  border-inline-start-color: #bddebf;
-  background: #315c50;
-  color: #fff;
+  border-inline-start-color: var(--accent);
+  background: var(--wash);
+  color: var(--heading);
   font-weight: 750;
 }
-.app-sidebar :focus-visible { outline-color: #b7e3c3; outline-offset: -2px; }
+.app-sidebar :focus-visible { outline-color: var(--focus); outline-offset: -2px; }
 
 .nav-session {
   display: grid;
   gap: .14rem;
   padding-block-start: .65rem;
-  border-block-start: 1px solid #527468;
+  border-block-start: 1px solid var(--line);
 }
 
 #guest-nav nav { display: flex; flex-wrap: wrap; justify-content: end; gap: .15rem; }
@@ -343,7 +342,7 @@ textarea.ui-input { resize: vertical; }
   block-size: 2.75rem;
   border: 1px solid var(--control-line);
   border-radius: 6px;
-  color: var(--evergreen);
+  color: var(--heading);
 }
 
 .nav-toggle span, .nav-toggle span::before, .nav-toggle span::after {
@@ -371,10 +370,10 @@ textarea.ui-input { resize: vertical; }
   max-inline-size: calc(100vw - 2rem);
   padding: .65rem .9rem;
   border-radius: 6px;
-  background: var(--evergreen);
+  background: var(--heading);
   color: white;
   font-size: .875rem;
-  box-shadow: 0 4px 16px #173d3426;
+  box-shadow: 0 4px 16px #1e3a5f26;
   transition: opacity .15s ease;
 }
 
@@ -390,7 +389,7 @@ textarea.ui-input { resize: vertical; }
     display: block;
     inline-size: min(100%, 19rem);
     border-end-start-radius: var(--radius);
-    box-shadow: 0 5px 18px #173d3433;
+    box-shadow: 0 5px 18px #1e3a5f33;
   }
   .app-sidebar nav { position: static; padding: .95rem; }
 }
@@ -401,7 +400,7 @@ textarea.ui-input { resize: vertical; }
   .header-actions { gap: .35rem; }
   .brand-lockup > span { display: none; }
   .site-brand { gap: .4rem; }
-  .brand-mark { flex-basis: 1.92rem; block-size: 1.92rem; padding-block-end: .45rem; }
+  .brand-mark { flex-basis: 2rem; inline-size: 2rem; block-size: 2rem; }
   .account-link { max-inline-size: 6.75rem; padding-inline: .3rem; gap: .3rem; }
   #guest-nav .app-nav-link { padding-inline: .35rem; font-size: .78rem; }
   #guest-nav .app-nav-link[aria-current="page"] { display: none; }

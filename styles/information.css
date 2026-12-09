@@ -1,4 +1,7 @@
 .information-page {
+  --information-sky: color-mix(in srgb, var(--wash) 45%, var(--surface));
+  --information-teal: #e6f8f6;
+  --information-teal-ink: #155e58;
   container-type: inline-size;
   color: var(--ink);
 }
@@ -13,7 +16,6 @@
 }
 
 .resource-layout,
-.admin-layout,
 .bulletin-layout--editor {
   display: grid;
   align-items: start;
@@ -35,7 +37,7 @@
 }
 
 .resource-section + .resource-section {
-  background: var(--sand);
+  background: var(--information-sky);
 }
 
 .resource-search {
@@ -129,7 +131,7 @@
   align-items: start;
   gap: .75rem;
   padding-block: .85rem;
-  border-block-end: 1px solid color-mix(in srgb, var(--ink) 16%, transparent);
+  border-block-end: 1px solid var(--line);
   overflow-wrap: anywhere;
 }
 
@@ -147,7 +149,7 @@
   inline-size: .85rem;
   block-size: 1.06rem;
   margin-block-start: .32rem;
-  color: var(--evergreen);
+  color: var(--heading);
   border: 1px solid currentColor;
   border-radius: 2px;
 }
@@ -165,7 +167,7 @@
   align-items: center;
   gap: .55rem;
   min-block-size: 2.75rem;
-  color: var(--evergreen);
+  color: var(--heading);
   font-size: .875rem;
   font-weight: 650;
   text-decoration: underline;
@@ -222,7 +224,7 @@
 
 .bulletin-entry {
   display: grid;
-  grid-template-columns: minmax(6rem, 8rem) minmax(0, 1fr) auto;
+  grid-template-columns: minmax(6rem, 9rem) minmax(0, 1fr);
   align-items: start;
   gap: .8rem 1.1rem;
   padding-block: 1.25rem;
@@ -246,16 +248,20 @@
   padding: .1rem .42rem;
   border-inline-start: 2px solid var(--accent);
   background: var(--wash);
-  color: var(--evergreen);
+  color: var(--heading);
   font-weight: 650;
   overflow-wrap: anywhere;
 }
 
 .bulletin-entry[data-category="registration"] .bulletin-category,
 .bulletin-entry[data-category="exams"] .bulletin-category {
-  border-inline-start-color: #8e641f;
-  background: var(--sand);
-  color: #65440e;
+  border-inline-start-color: #168078;
+  background: var(--information-teal);
+  color: var(--information-teal-ink);
+}
+
+.bulletin-meta strong {
+  color: var(--danger);
 }
 
 .bulletin-meta time {
@@ -277,10 +283,6 @@
   margin-block: .24rem .45rem;
   line-height: 1.65;
   white-space: pre-line;
-}
-
-.bulletin-edit {
-  justify-self: start;
 }
 
 .bulletin-editor label {
@@ -315,20 +317,6 @@
   margin-block-start: 1rem;
 }
 
-.admin-layout {
-  grid-template-columns: minmax(0, 1fr) minmax(11rem, 15rem);
-}
-
-.admin-tools {
-  display: grid;
-  gap: 1rem;
-}
-
-.admin-announcements {
-  display: block;
-  text-align: center;
-}
-
 .admin-data {
   padding: 1rem;
   border: 1px solid var(--line);
@@ -342,19 +330,6 @@
 
 .admin-data #data-reset {
   color: var(--danger, #a23127);
-}
-
-.admin-statistics-heading {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: start;
-  justify-content: space-between;
-  gap: .65rem 1rem;
-  margin-block-end: 1.1rem;
-}
-
-.admin-statistics-heading h2 {
-  margin-block-end: .25rem;
 }
 
 .admin-metrics {
@@ -377,51 +352,28 @@
   border-block-start: 1px solid var(--line);
 }
 
-.admin-metrics dt,
-.admin-average dt {
+.admin-metrics dt {
   color: var(--muted);
   font-size: .83rem;
   overflow-wrap: anywhere;
 }
 
-.admin-metrics dd,
-.admin-average dd {
-  color: var(--evergreen);
+.admin-metrics dd {
+  color: var(--heading);
   font-size: 1.37rem;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
 }
 
-.admin-feedback {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1rem 1.5rem;
-  margin-block-start: 1.15rem;
-}
-
-.admin-ratings {
-  padding: .9rem;
-  border: 1px solid var(--line);
-  border-radius: var(--radius, 8px);
-  background: var(--wash);
-}
-
-.admin-average {
-  margin-block-end: .8rem;
-  padding-block-end: .55rem;
-  border-block-end: 1px solid var(--line);
-}
-
-.admin-breakdown h3,
-.admin-comments h3 {
+.admin-breakdown h3 {
   margin-block-end: .4rem;
-  color: var(--evergreen);
-  font-size: .94rem;
+  color: var(--heading);
+  font-size: 1rem;
   font-weight: 680;
 }
 
-.admin-breakdown + .admin-breakdown {
-  margin-block-start: 1.05rem;
+.admin-breakdown > p + dl {
+  margin-block-start: .5rem;
 }
 
 .admin-breakdown-row {
@@ -451,7 +403,7 @@
   inline-size: 100%;
   block-size: .4rem;
   appearance: none;
-  background: none;
+  background: var(--information-sky);
   border: 0;
   border-radius: 2px;
 }
@@ -472,15 +424,6 @@
   border-radius: 2px;
 }
 
-.admin-comments {
-  margin-block-start: 1.25rem;
-}
-
-.admin-comments li {
-  padding-block: .65rem;
-  border-block-start: 1px solid var(--line);
-}
-
 .admin-comment {
   margin-block-start: .2rem;
   white-space: pre-wrap;
@@ -488,15 +431,13 @@
 }
 
 @container (max-width: 46rem) {
-  .admin-layout,
   .bulletin-layout--editor {
     grid-template-columns: minmax(0, 1fr);
   }
 }
 
 @container (max-width: 36rem) {
-  .resource-layout,
-  .admin-feedback {
+  .resource-layout {
     grid-template-columns: minmax(0, 1fr);
   }
 
@@ -535,7 +476,7 @@
   flex-wrap: wrap;
   gap: .35rem;
   margin-block-end: clamp(1rem, 2.4vw, 1.6rem);
-  padding: .45rem;
+  padding: .4rem;
   border: 1px solid var(--line);
   border-radius: var(--radius);
   background: var(--surface);
@@ -544,21 +485,24 @@
 .admin-portal-nav > a {
   display: inline-flex;
   align-items: center;
+  min-inline-size: 0;
   min-block-size: 2.5rem;
   padding: .35rem .68rem;
   border-radius: .375rem;
-  color: var(--evergreen);
+  color: var(--heading);
   font-size: .875rem;
   font-weight: 600;
 }
 
 .admin-portal-nav > a:hover,
 .admin-portal-nav > [aria-current="page"] {
-  background: var(--wash);
+  background: var(--information-sky);
 }
 
 .admin-portal-nav > [aria-current="page"] {
+  background: var(--wash);
   box-shadow: inset 0 -2px var(--accent);
+  font-weight: 700;
 }
 
 .admin-portal-panel {
@@ -574,6 +518,7 @@
 
 .admin-overview-catalog {
   grid-column: 1 / -1;
+  background: var(--information-sky);
 }
 
 .admin-overview .admin-metrics {
@@ -609,6 +554,65 @@
   min-inline-size: 0;
   font-size: .875rem;
   font-weight: 600;
+}
+
+.admin-portal-panel > :is(div, section),
+.admin-portal-panel :is(label, details, pre) {
+  min-inline-size: 0;
+}
+
+.admin-portal-panel pre {
+  margin-block: .5rem;
+  padding: .75rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--information-sky);
+}
+
+#analytics-charts > .admin-metrics {
+  padding-inline: clamp(.85rem, 2vw, 1.4rem);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--information-sky);
+}
+
+#admin-catalog-results .admin-data {
+  overflow-wrap: anywhere;
+}
+
+#admin-catalog-results details > summary {
+  inline-size: fit-content;
+  min-block-size: 2.625rem;
+  padding-block: .55rem;
+  color: var(--heading);
+  font-weight: 600;
+}
+
+.admin-portal-panel > div:has(> :is(#faq-management-editor, #forms-management-editor)) {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+:is(#faq-management-form, #forms-management-form) > div:first-child {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+}
+
+:is(#faq-management-list, #forms-management-list) > article {
+  border-color: var(--line);
+}
+
+.admin-portal-panel [data-resource-delete] {
+  color: var(--danger);
+}
+
+.admin-portal-panel [data-resource-delete]:hover,
+.bulletin-delete:hover {
+  border-color: var(--danger);
+}
+
+@container (min-width: 58rem) {
+  .admin-portal-panel > div:has(> :is(#faq-management-editor, #forms-management-editor)) {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  }
 }
 
 @container (max-width: 720px) {
@@ -711,6 +715,7 @@
 
 .bulletin-filters {
   margin-block-end: 1rem;
+  background: var(--information-sky);
 }
 
 .bulletin-filter-grid {

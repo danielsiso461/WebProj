@@ -5,11 +5,11 @@ window.SWBOT = window.SWBOT || {};
   Object.assign(SWBOT.messages, {
     'auth.loginTitle': ['כניסה ל-SW-BOT', 'تسجيل الدخول إلى SW-BOT', 'Sign in to SW-BOT'],
     'auth.college': ['המכללה האקדמית להנדסה בראודה', 'كلية براوده الأكاديمية للهندسة', 'Braude College of Engineering'],
-    'auth.workspace': ['מרחב הלימודים שלך', 'مساحتك الدراسية', 'Your study workspace'],
+    'auth.workspace': ['ברוכים הבאים למרחב הלימודים', 'أهلًا بك في مساحتك الدراسية', 'Welcome to your study space'],
     'auth.workspaceDescription': [
-      'חיפוש קורסים, תכנון מערכת שעות וחישוב ממוצע משוקלל במקום אחד.',
-      'ابحث عن المساقات، وخطّط لجدولك الدراسي، واحسب معدّلك المرجّح في مكان واحد.',
-      'Find courses, plan your timetable, and calculate your weighted average in one place.',
+      'כאן אפשר למצוא קורסים, לבנות מערכת שעות ולחשב ממוצע משוקלל.',
+      'هنا يمكنك العثور على المساقات وبناء جدولك الدراسي وحساب معدّلك المرجّح.',
+      'Explore courses, build your timetable, and calculate your weighted average.',
     ],
     'auth.username': ['שם משתמש', 'اسم المستخدم', 'Username'],
     'auth.password': ['סיסמה', 'كلمة المرور', 'Password'],
