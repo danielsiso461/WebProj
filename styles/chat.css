@@ -21,7 +21,7 @@ body:has(#view[data-route="chat"]) #toast {
 .chat-thread {
   display: grid;
   grid-template-rows: auto minmax(0, 1fr) auto;
-  block-size: max(26rem, min(76dvh, calc(100dvh - var(--header-height) - 5.25rem)));
+  block-size: max(26rem, min(78dvh, calc(100dvh - var(--header-height) - 5.25rem)));
   border: 1px solid var(--line);
   border-radius: var(--radius);
   background: var(--surface);

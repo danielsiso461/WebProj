@@ -17,9 +17,9 @@ The shared Tailwind source defines the new color tokens for feature styles. The 
 | Sky and turquoise accents | `#38BDF8`, `#14B8A6` |
 | Dividers and control outlines | `#D3E4F4`, `#738CAB` |
 
-The original [SW-BOT mark](../assets/sw-bot-logo.svg) combines an open book and a conversation bubble. Sign-in, registration, the navigation header, and the browser favicon all use the same local asset. The chat uses a taller independent transcript with the composer below it and space for course recommendations and feedback. At 1440 × 1000, the empty conversation panel grew from 297 px to 760 px tall, and the transcript grew from 845 px to 943 px wide. Sign-in retains the two-column layout on desktop and stacks into a single column on mobile.
+The original [SW-BOT mark](../assets/sw-bot-logo.svg) combines an open book and a conversation bubble. Sign-in, registration, the navigation header, and the browser favicon all use the same local asset. The chat uses a taller independent transcript with the composer below it and space for course recommendations and feedback. At 1440 × 1000, the empty conversation panel grew from 297 px to 780 px tall, and the transcript grew from 845 px to 943 px wide. Sign-in retains the two-column layout on desktop and stacks into a single column on mobile.
 
-The implementation commit `3dfe7eca82b1ec5002be60f062ad166c866d22e2` passed 54 repository tests and 19 Chromium workflow checks. The browser matrix covered 18 routes in Hebrew, Arabic, and English at six widths (324 combinations). The checks covered the expanded administration portal, managed Arabic content reaching student views and chat, actual CSV and PDF downloads, and the local chatbot fallback. Live Gemini was unconfigured in the test environment.
+The refinement passed 54 repository tests and 19 Chromium workflow checks. The browser matrix covered 18 routes in Hebrew, Arabic, and English at six widths (324 combinations). The checks covered the expanded administration portal, managed Arabic content reaching student views and chat, actual CSV and PDF downloads, and the local chatbot fallback. Live Gemini was unconfigured in the test environment.
 
 ## Original visual system
 
