@@ -6,3 +6,6 @@ coverage/
 *.log
 __pycache__/
 *.pyc
+
+dist/
+.private/
