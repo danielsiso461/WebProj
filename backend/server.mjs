@@ -1,3 +1,4 @@
+import { officialCurriculum } from '../src/academic.js';
 import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
@@ -25,15 +26,6 @@ const DEPARTMENTS = new Set(['softwareEngineering', 'computerScience', 'informat
 const INTENTS = new Set(['overview', 'prerequisites', 'comparison', 'recommendations']);
 function isRecord(value) {
     return value && typeof value === 'object' && !Array.isArray(value);
-}
-
-function officialCurriculum(record) {
-    return (
-        ['cached-official', 'verified-official'].includes(record?.verificationStatus) &&
-        /^https:\/\/(?:w3\.braude\.ac\.il|braude\.ac\.il|info\.braude\.ac\.il)\//.test(
-            record.sourceUrl,
-        )
-    );
 }
 
 function validScope({ language, department }) {

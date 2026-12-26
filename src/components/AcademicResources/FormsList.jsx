@@ -1,7 +1,7 @@
 import { useContext } from 'react';
 import { Context } from '../../Context.js';
 function FormsList() {
-    const { user, t, data } = useContext(Context);
+    const { user, t, data, program } = useContext(Context);
     return (
         <section className="ui-surface">
             <h2>
@@ -18,7 +18,15 @@ function FormsList() {
                     </p>
                 ))}
             {data.sources
-                .filter((s) => s.status === 'verified')
+                .filter(
+                    (s) =>
+                        s.status === 'verified' &&
+                        (s.id === 'curriculum'
+                            ? program === 'bsc-software'
+                            : !s.id.match(/^(program|curriculum)-/) ||
+                              s.id === 'program-' + program ||
+                              s.id === 'curriculum-' + program),
+                )
                 .map((s) => (
                     <a className="block" key={s.id} href={s.url}>
                         {s.title}

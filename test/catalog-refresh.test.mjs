@@ -18,6 +18,7 @@ const record = (name) => [
                 academicYear: '2026-2027',
                 sourceUrl: 'https://w3.braude.ac.il/shnaton-26-27/bsc/software/',
                 verificationStatus: 'cached-official',
+                retrievedAt: '2026-11-05',
             },
         ],
     },

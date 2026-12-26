@@ -1,37 +1,16 @@
-import { statistics } from './statistics.js';
+import { matchesFilter, statistics } from './statistics.js';
 import { DatabaseSync } from 'node:sqlite';
 import { mkdirSync } from 'node:fs';
 import { randomBytes, randomUUID, scrypt, timingSafeEqual, createHash } from 'node:crypto';
 import { promisify } from 'node:util';
-import registry from '../data/programs.json' with { type: 'json' };
+import { catalog, academicProfile, scopedCourses, summarize, publicState } from './academics.js';
+import { departments } from '../src/academic.js';
 const derive = promisify(scrypt);
 const digest = (value) => createHash('sha256').update(value).digest('hex');
 const valid = (value, max = 100) =>
     typeof value === 'string' && value.trim() && value.length <= max;
 function check(ok, status = 400, error = 'invalid') {
     if (!ok) throw Object.assign(Error(error), { status });
-}
-function profile(p) {
-    check(
-        valid(p?.name) &&
-            registry.programs.some((x) => x.id === p.program) &&
-            [1, 2, 3, 4].includes(p.year) &&
-            [1, 2].includes(p.semester) &&
-            typeof p.preferences === 'string' &&
-            p.preferences.length <= 500,
-    );
-    check(
-        !p.limit ||
-            (Number.isFinite(Number(p.limit)) && Number(p.limit) > 0 && Number(p.limit) <= 60),
-    );
-    return {
-        ...(p.limit ? { limit: String(p.limit) } : {}),
-        name: p.name.trim(),
-        program: p.program,
-        year: p.year,
-        semester: p.semester,
-        preferences: p.preferences,
-    };
 }
 function validateRecord(b) {
     check(
@@ -40,7 +19,7 @@ function validateRecord(b) {
             typeof b.text === 'string' &&
             b.text.length <= 5000,
     );
-    check(!b.program || registry.programs.some((p) => p.id === b.program));
+    check(!b.program || Object.hasOwn(departments, b.program));
     check(!b.date || Number.isFinite(Date.parse(b.date)));
     check(!b.url || (valid(b.url, 1500) && /^https:\/\//i.test(b.url)));
     if (b.kind === 'document')
@@ -57,7 +36,7 @@ export function openStore(directory, adminPassword) {
     mkdirSync(directory, { recursive: true, mode: 0o700 });
     const db = new DatabaseSync(directory + '/app.sqlite');
     db.exec(`PRAGMA busy_timeout=5000;
- CREATE TABLE IF NOT EXISTS users(id INTEGER PRIMARY KEY, username TEXT UNIQUE, student TEXT UNIQUE,salt TEXT,hash BLOB,state TEXT,version INTEGER DEFAULT 0);
+ CREATE TABLE IF NOT EXISTS users(id INTEGER PRIMARY KEY, username TEXT UNIQUE,salt TEXT,hash BLOB,state TEXT,version INTEGER DEFAULT 0);
  CREATE TABLE IF NOT EXISTS sessions(token TEXT PRIMARY KEY,uid INTEGER,expires INTEGER);
  CREATE TABLE IF NOT EXISTS records(id TEXT PRIMARY KEY,value TEXT);
  CREATE TABLE IF NOT EXISTS feedback(uid INTEGER,target TEXT,value TEXT,PRIMARY KEY(uid,target));
@@ -100,6 +79,7 @@ export function openStore(directory, adminPassword) {
                     'Set-Cookie',
                     `sw=${value}; HttpOnly; Path=/; SameSite=Strict; Max-Age=${age}${process.env.COOKIE_SECURE === '1' ? '; Secure' : ''}`,
                 );
+            const revision = (version) => '"' + digest(token + ':' + version) + '"';
             const login = (id) => {
                 const key = randomBytes(32).toString('hex');
                 run('DELETE FROM sessions WHERE token=? OR expires<=?', token, Date.now());
@@ -113,14 +93,24 @@ export function openStore(directory, adminPassword) {
                 check(uid || admin, 401, 'login');
                 return ai.emit('request', req, res);
             }
+            if (path === '/api/admin/statistics' && req.method === 'GET') {
+                const filters = Object.fromEntries(
+                    new URL(req.url, 'http://localhost').searchParams,
+                );
+                const feedback = list('feedback').filter((f) => matchesFilter(f, filters));
+                return send({ charts: statistics(db, feedback, filters), feedback });
+            }
             if (path === '/api/session' && req.method === 'GET') {
                 if (!uid && !admin) return send(null);
                 const user = admin
                     ? { username: 'admin', role: 'Admin' }
-                    : one('SELECT username,student,state,version FROM users WHERE id=?', uid);
+                    : one('SELECT username,state,version FROM users WHERE id=?', uid);
                 if (!admin) {
                     user.role = 'Student';
-                    user.state = JSON.parse(user.state);
+                    const source = catalog();
+                    user.state = publicState(JSON.parse(user.state), source);
+                    user.summary = summarize(user.state, source);
+                    user.revision = revision(user.version);
                 }
                 const records = list('records').filter(
                     (r) =>
@@ -174,32 +164,21 @@ export function openStore(directory, adminPassword) {
                 const name = b.username.trim().toLowerCase();
                 if (path === '/api/register') {
                     check(
-                        typeof b.student === 'string' &&
-                            name !== 'admin' &&
+                        name !== 'admin' &&
                             /^[\p{L}0-9_.-]{3,64}$/u.test(name) &&
-                            /^\d{5,12}$/.test(b.student) &&
-                            name !== b.student &&
-                            b.password.length >= 8 &&
-                            b.password === b.confirm,
+                            b.password.length >= 8,
                     );
-                    const state = { profile: profile(b.profile), studies: {}, chats: [] };
+                    const state = {
+                        profile: academicProfile({ program: b.program }, catalog()),
+                        studies: {},
+                        chats: [],
+                    };
                     const salt = randomBytes(16).toString('hex');
                     const hash = await derive(b.password, salt, 64);
-                    check(
-                        !one(
-                            'SELECT id FROM users WHERE username IN (?,?) OR student IN (?,?)',
-                            name,
-                            b.student,
-                            name,
-                            b.student,
-                        ),
-                        409,
-                        'duplicate',
-                    );
+                    check(!one('SELECT id FROM users WHERE username=?', name), 409, 'duplicate');
                     const id = run(
-                        'INSERT INTO users(username,student,salt,hash,state) VALUES(?,?,?,?,?)',
+                        'INSERT INTO users(username,salt,hash,state) VALUES(?,?,?,?)',
                         name,
-                        b.student,
                         salt,
                         hash,
                         JSON.stringify(state),
@@ -219,26 +198,87 @@ export function openStore(directory, adminPassword) {
                     );
                     return login(0);
                 }
-                const u = one('SELECT * FROM users WHERE username=? OR student=?', name, name);
+                const u = one('SELECT * FROM users WHERE username=?', name);
                 const hash = await derive(b.password, u?.salt || 'unknown', 64);
                 check(u && timingSafeEqual(hash, u.hash), 401, 'credentials');
                 return login(u.id);
             }
             check(uid || admin, 401, 'login');
-            if (path === '/api/state') {
-                check(
-                    typeof b.owner === 'string' &&
-                        Number.isInteger(b.version) &&
-                        !admin &&
-                        Array.isArray(b.state?.chats) &&
-                        b.state.studies &&
-                        typeof b.state.studies === 'object',
-                );
-                const data = {
-                    profile: profile(b.state.profile),
-                    studies: b.state.studies,
-                    chats: b.state.chats,
-                };
+            if (path === '/api/state' || path === '/api/grades') {
+                check(!admin, 403);
+                const current = one('SELECT username,version,state FROM users WHERE id=?', uid);
+                check(req.headers['if-match'] === revision(current.version), 409, 'stale');
+                const data = JSON.parse(current.state);
+                const source = catalog();
+                const program = data.profile.program;
+                const action = path === '/api/grades' ? 'grades' : b.action;
+                if (action === 'profile') {
+                    data.profile = academicProfile(b.profile, source);
+                } else {
+                    check(Object.hasOwn(departments, program));
+                    const courses = scopedCourses(source, data.profile);
+                    const study = (data.studies[program] ??= {});
+                    if ((action === 'chat' || action === 'shortlist') && b.pick) {
+                        const { courseId, remove } = b.pick;
+                        check(
+                            typeof remove === 'boolean' && courses.some((c) => c.id === courseId),
+                        );
+                        const picks = new Set(study.shortlist || []);
+                        if (remove) picks.delete(courseId);
+                        else picks.add(courseId);
+                        study.shortlist = [...picks];
+                    }
+                    if (path === '/api/grades') {
+                        check(Object.keys(b).every((k) => ['courseId', 'score'].includes(k)));
+                        check(typeof b.courseId === 'string' && /^\d{4,8}$/.test(b.courseId));
+                        study.grades ??= {};
+                        if (b.score === null) {
+                            check(Object.hasOwn(study.grades, b.courseId));
+                            delete study.grades[b.courseId];
+                        } else {
+                            check(
+                                courses.some((c) => c.id === b.courseId && c.credits > 0) &&
+                                    Number.isFinite(b.score) &&
+                                    b.score >= 0 &&
+                                    b.score <= 100,
+                            );
+                            study.grades[b.courseId] = { score: b.score };
+                        }
+                    } else if (action === 'progress') {
+                        check(
+                            b.progress &&
+                                typeof b.progress === 'object' &&
+                                Object.entries(b.progress).every(
+                                    ([id, v]) =>
+                                        courses.some((c) => c.id === id) &&
+                                        ['pending', 'completed', 'failed'].includes(v),
+                                ),
+                        );
+                        study.progress = b.progress;
+                    } else if (action === 'schedule') {
+                        check(
+                            b.plans &&
+                                Object.entries(b.plans).every(
+                                    ([term, rows]) =>
+                                        /^[1-4]-[12]$/.test(term) &&
+                                        Array.isArray(rows) &&
+                                        rows.every(
+                                            (g) => valid(g.courseId) && Array.isArray(g.meetings),
+                                        ),
+                                ),
+                        );
+                        // Meeting drafts are personal. Their credit values must always come from the catalog.
+                        for (const rows of Object.values(b.plans))
+                            for (const row of rows) delete row.credits;
+                        study.plans = b.plans;
+                    } else if (action === 'chat') {
+                        check(Array.isArray(b.chats));
+                        data.chats = [
+                            ...b.chats.filter((c) => c.program === program),
+                            ...data.chats.filter((c) => c.program !== program),
+                        ];
+                    } else check(action === 'shortlist' && b.pick);
+                }
                 check(
                     data.chats.every(
                         (c) =>
@@ -263,28 +303,25 @@ export function openStore(directory, adminPassword) {
                             ),
                     ),
                 );
-                for (const study of Object.values(data.studies))
-                    for (const grade of Object.values(study.grades || {}))
-                        check(
-                            Number.isFinite(grade.score) &&
-                                grade.score >= 0 &&
-                                grade.score <= 100 &&
-                                grade.credits > 0,
-                        );
                 check(
                     run(
                         'UPDATE users SET state=?,version=version+1 WHERE id=? AND version=? AND username=?',
                         JSON.stringify(data),
                         uid,
-                        b.version,
-                        b.owner,
+                        current.version,
+                        current.username,
                     ).changes,
                     409,
                     'stale',
                 );
-                if (['profile', 'grades', 'schedule', 'chat', 'progress'].includes(b.action))
-                    event(b.action);
-                return send({ version: b.version + 1 });
+                if (['profile', 'grades', 'schedule', 'chat', 'progress'].includes(action))
+                    event(action);
+                return send({
+                    version: current.version + 1,
+                    revision: revision(current.version + 1),
+                    state: publicState(data, source),
+                    summary: summarize(data, source),
+                });
             }
             if (path === '/api/feedback') {
                 check(

@@ -1,5 +1,13 @@
 // Only aggregate codes and dates leave the server. Never expose questions or grades.
-export function statistics(db, feedback) {
+export function matchesFilter(row, filters) {
+    const day = row.date.slice(0, 10);
+    return (
+        (!filters.from || day >= filters.from) &&
+        (!filters.to || day <= filters.to) &&
+        ['topic', 'mode', 'program'].every((k) => !filters[k] || filters[k] === row[k])
+    );
+}
+export function statistics(db, feedback, filters = {}) {
     const counts = {
         date: {},
         question: {},
@@ -16,6 +24,7 @@ export function statistics(db, feedback) {
     for (const { state } of db.prepare('SELECT state FROM users').iterate()) {
         for (const chat of JSON.parse(state).chats) {
             for (const m of chat.messages) {
+                if (!matchesFilter({ ...m, program: chat.program }, filters)) continue;
                 count('date', m.date.slice(0, 10));
                 count('question', m.topic);
                 count('mode', m.mode);

@@ -48,7 +48,7 @@ function Login() {
                         change={setForm}
                         fields={{
                             username: {
-                                label: 'username or ID',
+                                label: 'username',
                                 autoComplete: 'username',
                                 required: true,
                             },

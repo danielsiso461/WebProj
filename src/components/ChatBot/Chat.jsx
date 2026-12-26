@@ -1,3 +1,5 @@
+import ProviderStatus from './ProviderStatus';
+import { translateReply } from '../../Localization/recommendations';
 import { useContext, useEffect, useRef, useState } from 'react';
 import { Context } from '../../Context.js';
 import { answer } from '../../chat';
@@ -13,19 +15,23 @@ function Chat() {
     const [live, setLive] = useState(false);
     const transcript = useRef(null);
     const { state, t, program, save, run, busy, page } = ctx;
+    const admin = ctx.user.role === 'Admin';
     const chats = state.chats.filter((c) => c.program === program);
     const chat = chats.find((c) => c.id === id);
     useEffect(() => {
         if (page === 'chat') transcript.current.scrollTop = transcript.current.scrollHeight;
     }, [chat, page]);
     async function submit() {
-        const message = await answer(question.trim(), chat?.messages.at(-1), ctx, gemini, live);
+        const message = await answer(question.trim(), chat?.messages || [], ctx, gemini, live);
         const next = {
             program,
             id: chat?.id || crypto.randomUUID(),
             messages: [...(chat?.messages || []), message],
         };
-        await save({ chats: [next, ...state.chats.filter((c) => c.id !== next.id)] }, 'chat');
+        await save(
+            { pick: message.pick, chats: [next, ...state.chats.filter((c) => c.id !== next.id)] },
+            'chat',
+        );
         setId(next.id);
         setQuestion('');
     }
@@ -35,15 +41,25 @@ function Chat() {
             <div className="chat-layout">
                 <section className="chat-thread">
                     <div className="chat-thread-heading">
-                        <button onClick={() => setId(null)}>{t('new')}</button>
-                        {chat && <ConversationFeedback key={chat.id} target={chat.id} />}
+                        <button disabled={busy} onClick={() => setId(null)}>
+                            {t('new')}
+                        </button>
+                        {chat && !admin && <ConversationFeedback key={chat.id} target={chat.id} />}
                     </div>
-                    <div ref={transcript} className="chat-transcript" role="log">
+                    <div ref={transcript} aria-busy={busy} className="chat-transcript" role="log">
                         {!chat && <RecommendationCards />}
+                        {busy && <p>{t('loading')}</p>}
                         {chat?.messages.map((m) => (
                             <article key={m.id}>
                                 <strong>{m.question}</strong>
-                                <p className="whitespace-pre-line">{m.text}</p>
+                                <p className="whitespace-pre-line">
+                                    {m.key ? translateReply(ctx.lang, m.key, m.params) : m.text}
+                                </p>
+                                {m.notes?.map((n) => (
+                                    <p key={n.key}>{translateReply(ctx.lang, n.key, n.params)}</p>
+                                ))}
+                                {m.fallback && <p role="status">{t('fallback')}</p>}
+                                {m.cards?.length > 0 && <RecommendationCards items={m.cards} />}
                                 <small>{t(m.mode)}</small>
                                 <div className="links">
                                     {m.sources.map((s, i) => (
@@ -57,7 +73,7 @@ function Chat() {
                                         </a>
                                     ))}
                                 </div>
-                                <AnswerFeedback target={m.id} />
+                                {!admin && <AnswerFeedback target={m.id} />}
                             </article>
                         ))}
                     </div>
@@ -71,6 +87,7 @@ function Chat() {
                         >
                             <input
                                 aria-label={t('question')}
+                                disabled={busy}
                                 required
                                 maxLength={480}
                                 placeholder={t('question')}
@@ -80,14 +97,7 @@ function Chat() {
                             <button disabled={busy || !question.trim()}>{t('send')}</button>
                         </form>
                         <p>{t('private notice')}</p>
-                        <label>
-                            <input
-                                type="checkbox"
-                                checked={gemini}
-                                onChange={(e) => setGemini(e.target.checked)}
-                            />{' '}
-                            Gemini
-                        </label>{' '}
+                        <ProviderStatus value={gemini} change={setGemini} />
                         <label>
                             <input
                                 type="checkbox"

@@ -1,11 +1,14 @@
-export async function api(path, body) {
+export async function api(path, body, revision) {
     const response = await fetch(
         '/api/' + path,
         body === undefined
             ? {}
             : {
                   method: 'POST',
-                  headers: { 'Content-Type': 'application/json' },
+                  headers: {
+                      'Content-Type': 'application/json',
+                      ...(revision ? { 'If-Match': revision } : {}),
+                  },
                   body: JSON.stringify(body),
               },
     );

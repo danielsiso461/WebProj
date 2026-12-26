@@ -72,7 +72,7 @@ test('catalog replacement keeps other programs and refuses truncated or regresse
 });
 import catalog from '../data/catalog.json' with { type: 'json' };
 import { getCourses } from '../src/academic.js';
-import { recommendForQuestion } from '../src/recommendations.js';
+import { recommendationService } from '../src/recommendations.js';
 test('React catalog preserves distinct curricula and separates historical observations', () => {
     const courses = (programId) => getCourses({ bundle: { programId }, catalog }, 'en');
     const software = courses('bsc-software');
@@ -89,9 +89,19 @@ test('React catalog preserves distinct curricula and separates historical observ
     assert.equal(science.find((c) => c.id === '11004').prerequisites, null);
     assert.deepEqual(software.find((c) => c.id === '11004').prerequisites, []);
     assert.ok(software.every((c) => !c.groups?.length));
-    const ctx = { courses: software, profile: { year: 1, semester: 1 }, study: {} };
-    const plan = recommendForQuestion('recommend 6 credits', null, ctx);
-    assert.ok(plan.selected.length);
-    assert.ok(plan.selected.reduce((s, c) => s + c.credits, 0) <= 6);
-    assert.equal(recommendForQuestion('next semester', plan, ctx).limit, 6);
+    const ctx = {
+        program: 'bsc-software',
+        user: { role: 'Student' },
+        data: { catalog },
+        profile: { year: 1, semester: 1, entryYear: '2026-2027' },
+        study: {},
+    };
+    const service = recommendationService(ctx);
+    const plan = service.answer('recommend courses up to 6 credits');
+    assert.ok(plan.recommendations.length);
+    assert.ok(plan.recommendations.reduce((s, c) => s + c.credits, 0) <= 6);
+    assert.equal(
+        service.answer('next semester', [{ role: 'bot', reply: plan }]).conversation.credits,
+        6,
+    );
 });

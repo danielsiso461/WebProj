@@ -1,3 +1,4 @@
+import CreditSummary from './CreditSummary';
 import { useContext, useState } from 'react';
 import { Context } from '../../Context.js';
 import AcademicFields from './AcademicFields';
@@ -8,7 +9,7 @@ function UserProfile() {
     return (
         <>
             <h1>
-                {t('profile')} · {user.username} · {user.student}
+                {t('profile')} · {user.username}
             </h1>
             <form
                 className="ui-surface fields"
@@ -20,7 +21,13 @@ function UserProfile() {
                 <AcademicFields values={draft} change={setDraft} />
                 <button>{t('save')}</button>
             </form>
-            <AcademicProgress />
+            {profile.program && (
+                <>
+                    <CreditSummary />
+                    <a href="#/grades">{t('grades')}</a>
+                    <AcademicProgress />
+                </>
+            )}
         </>
     );
 }

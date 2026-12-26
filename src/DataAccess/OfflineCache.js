@@ -1,3 +1,4 @@
+import { departments } from '../academic.js';
 import { api } from './APIClient';
 export async function loadPublic(path) {
     const key = 'public:' + path;
@@ -25,7 +26,7 @@ export async function loadData(program) {
     const results = await Promise.all(paths.map(loadPublic));
     const [registry, catalog, knowledge, sources, windows, bundle] = results.map((r) => r.data);
     return {
-        programs: registry.programs,
+        programs: registry.programs.filter((p) => Object.hasOwn(departments, p.id)),
         catalog,
         knowledge,
         sources,

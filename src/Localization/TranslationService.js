@@ -78,6 +78,23 @@ end|סיום|النهاية
 manual plan only|תכנון ידני בלבד, לא לרישום|تخطيط يدوي فقط وليس للتسجيل
 historical|מידע היסטורי בלבד|معلومات تاريخية فقط
 overlap|קיימת חפיפה בזמנים|يوجد تعارض في الأوقات
+personal target|יעד אישי לסמסטר|هدف شخصي للفصل
+degree minimum|מינימום לתואר|الحد الأدنى للدرجة
+semester maximum|מגבלה רשמית לסמסטר|الحد الرسمي للفصل
+earned|נקודות שהושלמו לפי דיווח אישי|نقاط مكتسبة حسب التصريح
+unverified|לא מאומת|غير مؤكد
+estimate|אומדן בלבד|تقدير فقط
+fallback|השירות החיצוני אינו זמין. מוצגת תשובה מקומית.|الخدمة الخارجية غير متاحة. تظهر إجابة محلية.
+unconfigured|לא מוגדר|غير مهيأ
+untested|טרם נבדק|لم يختبر
+connected|מחובר|متصل
+unavailable|לא זמין|غير متاح
+shortlist|רשימה לתכנון מערכת|قائمة التخطيط
+added to shortlist|נוסף לרשימת התכנון|أضيف لقائمة التخطيط
+removed from shortlist|הוסר מרשימת התכנון|حذف من قائمة التخطيط
+incomplete|רשומות עם מידע חסר|سجلات غير مكتملة
+cached source|עותק שנתון שמור|نسخة محفوظة من الدليل
+catalog|שנתונים|الأدلة الأكاديمية
 credit limit|מכסת נקודות זכות|حد النقاط
 import JSON|ייבוא JSON|استيراد JSON
 generate|יצירת מערכות|إنشاء جداول
@@ -131,6 +148,7 @@ export function translator(lang) {
             : dictionary.get(key)?.[lang]) || key;
 }
 const english = {
+    fallback: 'External service unavailable. Showing a local answer.',
     welcome: 'Your academic workspace',
     college: 'Braude College of Engineering',
     intro: 'Explore courses, plan your semester and find academic answers in one place.',

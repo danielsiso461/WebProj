@@ -1,3 +1,4 @@
+import PlanningList from './PlanningList';
 import ObservedGroups from './ObservedGroups';
 import { useEffect, useContext, useState } from 'react';
 import { Context } from '../../Context.js';
@@ -9,24 +10,35 @@ import { planningAvailability } from '../../../public/planning';
 import { checkProgramImport } from '../../../public/programs';
 import { available } from '../../academic';
 function ScheduleBuilder() {
-    const { data, program, courses, profile, study, run, update, t, lang } = useContext(Context);
-    const [term, setTerm] = useState({ year: profile.year, semester: profile.semester });
+    const { data, schedule, program, courses, profile, study, run, update, t, lang } =
+        useContext(Context);
+    const [term, setTerm] = useState({ year: profile.year || 1, semester: profile.semester || 1 });
     const [imported, setImported] = useState(null);
     const [choices, setChoices] = useState([]);
     const [days, setDays] = useState([0, 1, 2, 3, 4, 5]);
     const [limit, setLimit] = useState(profile.limit || '');
     useEffect(() => {
-        setTerm({ year: profile.year, semester: profile.semester });
+        setTerm({ year: profile.year || 1, semester: profile.semester || 1 });
         setLimit(profile.limit || '');
         reset();
     }, [profile.year, profile.semester, profile.limit]);
     useEffect(() => {
         reset();
     }, [study.progress]);
+    useEffect(() => {
+        const c = courses.find((x) => x.id === schedule);
+        if (c?.year && c.semester) {
+            setTerm({ year: c.year, semester: c.semester });
+            reset();
+        }
+    }, [schedule]);
     const [problem, setProblem] = useState('');
     const [selection, setSelection] = useState([]);
     const key = term.year + '-' + term.semester;
-    const plan = study.plans?.[key] || [];
+    const plan = (study.plans?.[key] || []).map((g) => ({
+        ...g,
+        credits: courses.find((c) => c.id === g.courseId)?.credits ?? null,
+    }));
     const academic = imported || data.bundle.academic;
     const completed = Object.keys(study.progress || {}).filter(
         (id) => study.progress[id] === 'completed',
@@ -43,6 +55,10 @@ function ScheduleBuilder() {
     const historical = data.bundle.observed;
     const total = plan.reduce((sum, g) => sum + (g.credits || 0), 0);
     async function store(rows) {
+        rows = rows.map((g) => ({
+            ...g,
+            credits: courses.find((c) => c.id === g.courseId)?.credits ?? null,
+        }));
         if (rows.some((g, i) => rows.slice(i + 1).some((h) => conflicts(g.meetings, h.meetings))))
             throw Error('overlap');
         if (rows.length >= plan.length && limit && rows.some((g) => g.credits == null))
@@ -76,12 +92,19 @@ function ScheduleBuilder() {
                         reset();
                     }}
                     fields={{
-                        year: { options: { 1: 1, 2: 2, 3: 3, 4: 4 } },
+                        year: {
+                            options: {
+                                1: 1,
+                                2: 2,
+                                3: 3,
+                                ...(program === 'bsc3-software' ? {} : { 4: 4 }),
+                            },
+                        },
                         semester: { options: { 1: 1, 2: 2 } },
                     }}
                 />
                 <label>
-                    {t('credit limit')}
+                    {t('personal target')}
                     <input
                         type="number"
                         min="1"
@@ -198,6 +221,12 @@ function ScheduleBuilder() {
                     </>
                 )}
             </section>
+            <PlanningList />
+            {schedule && !relevant.some((c) => c.id === schedule) && (
+                <p role="status">
+                    {schedule} · {t('check manually')}
+                </p>
+            )}
             <CourseGroupSelector relevant={relevant} plan={plan} store={store} />
             <section className="ui-surface printable">
                 <h2>

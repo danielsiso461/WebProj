@@ -24,6 +24,7 @@ const catalog = [
                 prerequisites: null,
                 corequisites: null,
                 verificationStatus: 'cached-official',
+                retrievedAt: '2026-11-05',
                 sourceUrl,
             },
         ],
@@ -106,6 +107,7 @@ test('passes only canonical public fields to Gemini and returns Hebrew and Arabi
                     prerequisites: null,
                     corequisites: null,
                     sourceUrl,
+                    retrievedAt: '2026-11-05',
                 },
             ]);
             assert.equal(body.generationConfig.maxOutputTokens, 1024);

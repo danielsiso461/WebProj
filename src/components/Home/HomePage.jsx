@@ -3,16 +3,16 @@ import { Context } from '../../Context.js';
 import AnnouncementList from '../Announcements/AnnouncementList';
 import RecommendationCards from '../ChatBot/RecommendationCards';
 function HomePage() {
-    const { profile, t, data, pages } = useContext(Context);
+    const { profile, user, t, data, pages } = useContext(Context);
     return (
         <>
             <h1>
-                {t('welcome')}, {profile.name}
+                {t('welcome')}, {user.username}
             </h1>
             <section className="ui-surface">
                 <h2>{data.programs.find((p) => p.id === profile.program)?.name}</h2>
                 <p>
-                    {t('year')} {profile.year} · {t('semester')} {profile.semester} ·{' '}
+                    {t('year')} {profile.year || '—'} · {t('semester')} {profile.semester || '—'} ·{' '}
                     {profile.preferences}
                 </p>
                 <div className="links">

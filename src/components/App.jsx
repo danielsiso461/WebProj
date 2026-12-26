@@ -76,23 +76,30 @@ function App() {
     const t = translator(lang);
     const admin = user?.role === 'Admin';
     const pages =
-        !user && offline
-            ? { courses: Courses, resources: Resources }
-            : admin
-              ? { admin: Admin }
-              : user
-                ? {
-                      home: Home,
-                      profile: Profile,
-                      courses: Courses,
-                      schedule: Schedule,
-                      grades: Grades,
-                      chat: Chat,
-                      resources: Resources,
-                      announcements: Announcements,
-                  }
-                : { login: Login, register: Register };
-    const page = Object.hasOwn(pages, route) ? route : Object.keys(pages)[0];
+        profile && !profile.program
+            ? { profile: Profile }
+            : !user && offline
+              ? { courses: Courses, resources: Resources }
+              : admin
+                ? { admin: Admin }
+                : user
+                  ? {
+                        home: Home,
+                        profile: Profile,
+                        courses: Courses,
+                        schedule: Schedule,
+                        grades: Grades,
+                        chat: Chat,
+                        resources: Resources,
+                        announcements: Announcements,
+                    }
+                  : { login: Login, register: Register };
+    const page =
+        profile && !profile.program
+            ? 'profile'
+            : Object.hasOwn(pages, route)
+              ? route
+              : Object.keys(pages)[0];
     useEffect(() => {
         if (user !== undefined && route !== page) location.replace('#/' + page);
     }, [user, page, route]);
@@ -141,18 +148,20 @@ function App() {
         }
     }
     async function save(patch, action) {
-        const next = { ...state, ...patch };
-        const result = await api('state', {
-            state: next,
-            version: user.version,
-            owner: user.username,
-            action,
-        });
-        setUser({ ...user, ...result, state: next });
+        const result = await api(
+            action === 'grades' ? 'grades' : 'state',
+            {
+                ...patch,
+                ...(action === 'grades' ? {} : { action }),
+            },
+            user.revision,
+        );
+        if (action === 'profile' && patch.profile.program !== profile.program) {
+            setSelected('');
+            setUser({ ...user, ...result, records: [] });
+            await refresh();
+        } else setUser({ ...user, ...result });
         setNotice('saved');
-    }
-    function update(patch, action) {
-        return save({ studies: { ...state.studies, [program]: { ...study, ...patch } } }, action);
     }
     const context = {
         user,
@@ -171,7 +180,7 @@ function App() {
         setLang,
         run,
         save,
-        update,
+        update: save,
         refresh,
         busy,
         menu,

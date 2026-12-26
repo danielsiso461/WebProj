@@ -43,7 +43,9 @@ export function createApplication({
         );
         const url = new URL(req.url, 'http://localhost');
         if (
-            /^\/api\/(admin\/|ai|session|login|logout|register|state|feedback)/.test(url.pathname)
+            /^\/api\/(admin\/|ai|session|login|logout|register|state|grades|feedback)/.test(
+                url.pathname,
+            )
         ) {
             store ??= openStore(directory, adminPassword);
             return store.handle(req, res, url.pathname, ai);

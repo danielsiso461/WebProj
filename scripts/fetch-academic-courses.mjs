@@ -239,7 +239,7 @@ export function updateCatalog(catalog, program, candidate) {
             }
         }
         const requirementsUnchanged =
-            previous?.requirementsText === next.requirementsText && Boolean(next.requirementsText);
+            previous && previous.requirementsText === next.requirementsText;
         const curriculum = {
             ...next,
             // Keep the previously reviewed type if the source shows the course in the same semester without an explicit type.

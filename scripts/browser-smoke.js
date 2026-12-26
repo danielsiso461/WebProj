@@ -141,28 +141,43 @@ try {
     await wait('document.querySelector(\'a[href="#/register"]\')');
     assert.equal(await evaluate('document.documentElement.dir'), 'rtl');
     await route('register');
+    assert.equal(
+        await evaluate("document.querySelectorAll('form [name=program] option').length"),
+        3,
+    );
+    assert.deepEqual(
+        await evaluate("Array.from(document.querySelectorAll('form input'),x=>x.name)"),
+        ['username', 'password', 'confirm'],
+    );
+
     for (const [name, value] of Object.entries({
         username: 'testuser',
         password: 'test-only-111',
         confirm: 'test-only-111',
-        student: '123456789',
-        name: 'Sample',
     }))
         await fill('[name=' + name + ']', value);
     await fill('header select', 'en');
     await wait("document.documentElement.dir==='ltr'");
-    assert.equal(await evaluate("document.querySelector('[name=name]').value"), 'Sample');
+    assert.equal(await evaluate("document.querySelector('[name=username]').value"), 'testuser');
     await click('form button');
     await wait(
-        "document.querySelector('main')?.dataset.route==='home' && document.body.innerText.includes('Sample')",
+        "document.querySelector('main')?.dataset.route==='home' && document.body.innerText.includes('testuser')",
     );
     await route('courses');
     await wait("document.body.innerText.includes('61741')");
-    await fill(view + 'select', 'msc-software');
-    await wait("!document.body.innerText.includes('61741')");
+    await fill(view + 'select', 'bsc3-software');
+    await wait("document.body.innerText.includes('65001')");
     await route('grades');
+    await fill(view + 'select', '11063');
+    await wait("document.querySelector('input[name=score]').disabled");
     await fill(view + 'select', '61741');
-    await fill(view + 'input[max="100"][min="0"]', '0');
+    await wait("document.querySelector('[data-credits]').textContent==='4'");
+    assert.equal(
+        await evaluate("document.querySelectorAll('main>div:not([hidden]) input').length"),
+        1,
+    );
+
+    await fill(view + 'input[name=score]', '0');
     await click(view + 'form button');
     await wait("document.querySelector('output').textContent==='0.00'");
     await call('Page.reload');
@@ -172,10 +187,12 @@ try {
     await click('.chat-composer button');
     await wait("document.querySelector('.chat-transcript article a')");
     assert.equal(await evaluate("document.querySelector('.chat-transcript img')"), null);
-    await click('.chat-transcript summary');
-    await click('.chat-transcript article button');
-    await wait("document.querySelector('.chat-transcript button[aria-pressed=true]')");
-    await click('.chat-composer label:last-child input');
+    await click('.chat-transcript article > details > summary');
+    await click('.chat-transcript article > details button');
+    await wait(
+        "document.querySelector('.chat-transcript article > details button[aria-pressed=true]')",
+    );
+    await click('.chat-composer > label:last-child input');
     await fill('.chat-composer input', 'forms');
     await click('.chat-composer button');
     await wait("document.body.innerText.includes('קטע סינתטי')");
@@ -287,6 +304,13 @@ try {
     );
     await click('main section form button');
     await wait("document.body.innerText.includes('Academic PDF')");
+    await click('main .links button:nth-child(5)');
+    await wait("document.querySelectorAll('main section .ui-surface details').length===117");
+    await click('main .links button:nth-child(6)');
+    await wait("document.querySelector('.chat-composer input')");
+    await fill('.chat-composer input', 'אשמח להמלצה על קורסים לסמסטר 2');
+    await click('.chat-composer button');
+    await wait("document.querySelector('.chat-transcript article .chat-recommendation')");
     if (!vite) {
         await evaluate('navigator.serviceWorker.ready.then(()=>true)');
         await call('Network.enable');

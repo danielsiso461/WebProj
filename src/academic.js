@@ -3,10 +3,19 @@ export const departments = {
     'bsc-software2': 'informationSystems',
     'bsc3-software': 'computerScience',
 };
+export function officialCurriculum(c) {
+    return Boolean(
+        c &&
+        ['cached-official', 'verified-official'].includes(c.verificationStatus) &&
+        /^https:\/\/w3\.braude\.ac\.il\//.test(c.sourceUrl) &&
+        Number.isFinite(Date.parse(c.retrievedAt)) &&
+        /^\d{4}-\d{4}$/.test(c.academicYear),
+    );
+}
 export function getCourses(data, language) {
     const department = departments[data.bundle.programId];
-    const original = data.bundle.academic?.courses || [];
-    if (!department) return original;
+
+    if (!department) return [];
     return data.catalog.CATALOG.flatMap(({ code, lecturers, curricula }) => {
         const c = curricula.find(
             (x) =>
@@ -14,17 +23,21 @@ export function getCourses(data, language) {
                 (!data.bundle.entryYear || x.academicYear === data.bundle.entryYear),
         );
         if (!c) return [];
-        const base = original.find((x) => x.id === code);
+        const verified = officialCurriculum(c);
         return [
             {
-                ...base,
                 ...c,
                 id: code,
+                uid: [department, c.academicYear, code].join('/'),
+                term: c.semester,
+                credits:
+                    verified && Number.isFinite(c.credits) && c.credits >= 0 ? c.credits : null,
+                verified,
                 lecturers,
                 original: c.name,
                 name: data.catalog.courseNames[code]?.[language] || c.name,
-                year: c.semester ? Math.ceil(c.semester / 2) : base?.year,
-                semester: c.semester ? ((c.semester - 1) % 2) + 1 : base?.semester,
+                year: c.semester ? Math.ceil(c.semester / 2) : null,
+                semester: c.semester ? ((c.semester - 1) % 2) + 1 : null,
             },
         ];
     });
