@@ -1,20 +1,36 @@
 {
-  "name": "braude-academic-assistant",
+  "name": "sw-bot",
   "version": "0.1.0",
   "private": true,
   "type": "module",
   "scripts": {
-    "start": "node server.js",
+    "start": "node --use-env-proxy --use-system-ca --env-file-if-exists=.env server.js",
     "test": "node --test",
-    "check": "node --check server.js && node --check public/app.js && node --check public/core.js && node --check public/knowledge.js && node --check public/programs.js && node --check public/planning.js && node --check lib/live-search.js",
+    "check": "node --check server.js && npm run build",
     "test:browser": "node scripts/browser-smoke.js",
     "sources:refresh": "python3 scripts/refresh-sources.py",
     "programs:discover": "python3 scripts/discover-programs.py",
     "report": "node scripts/report-sources.js",
     "semester:check": "node scripts/semester-check.js",
-    "test:python": "python3 -m unittest discover -s test -p '*_test.py'"
+    "test:python": "python3 -m unittest discover -s test -p '*_test.py'",
+    "build": "vite build",
+    "dev": "node --use-env-proxy --use-system-ca --env-file-if-exists=.env scripts/dev.js",
+    "pretest": "npm run build",
+    "test:gemini": "node --use-env-proxy --use-system-ca --env-file-if-exists=.env scripts/gemini-diagnostic.mjs",
+    "test:dev": "node scripts/browser-smoke.js --dev"
   },
   "engines": {
-    "node": ">=22"
+    "node": ">=24.5"
+  },
+  "dependencies": {
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "autoprefixer": "^10.7.1",
+    "postcss": "^8.5.35",
+    "prettier": "^3.10.3",
+    "tailwindcss": "^3.4.19",
+    "vite": "^7.3.8"
   }
 }

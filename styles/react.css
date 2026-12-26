@@ -1,0 +1,111 @@
+@import './tailwind.css';
+#view {
+    overflow-wrap: anywhere;
+    min-width: 0;
+}
+#view h1 {
+    @apply ui-title mb-5;
+}
+#view h2 {
+    @apply ui-heading mb-3;
+}
+.ui-surface {
+    padding: clamp(1rem, 2vw, 1.6rem);
+    margin-block: 1rem;
+}
+#view button:not(.student-text-button) {
+    @apply ui-button ui-button-primary;
+}
+#view button[aria-pressed='true'] {
+    background: #087b74;
+}
+#view button:disabled {
+    opacity: 0.6;
+}
+#view input:not([type='checkbox']),
+#view select,
+#view textarea,
+.header-actions select {
+    @apply ui-input;
+}
+#view input,
+#view select,
+#view textarea {
+    max-width: 100%;
+    min-width: 0;
+}
+#view a {
+    color: var(--accent);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+.fields {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr));
+    gap: 1rem;
+    align-items: end;
+}
+.row,
+.links {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    flex-wrap: wrap;
+    padding-block: 0.65rem;
+}
+.row {
+    justify-content: space-between;
+    border-bottom: 1px solid var(--line);
+}
+#view .row select {
+    width: auto;
+}
+.links a,
+.links span {
+    background: var(--wash);
+    padding: 0.55rem 0.85rem;
+    border-radius: 0.7rem;
+}
+details {
+    padding-block: 0.65rem;
+    border-bottom: 1px solid var(--line);
+}
+summary {
+    cursor: pointer;
+    color: var(--heading);
+    font-weight: 600;
+}
+.notice {
+    padding: 0.7rem;
+    background: #e0eeff;
+    border-radius: 0.6rem;
+    margin-block: 0.5rem;
+}
+.chat-transcript article {
+    margin-bottom: 1rem;
+    line-height: 1.7;
+    padding: 1rem;
+    background: var(--wash);
+    border-radius: 1rem;
+}
+.chat-options button {
+    max-width: 100%;
+    white-space: normal;
+}
+[hidden] {
+    display: none !important;
+}
+@media print {
+    #view > div > *:not(.printable),
+    #view button,
+    .printable a,
+    .notice {
+        display: none !important;
+    }
+    .printable {
+        display: block;
+    }
+    .ui-surface {
+        break-inside: avoid;
+    }
+}
